@@ -1,0 +1,504 @@
+
+.notaris-page {
+    width: 100%;
+}
+
+.notaris-heading {
+    margin-bottom: 24px;
+}
+
+.notaris-heading a {
+    color: #405b91;
+    text-decoration: none;
+}
+
+.notaris-heading h2 {
+    margin: 18px 0 8px;
+    color: #202c4b;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.notaris-heading p {
+    color: #64748b;
+}
+
+.notaris-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.notaris-toolbar button {
+    padding: 10px 16px;
+    border: 1px solid #dbe2eb;
+    border-radius: 8px;
+    background: white;
+    color: #243454;
+    cursor: pointer;
+}
+
+.notaris-section {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.notaris-section summary {
+    padding: 18px 20px;
+    font-weight: 600;
+    color: #202c4b;
+    cursor: pointer;
+}
+
+.notaris-section[open] summary {
+    background: #f1f5fb;
+}
+
+.notaris-section-body {
+    padding: 20px;
+    border-top: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #243454;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #dbe2eb;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    color: #243454;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #405b91;
+    box-shadow: 0 0 0 3px rgba(64, 91, 145, 0.12);
+}
+
+.form-group small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.form-full {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+#notaris_form_npak[hidden] {
+    display: none !important;
+}
+#ppat_form_pengangkatan[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   DASHBOARD PROFIL NOTARIS & PPAT
+   ========================================== */
+
+.notaris-page {
+    --notaris-navy: #1b2d4d;
+    --notaris-navy-light: #263c62;
+    --notaris-primary: #4f46e5;
+    --notaris-border: #e2e8f0;
+    --notaris-muted: #64748b;
+    width: 100%;
+}
+
+/* HEADER */
+.notaris-heading {
+    background: var(--notaris-navy);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    color: #fff;
+}
+
+.notaris-heading a {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.notaris-heading h2 {
+    color: #fff;
+    font-size: 27px;
+    margin: 14px 0 8px;
+}
+
+.notaris-heading p {
+    color: #cbd5e1;
+    margin: 0;
+}
+
+/* LAYOUT DUA KOLOM */
+.notaris-dashboard {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* SIDEBAR NAVIGASI */
+.notaris-dashboard-sidebar {
+    background: #fff;
+    border: 1px solid var(--notaris-border);
+    border-radius: 14px;
+    padding: 16px;
+    position: sticky;
+    top: 20px;
+}
+
+.notaris-dashboard-sidebar h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--notaris-navy);
+    margin: 0 0 16px;
+}
+
+.notaris-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.notaris-nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #475569;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.notaris-nav-item:hover {
+    background: #f1f5f9;
+    color: var(--notaris-navy);
+}
+
+.notaris-nav-item.active {
+    background: #e8edfa;
+    color: var(--notaris-navy);
+    border-color: #c7d2fe;
+    font-weight: 700;
+}
+
+/* PANEL FORMULIR */
+.notaris-dashboard-content {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--notaris-border);
+    border-radius: 14px;
+    padding: 26px;
+}
+
+.notaris-dashboard-header {
+    border-bottom: 1px solid var(--notaris-border);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+}
+
+.notaris-dashboard-header small {
+    display: block;
+    color: var(--notaris-primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.notaris-dashboard-header h3 {
+    font-size: 21px;
+    color: var(--notaris-navy);
+    font-weight: 700;
+    margin: 0;
+}
+
+/* FORMULIR LAMA TETAP DIGUNAKAN */
+.notaris-dashboard .notaris-accordion {
+    min-width: 0;
+}
+
+.notaris-dashboard .notaris-section {
+    border: 0;
+    box-shadow: none;
+    margin: 0;
+    border-radius: 0;
+}
+
+.notaris-dashboard .notaris-section[hidden] {
+    display: none !important;
+}
+
+.notaris-dashboard .notaris-section summary {
+    display: none;
+}
+
+.notaris-dashboard .notaris-section-body {
+    border: 0;
+    padding: 0;
+}
+
+.notaris-dashboard .form-grid {
+    gap: 18px;
+}
+
+.notaris-dashboard .form-group input,
+.notaris-dashboard .form-group select,
+.notaris-dashboard .form-group textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* NAVIGASI BAWAH */
+.notaris-dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--notaris-border);
+    padding-top: 22px;
+    margin-top: 26px;
+}
+
+.notaris-dashboard-footer button {
+    padding: 11px 18px;
+    border: 1px solid #dbe2eb;
+    border-radius: 9px;
+    background: white;
+    color: var(--notaris-navy);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notaris-dashboard-footer button:last-child {
+    background: var(--notaris-navy);
+    color: white;
+    border-color: var(--notaris-navy);
+}
+
+.notaris-dashboard-footer button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .notaris-dashboard {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 850px) {
+    .notaris-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .notaris-dashboard-sidebar {
+        position: static;
+    }
+
+    .notaris-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notaris-dashboard-content {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    .notaris-heading {
+        padding: 22px 18px;
+    }
+
+    .notaris-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .notaris-dashboard .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Sembunyikan bagian yang tidak aktif */
+.notaris-dashboard .notaris-section[hidden] {
+    display: none !important;
+}
+
+/* Tampilan nomor navigasi */
+.notaris-nav-item > span:first-child {
+    flex-shrink: 0;
+    font-weight: 700;
+    color: #64748b;
+}
+
+/* Hindari isi formulir melebar */
+.notaris-dashboard-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   NOTARIS & PPAT - NAVIGASI DROPDOWN
+===================================== */
+
+.notaris-dashboard-full {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.notaris-dashboard-full .notaris-dashboard-content {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+.notaris-section-selector {
+    width: 100%;
+    padding: 22px 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.notaris-section-selector label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.notaris-section-dropdown {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.notaris-section-dropdown:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.notaris-section-hint {
+    margin-top: 9px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    .notaris-section-selector {
+        padding: 16px;
+    }
+}
+
+/* ==========================================
+   LAYOUT NOTARIS & PPAT - DROPDOWN
+   ========================================== */
+
+.notaris-page .notaris-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Area pilihan formulir */
+.notaris-page .notaris-dashboard-sidebar {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+/* Panel formulir */
+.notaris-page .notaris-dashboard-content {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Dropdown */
+#notaris-pilih-bagian {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Formulir aktif */
+.notaris-page .notaris-accordion {
+    width: 100%;
+    min-width: 0;
+}
+
+.notaris-page .notaris-section {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.notaris-page .notaris-section-body {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Field formulir */
+.notaris-page .notaris-section-body input,
+.notaris-page .notaris-section-body select,
+.notaris-page .notaris-section-body textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .notaris-page .notaris-dashboard {
+        gap: 16px;
+    }
+
+    #notaris-pilih-bagian {
+        max-width: 100%;
+    }
+}

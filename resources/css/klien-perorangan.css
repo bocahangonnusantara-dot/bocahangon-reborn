@@ -1,0 +1,452 @@
+
+.client-page {
+    width: 100%;
+}
+
+.client-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.client-back {
+    color: #64748b;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.client-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e2b4a;
+    margin: 12px 0 6px;
+}
+
+.client-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.client-add-button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.client-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.client-stat-card,
+.client-table-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.client-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.client-stat-card span,
+.client-stat-card small {
+    color: #64748b;
+}
+
+.client-stat-card strong {
+    color: #1e2b4a;
+    font-size: 32px;
+}
+
+.client-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.client-table-heading h3 {
+    color: #1e2b4a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.client-table-heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.client-table-heading form {
+    display: flex;
+    gap: 8px;
+}
+
+.client-table-heading input {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    min-width: 240px;
+}
+
+.client-table-heading button {
+    background: #1e2b4a;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+}
+
+.client-table-wrapper {
+    overflow-x: auto;
+}
+
+.client-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.client-table th,
+.client-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.client-table th {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.client-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.client-actions a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.client-actions button {
+    color: #dc2626;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.client-empty {
+    text-align: center !important;
+    color: #94a3b8;
+    padding: 35px !important;
+}
+
+.client-pagination {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .client-header,
+    .client-table-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .client-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .client-table-heading form {
+        flex-wrap: wrap;
+    }
+
+    .client-table-heading input {
+        min-width: 0;
+        flex: 1;
+    }
+}
+
+.client-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.client-page .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.client-page .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #243454;
+}
+
+.client-page .form-group input,
+.client-page .form-group select,
+.client-page .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #dbe2eb;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    color: #243454;
+}
+
+.client-page .form-group input:focus,
+.client-page .form-group select:focus,
+.client-page .form-group textarea:focus {
+    outline: none;
+    border-color: #405b91;
+    box-shadow: 0 0 0 3px rgba(64, 91, 145, 0.12);
+}
+
+.client-page .form-group small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.client-page .form-full {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+    .client-page .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .client-page .form-full {
+        grid-column: auto;
+    }
+}
+
+/* FILTER PENCARIAN KLIEN */
+
+.client-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0 24px;
+}
+
+.client-filter-form input[type="search"] {
+    flex: 2 1 250px;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.client-filter-form select {
+    flex: 1 1 220px;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.client-filter-form button {
+    height: 44px;
+    padding: 0 24px;
+    background: #202b4d;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.client-filter-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: #334155;
+    text-decoration: none;
+    background: #fff;
+}
+
+@media (max-width: 768px) {
+    .client-filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .client-filter-form input[type="search"],
+    .client-filter-form select {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* DETAIL KLIEN PERORANGAN */
+
+.client-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.client-detail-grid strong {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.client-detail-grid p {
+    margin: 0;
+    font-size: 15px;
+    color: #1e293b;
+    overflow-wrap: anywhere;
+}
+
+.client-detail-section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.client-document-link {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 20px;
+    background: #eef2ff;
+    color: #4338ca;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.client-detail-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+@media (max-width: 768px) {
+    .client-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========================================
+   TOMBOL AKSI DETAIL KLIEN
+======================================== */
+
+.client-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+
+/* ========================================
+   TOMBOL PREVIEW & CETAK KLIEN
+======================================== */
+
+.client-detail-actions .client-print-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 52px;
+    padding: 0 22px;
+
+    background-color: #1e293b;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Hover */
+.client-detail-actions .client-print-button:hover {
+    background-color: #334155;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.18);
+}
+
+/* Fokus keyboard */
+.client-detail-actions .client-print-button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+
+/* Tombol Edit Klien */
+
+.client-detail-actions .client-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+    padding: 0 22px;
+
+    background-color: #4f63e6;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+
+    border-radius: 10px;
+    white-space: nowrap;
+
+    transition: background-color 0.2s ease;
+}
+
+.client-detail-actions .client-add-button:hover {
+    background-color: #3f51cc;
+    color: #ffffff;
+}

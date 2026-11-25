@@ -1,0 +1,742 @@
+
+/* ==========================================
+   eNOTARIUS - FORM KLIEN BADAN HUKUM
+   Modern, clean, professional
+========================================== */
+
+.client-page:has(#formBadanHukum) {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 30px 48px;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.client-page:has(#formBadanHukum) *,
+.client-page:has(#formBadanHukum) *::before,
+.client-page:has(#formBadanHukum) *::after {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.client-page:has(#formBadanHukum) .client-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.client-page:has(#formBadanHukum) .client-back {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #64748b;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.client-page:has(#formBadanHukum) .client-back:hover {
+    color: #4f46e5;
+}
+
+.client-page:has(#formBadanHukum) .client-header h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #172554;
+}
+
+.client-page:has(#formBadanHukum) .client-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* MAIN CARD */
+
+.client-page:has(#formBadanHukum) .bh-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .035);
+}
+
+#formBadanHukum {
+    display: block;
+    width: 100%;
+}
+
+/* SECTION TITLES */
+
+#formBadanHukum > .bh-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 34px 0 22px;
+    padding: 22px 0 0;
+    border-top: 1px solid #e2e8f0;
+    background: transparent;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+#formBadanHukum > .bh-section-title:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+#formBadanHukum .bh-section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#formBadanHukum > .bh-section-title + p {
+    margin: -8px 0 18px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#formBadanHukum > .bh-subsection-title {
+    margin: 28px 0 20px;
+    padding: 18px 0 0;
+    border-top: 1px dashed #dbe2ec;
+    font-size: 15px;
+    font-weight: 700;
+    color: #334155;
+}
+
+/* GRID */
+
+#formBadanHukum .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 20px;
+    width: 100%;
+}
+
+#formBadanHukum .form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+}
+
+#formBadanHukum .form-full {
+    grid-column: 1 / -1;
+}
+
+/* LABEL */
+
+#formBadanHukum .form-group label {
+    display: block;
+    margin: 0 0 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* INPUTS */
+
+#formBadanHukum .form-group input,
+#formBadanHukum .form-group select,
+#formBadanHukum .form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    margin: 0;
+    padding: 11px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#formBadanHukum .form-group input::placeholder {
+    color: #94a3b8;
+}
+
+#formBadanHukum .form-group input:focus,
+#formBadanHukum .form-group select:focus,
+#formBadanHukum .form-group textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, .10);
+}
+
+#formBadanHukum .form-group select:disabled {
+    background: #f8fafc;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+#formBadanHukum .form-group input[type="file"] {
+    min-height: 48px;
+    padding: 9px 12px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+#formBadanHukum input[type="file"]::file-selector-button {
+    margin-right: 14px;
+    padding: 7px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #334155;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#formBadanHukum .form-group small {
+    display: block;
+    margin-top: 7px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* DYNAMIC AKTA & CONTACT CARDS */
+
+#formBadanHukum .akta-perubahan-item,
+#formBadanHukum .contact-person-item {
+    margin: 18px 0;
+    padding: 24px;
+    border: 1px solid #dbe2ec;
+    border-radius: 12px;
+    background: #f8fafc;
+    box-shadow: none;
+}
+
+#formBadanHukum .akta-perubahan-header,
+#formBadanHukum .contact-person-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#formBadanHukum .akta-perubahan-title,
+#formBadanHukum .contact-person-title {
+    margin: 0;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#formBadanHukum .akta-perubahan-item .client-detail-section {
+    margin: 26px 0 18px;
+    padding: 16px 0 0;
+    border-top: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+    background: transparent;
+}
+
+/* DELETE BUTTONS */
+
+#formBadanHukum .btn-hapus-akta,
+#formBadanHukum .btn-hapus-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+#formBadanHukum .btn-hapus-akta:hover,
+#formBadanHukum .btn-hapus-contact:hover {
+    background: #ffe4e6;
+}
+
+/* ADD BUTTON */
+
+#formBadanHukum .client-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    margin-top: 12px;
+    padding: 11px 18px;
+    border: 1px solid #c7d2fe;
+    border-radius: 9px;
+    background: #eef2ff;
+    color: #4338ca;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+#formBadanHukum .client-add-button:hover {
+    background: #e0e7ff;
+}
+
+/* FOOTER ACTIONS */
+
+#formBadanHukum .bh-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+    padding: 24px 0 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+#formBadanHukum .bh-btn-cancel,
+#formBadanHukum .bh-btn-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    margin: 0;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s;
+}
+
+#formBadanHukum .bh-btn-cancel {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+}
+
+#formBadanHukum .bh-btn-cancel:hover {
+    background: #f1f5f9;
+}
+
+#formBadanHukum .bh-btn-save {
+    border: 1px solid #4f46e5;
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+#formBadanHukum .bh-btn-save:hover {
+    background: #4338ca;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, .18);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .client-page:has(#formBadanHukum) {
+        padding: 20px 14px 32px;
+    }
+
+    .client-page:has(#formBadanHukum) .bh-form-card {
+        padding: 20px 16px;
+    }
+
+    .client-page:has(#formBadanHukum) .client-header h2 {
+        font-size: 22px;
+    }
+
+    #formBadanHukum .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    #formBadanHukum .form-full {
+        grid-column: auto;
+    }
+
+    #formBadanHukum .akta-perubahan-item,
+    #formBadanHukum .contact-person-item {
+        padding: 16px;
+    }
+
+    #formBadanHukum .bh-form-footer {
+        justify-content: stretch;
+    }
+
+    #formBadanHukum .bh-btn-cancel,
+    #formBadanHukum .bh-btn-save {
+        flex: 1 1 100%;
+    }
+}
+/* ==========================================
+   AKSI TABEL KLIEN BADAN HUKUM
+========================================== */
+
+.client-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.client-actions form {
+    margin: 0;
+}
+
+.client-actions a,
+.client-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.client-action-detail {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.client-action-edit {
+    background: #fefce8;
+    color: #a16207;
+    border: 1px solid #fde68a;
+}
+
+.client-action-delete {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.client-action-detail:hover {
+    background: #dbeafe;
+}
+
+.client-action-edit:hover {
+    background: #fef9c3;
+}
+
+.client-action-delete:hover {
+    background: #fee2e2;
+}
+/* ==========================================
+   DETAIL KLIEN BADAN HUKUM
+========================================== */
+
+.client-table-card > h3 {
+    margin: 24px 0 18px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2b4d;
+}
+
+.client-table-card > hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 30px 0;
+}
+
+.client-detail-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.client-detail-files a {
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.client-detail-files a:hover {
+    background: #e0e7ff;
+}
+
+@media (max-width: 768px) {
+    .client-detail-files {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   HEADER KLIEN BADAN HUKUM
+========================================== */
+
+.bh-profile .client-header {
+    background: #272e4d;
+    border-radius: 18px;
+    padding: 36px 34px;
+    margin-bottom: 26px;
+}
+
+.bh-profile .client-header .client-back {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.bh-profile .client-header .client-back:hover {
+    text-decoration: underline;
+}
+
+.bh-profile .client-header h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.bh-profile .client-header p {
+    margin: 12px 0 0;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Tombol Edit di luar header */
+
+.bh-profile .client-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+/* ==========================================
+   HEADER DAFTAR KLIEN BADAN HUKUM
+========================================== */
+
+.client-page .client-header-bh {
+    display: block;
+    background: #272e4d;
+    border-radius: 18px;
+    padding: 36px 34px;
+    margin-bottom: 26px;
+}
+
+.client-page .client-header-bh .client-back {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.client-page .client-header-bh .client-back:hover {
+    text-decoration: underline;
+}
+
+.client-page .client-header-bh h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.client-page .client-header-bh p {
+    margin: 12px 0 0;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Tombol Tambah Klien */
+
+.client-page .client-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 26px;
+    gap: 14px;
+}
+
+/* ==========================================
+   HEADER EDIT KLIEN BADAN HUKUM
+   Selaras dengan header daftar klien
+   Pastikan elemen header memakai class client-header-bh
+========================================== */
+
+.client-header.client-header-bh,
+.client-page .client-header.client-header-bh,
+.client-page .client-header-bh {
+    display: block;
+    background: #272e4d;
+    border-radius: 18px;
+    padding: 36px 34px;
+    margin-bottom: 26px;
+}
+
+.client-header-bh .client-back,
+.client-page .client-header-bh .client-back {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #ffffff !important;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.client-header-bh .client-back:hover {
+    color: #ffffff !important;
+    text-decoration: underline;
+}
+
+.client-header-bh h2,
+.client-page .client-header-bh h2 {
+    margin: 0;
+    color: #ffffff !important;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.client-header-bh p,
+.client-page .client-header-bh p {
+    margin: 12px 0 0;
+    color: #ffffff !important;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .client-header.client-header-bh,
+    .client-page .client-header-bh {
+        padding: 24px 20px;
+    }
+
+    .client-header-bh h2,
+    .client-page .client-header-bh h2 {
+        font-size: 24px;
+    }
+}
+
+/* HEADER REKANAN NOTARIS & PPAT */
+
+.client-header.client-header-bh {
+    background: #292e4d;
+    border-radius: 20px;
+    padding: 36px;
+}
+
+.client-header.client-header-bh h2 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 18px 0 12px;
+}
+
+.client-header.client-header-bh p {
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.client-header.client-header-bh .client-back {
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.client-header.client-header-bh .client-back:hover {
+    color: #dbe4ff;
+}
+
+/* ==========================================
+   eNOTARIUS
+   HEADER FORM KLIEN BADAN HUKUM
+   TAMBAH & EDIT
+========================================== */
+
+.client-page:has(#formBadanHukum) .client-header.client-header-bh {
+    display: block;
+    background: #272e4d;
+    border-radius: 18px;
+    padding: 36px 34px;
+    margin-bottom: 26px;
+}
+
+/* Tombol kembali */
+.client-page:has(#formBadanHukum) .client-header.client-header-bh .client-back {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.client-page:has(#formBadanHukum) .client-header.client-header-bh .client-back:hover {
+    color: #dbe4ff;
+}
+
+/* Judul */
+.client-page:has(#formBadanHukum) .client-header.client-header-bh h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Deskripsi */
+.client-page:has(#formBadanHukum) .client-header.client-header-bh p {
+    margin: 12px 0 0;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .client-page:has(#formBadanHukum) .client-header.client-header-bh {
+        padding: 24px 20px;
+    }
+
+    .client-page:has(#formBadanHukum) .client-header.client-header-bh h2 {
+        font-size: 24px;
+    }
+}

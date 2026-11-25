@@ -1,0 +1,577 @@
+/* =========================================
+   DASHBOARD BUAT ORDER
+========================================= */
+
+.buat-order-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.buat-order-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 30px;
+    background: #ffffff;
+    border: 1px solid #e2e7ef;
+    border-radius: 16px;
+}
+
+.buat-order-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #202b49;
+}
+
+.buat-order-header p {
+    margin: 0;
+    font-size: 15px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   STATISTIK
+========================================= */
+
+.buat-order-statistik {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.buat-order-stat-card {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e0e5ed;
+    border-radius: 15px;
+}
+
+.buat-order-stat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.buat-order-stat-number {
+    margin: 14px 0 8px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #202b49;
+}
+
+.buat-order-stat-description {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   TOOLBAR
+========================================= */
+
+.buat-order-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.buat-order-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.buat-order-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =========================================
+   INPUT DAN FILTER
+========================================= */
+
+.buat-order-filter select,
+.buat-order-filter input {
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 12px;
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #202b49;
+    outline: none;
+}
+
+.buat-order-filter select[name="bulan"] {
+    width: 130px;
+}
+
+.buat-order-filter select[name="tahun"] {
+    width: 90px;
+}
+
+.buat-order-filter input {
+    flex: 1;
+    min-width: 120px;
+}
+
+.buat-order-filter input:focus,
+.buat-order-filter select:focus {
+    border-color: #818bad;
+}
+
+
+/* =========================================
+   STANDAR UKURAN TOMBOL
+========================================= */
+
+.buat-order-btn-kembali,
+.buat-order-btn-filter,
+.buat-order-btn-reset,
+.buat-order-btn-arsip,
+.buat-order-btn-tambah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    background: #ffffff;
+    color: #202b49;
+    cursor: pointer;
+}
+
+.buat-order-btn-filter,
+.buat-order-btn-tambah {
+    background: #303658;
+    border-color: #303658;
+    color: #ffffff;
+}
+
+.buat-order-btn-filter:hover,
+.buat-order-btn-tambah:not(:disabled):hover {
+    background: #242a48;
+}
+
+.buat-order-toolbar button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   TABEL ORDER
+========================================= */
+
+.buat-order-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e0e5ed;
+    border-radius: 14px;
+}
+
+.buat-order-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: #202b49;
+}
+
+.buat-order-table thead {
+    background: #f1f4f8;
+}
+
+.buat-order-table th {
+    padding: 16px 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e0e5ed;
+}
+
+.buat-order-table td {
+    padding: 16px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.buat-order-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* Nomor, tanggal, status, dan aksi */
+
+.buat-order-table th:nth-child(1),
+.buat-order-table td:nth-child(1),
+.buat-order-table th:nth-child(3),
+.buat-order-table td:nth-child(3),
+.buat-order-table th:nth-child(6),
+.buat-order-table td:nth-child(6),
+.buat-order-table th:nth-child(7),
+.buat-order-table td:nth-child(7) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.buat-order-table td:nth-child(2) {
+    white-space: nowrap;
+}
+
+.buat-order-table td.buat-order-empty {
+    padding: 48px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .buat-order-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .buat-order-filter {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+    }
+
+    .buat-order-toolbar-actions {
+        margin-left: auto;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .buat-order-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .buat-order-statistik {
+        grid-template-columns: 1fr;
+    }
+
+    .buat-order-filter input {
+        flex-basis: 100%;
+    }
+
+}
+/* =========================================
+   DETAIL ORDER PEKERJAAN
+========================================= */
+
+.buat-order-detail-page {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================
+   STATUS ORDER
+========================================= */
+
+/* ORDER BARU */
+
+.buat-order-detail-page
+.estimasi-detail-status--baru {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+
+/* ORDER DALAM PROSES */
+
+.buat-order-detail-page
+.estimasi-detail-status--dalam_proses {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+
+/* ORDER SELESAI */
+
+.buat-order-detail-page
+.estimasi-detail-status--selesai {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+
+/* =========================================
+   REFERENSI OBJEK DAN LAYANAN PAJAK
+========================================= */
+
+.buat-order-detail-page
+.buat-order-detail-referensi {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+
+/* =========================================
+   CATATAN ORDER
+========================================= */
+
+.buat-order-detail-page
+.buat-order-detail-catatan {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.buat-order-detail-catatan-content {
+    min-height: 70px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e7ef;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #334155;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   TABEL DETAIL ORDER
+========================================= */
+
+.buat-order-detail-page
+.estimasi-table-wrapper {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+
+/* NOMINAL RINCIAN BIAYA */
+
+.buat-order-detail-page
+.estimasi-detail-rincian
+.estimasi-table th:last-child,
+
+.buat-order-detail-page
+.estimasi-detail-rincian
+.estimasi-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* NOMINAL PAJAK */
+
+.buat-order-detail-page
+.estimasi-detail-pajak
+.estimasi-table th:last-child,
+
+.buat-order-detail-page
+.estimasi-detail-pajak
+.estimasi-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   TOMBOL DETAIL PADA DASHBOARD
+========================================= */
+
+.buat-order-btn-detail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 14px;
+    background: #303658;
+    border: 1px solid #303658;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.buat-order-btn-detail:hover {
+    background: #242a48;
+    border-color: #242a48;
+    color: #ffffff;
+}
+/* =========================================
+   KELOMPOK AKSI ORDER
+========================================= */
+
+.buat-order-aksi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   STANDAR TOMBOL AKSI
+========================================= */
+
+.buat-order-aksi .buat-order-btn-detail,
+.buat-order-aksi .buat-order-btn-edit,
+.buat-order-aksi .buat-order-btn-hapus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 62px;
+    height: 32px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+
+/* =========================================
+   TOMBOL EDIT ORDER
+========================================= */
+
+.buat-order-btn-edit {
+    background: #f5f7fa;
+    border: 1px solid #cbd5e1;
+    color: #303658;
+}
+
+.buat-order-btn-edit:not(:disabled):hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+
+/* =========================================
+   TOMBOL HAPUS ORDER
+========================================= */
+
+.buat-order-btn-hapus {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+.buat-order-btn-hapus:not(:disabled):hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+}
+
+
+/* =========================================
+   TOMBOL BELUM AKTIF
+========================================= */
+
+.buat-order-aksi button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+/* =========================================
+   ARSIP ORDER PEKERJAAN
+========================================= */
+
+.buat-order-arsip-page .buat-order-statistik {
+    grid-template-columns: minmax(0, 285px);
+}
+
+
+/* NOMINAL BIAYA ORDER */
+
+.buat-order-arsip-page .buat-order-arsip-nominal {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.buat-order-arsip-page .buat-order-table th:nth-child(5) {
+    text-align: right;
+}
+
+
+/* =========================================
+   TOMBOL PULIHKAN ORDER
+========================================= */
+
+.buat-order-aksi .buat-order-btn-pulihkan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 80px;
+    height: 32px;
+    padding: 6px 12px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    color: #15803d;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.buat-order-btn-pulihkan:not(:disabled):hover {
+    background: #dcfce7;
+    border-color: #86efac;
+}
+
+
+/* RESPONSIVE ARSIP */
+
+@media (max-width: 600px) {
+
+    .buat-order-arsip-page .buat-order-statistik {
+        grid-template-columns: 1fr;
+    }
+
+}

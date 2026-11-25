@@ -1,0 +1,475 @@
+
+/* ========================================
+   eNotarius - Input Data
+======================================== */
+
+.input-data-heading {
+    margin-bottom: 24px;
+}
+
+.input-data-heading h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #172b4d;
+}
+
+.input-data-heading p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.input-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.input-data-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s ease;
+}
+
+.input-data-card:hover {
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+}
+
+.input-data-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.input-data-card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #172b4d;
+}
+
+.input-data-card p {
+    margin: 0 0 20px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.input-data-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+}
+
+.input-data-links span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #315a92;
+}
+
+@media (max-width: 768px) {
+    .input-data-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Link submenu Input Data */
+
+.input-data-links a {
+    display: block;
+    color: #315a92;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.input-data-links a:hover {
+    color: #172b4d;
+    text-decoration: underline;
+}
+
+.input-data-links a:focus-visible {
+    outline: 2px solid #315a92;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.input-data-title-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.input-data-title-link:hover {
+    color: #4f5ee5;
+}
+
+/* =========================================
+   PENCARIAN REKANAN NOTARIS & PPAT
+========================================= */
+
+.rekanan-search-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 20px 0 24px;
+}
+
+.rekanan-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 460px;
+}
+
+.rekanan-search-icon {
+    position: absolute;
+    left: 15px;
+    width: 20px;
+    height: 20px;
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.rekanan-search input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 42px 0 46px;
+
+    border: 1px solid #dbe3ee;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #1e293b;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.rekanan-search input::placeholder {
+    color: #94a3b8;
+}
+
+.rekanan-search input:focus {
+    border-color: #4f63e8;
+    box-shadow: 0 0 0 3px rgba(79, 99, 232, .12);
+}
+
+.rekanan-search input::-webkit-search-cancel-button {
+    cursor: pointer;
+}
+
+.rekanan-search-info {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+@media (max-width: 640px) {
+    .rekanan-search {
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   ENOTARIUS - INPUT DATA
+   Modern & Clean Design
+========================================= */
+
+.input-data-page {
+    width: 100%;
+}
+
+/* HEADER */
+
+.input-data-heading {
+    background: #222e4d;
+    border-radius: 18px;
+    padding: 36px 34px;
+    margin-bottom: 26px;
+}
+
+.input-data-heading h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.input-data-heading p {
+    margin: 12px 0 0;
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* GRID */
+
+.input-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* CARD */
+
+.input-data-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+.input-data-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+}
+
+/* ICON */
+
+.input-data-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    font-size: 26px;
+}
+
+.icon-notaris {
+    background: #eef2ff;
+}
+
+.icon-karyawan {
+    background: #ecfdf5;
+}
+
+.icon-klien {
+    background: #eff6ff;
+}
+
+.icon-rekanan {
+    background: #fff7ed;
+}
+
+/* TITLE */
+
+.input-data-card h3 {
+    margin: 0 0 10px;
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.input-data-card p {
+    margin: 0 0 22px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.input-data-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.input-data-title-link:hover {
+    color: #4f46e5;
+}
+
+/* SUBMENU LINKS */
+
+.input-data-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.input-data-links a {
+    display: inline-block;
+    color: #334e91;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.input-data-links a:hover {
+    color: #4f46e5;
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .input-data-heading {
+        padding: 26px 22px;
+    }
+
+    .input-data-heading h2 {
+        font-size: 24px;
+    }
+
+    .input-data-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .input-data-card {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .input-data-card,
+    .input-data-links a {
+        transition: none;
+    }
+
+    .input-data-card:hover {
+        transform: none;
+    }
+}
+
+/* =========================================
+   INPUT DATA - COMPACT ONE SCREEN
+========================================= */
+
+/* Header lebih ringkas */
+.input-data-heading {
+    padding: 24px 30px;
+    margin-bottom: 18px;
+}
+
+.input-data-heading h2 {
+    font-size: 26px;
+}
+
+.input-data-heading p {
+    margin-top: 6px;
+}
+
+/* Jarak antar kartu */
+.input-data-grid {
+    gap: 16px;
+}
+
+/* Kartu lebih ringkas */
+.input-data-card {
+    padding: 20px 24px;
+}
+
+/* Ikon */
+.input-data-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+/* Judul */
+.input-data-card h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+/* Deskripsi */
+.input-data-card p {
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+/* Submenu */
+.input-data-links {
+    padding-top: 12px;
+    gap: 7px;
+}
+
+.input-data-links a {
+    font-size: 13px;
+}
+
+/* Layar desktop */
+@media (min-width: 769px) {
+    .input-data-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Layar kecil tetap responsif */
+@media (max-width: 768px) {
+    .input-data-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   HEADER TAMBAH KARYAWAN
+   ========================================= */
+
+.karyawan-create-header {
+    background: #222d4d;
+    border-radius: 18px;
+    padding: 36px 34px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.karyawan-create-header .karyawan-create-back {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    margin-bottom: 22px;
+}
+
+.karyawan-create-header .karyawan-create-back:hover {
+    color: #dbeafe;
+}
+
+.karyawan-create-header h1 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+.karyawan-create-header p {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .karyawan-create-header {
+        padding: 26px 22px;
+    }
+
+    .karyawan-create-header h1 {
+        font-size: 25px;
+    }
+}

@@ -1,0 +1,1266 @@
+
+.rekanan-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.rekanan-dashboard-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    text-decoration: none;
+    color: #172b4d;
+    transition: all .2s ease;
+}
+
+.rekanan-dashboard-card:hover {
+    transform: translateY(-3px);
+    border-color: #a5b4fc;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .08);
+}
+
+.rekanan-dashboard-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    background: #eef2ff;
+    border-radius: 14px;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.rekanan-dashboard-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.rekanan-dashboard-card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.rekanan-dashboard-card span {
+    margin-top: auto;
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .rekanan-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   HEADER TAMBAH REKANAN NOTARIS & PPAT
+   ========================================= */
+
+.rekanan-create-header {
+    width: 100%;
+    box-sizing: border-box;
+    background: #222d4d;
+    border-radius: 18px;
+    padding: 36px 34px;
+    margin-bottom: 28px;
+}
+
+.rekanan-create-header .rekanan-create-back {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    margin-bottom: 22px;
+}
+
+.rekanan-create-header .rekanan-create-back:hover {
+    color: #dbeafe;
+}
+
+.rekanan-create-header h1 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+.rekanan-create-header p {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .rekanan-create-header {
+        padding: 26px 22px;
+    }
+
+    .rekanan-create-header h1 {
+        font-size: 25px;
+    }
+}
+
+/* ==========================================
+   INDEX REKANAN NOTARIS & PPAT - COMPACT
+========================================== */
+
+/* Header navy */
+.client-page .rekanan-index-header {
+    display: block;
+    background: #292e4e;
+    border-radius: 18px;
+    padding: 24px 30px;
+    margin-bottom: 14px;
+}
+
+.rekanan-index-header .rekanan-header-content {
+    width: 100%;
+}
+
+.rekanan-index-header .client-back {
+    display: inline-block;
+    color: #fff;
+    font-size: 13px;
+    text-decoration: none;
+    margin-bottom: 12px;
+}
+
+.rekanan-index-header h2 {
+    color: #fff;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 6px;
+}
+
+.rekanan-index-header p {
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Tombol di luar header */
+.client-page .rekanan-add-action {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.rekanan-add-action .client-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #5558e8;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.rekanan-add-action .client-add-button:hover {
+    background: #4548d4;
+}
+
+/* Statistik lebih ringkas */
+.client-page:has(.rekanan-index-header)
+.client-stat-grid {
+    gap: 14px;
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.client-page:has(.rekanan-index-header)
+.client-stat-card {
+    padding: 16px 20px;
+    min-height: 0;
+}
+
+.client-page:has(.rekanan-index-header)
+.client-stat-card strong {
+    display: block;
+    font-size: 26px;
+    margin: 5px 0;
+}
+
+/* Area tabel */
+.client-page:has(.rekanan-index-header)
+.client-table-card {
+    padding: 18px 20px;
+    margin-top: 0;
+}
+
+.client-page:has(.rekanan-index-header)
+.client-table-heading {
+    margin-bottom: 10px;
+}
+
+.client-page:has(.rekanan-index-header)
+.client-table-heading h3 {
+    font-size: 18px;
+    margin: 0 0 4px;
+}
+
+.client-page:has(.rekanan-index-header)
+.client-table-heading p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Pencarian */
+.client-page:has(.rekanan-index-header)
+.rekanan-search-wrapper {
+    margin: 10px 0 12px;
+}
+
+.client-page:has(.rekanan-index-header)
+.rekanan-search {
+    max-width: 460px;
+}
+
+.client-page:has(.rekanan-index-header)
+.rekanan-search input {
+    min-height: 40px;
+}
+
+/* Tabel compact */
+.client-page:has(.rekanan-index-header)
+.client-table th,
+.client-page:has(.rekanan-index-header)
+.client-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .client-page .rekanan-index-header {
+        padding: 20px;
+    }
+
+    .rekanan-index-header h2 {
+        font-size: 23px;
+    }
+
+    .client-page .rekanan-add-action {
+        justify-content: flex-end;
+    }
+
+    .client-page:has(.rekanan-index-header)
+    .client-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   REKANAN INDEX - ONE SCREEN DASHBOARD
+========================================== */
+
+@media (min-width: 1024px) {
+
+    /* Halaman rekanan */
+    .client-page:has(.rekanan-index-header) {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        height: calc(100dvh - 110px);
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Header navy lebih pendek */
+    .client-page .rekanan-index-header {
+        flex: 0 0 auto;
+        min-height: 0;
+        padding: 16px 24px;
+        margin: 0;
+        border-radius: 14px;
+    }
+
+    .rekanan-index-header .client-back {
+        margin-bottom: 8px;
+        font-size: 12px;
+    }
+
+    .rekanan-index-header h2 {
+        font-size: 23px;
+        line-height: 1.2;
+        margin: 0 0 5px;
+    }
+
+    .rekanan-index-header p {
+        font-size: 13px;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    /* Tombol tambah */
+    .client-page .rekanan-add-action {
+        flex: 0 0 auto;
+        margin: 0;
+        min-height: 38px;
+    }
+
+    .rekanan-add-action .client-add-button {
+        padding: 9px 16px;
+        font-size: 13px;
+        border-radius: 9px;
+    }
+
+    /* Statistik */
+    .client-page:has(.rekanan-index-header)
+    .client-stat-grid {
+        flex: 0 0 auto;
+        gap: 12px;
+        margin: 0;
+    }
+
+    .client-page:has(.rekanan-index-header)
+    .client-stat-card {
+        padding: 12px 18px;
+        min-height: 0;
+        height: 90px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+    }
+
+    .client-page:has(.rekanan-index-header)
+    .client-stat-card span {
+        font-size: 13px;
+    }
+
+    .client-page:has(.rekanan-index-header)
+    .client-stat-card strong {
+        font-size: 24px;
+        line-height: 1.1;
+        margin: 0;
+    }
+
+    .client-page:has(.rekanan-index-header)
+    .client-stat-card small {
+        font-size: 11px;
+    }
+
+    /* Tabel menggunakan sisa ruang */
+    .client-page:has(.rekanan-index-header)
+    .client-table-card {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 14px 18px;
+        margin: 0;
+    }
+
+    .client-page:has(.rekanan-index-header)
+    .client-table-heading {
+        margin-bottom: 8px;
+    }
+
+    .client-page:has(.rekanan-index-header)
+    .client-table-heading h3 {
+        font-size: 17px;
+    }
+
+    .client-page:has(.rekanan-index-header)
+    .rekanan-search-wrapper {
+        margin: 8px 0;
+    }
+
+    .client-page:has(.rekanan-index-header)
+    .rekanan-search input {
+        min-height: 36px;
+    }
+
+    /* Judul tabel tetap terlihat saat scroll */
+    .client-page:has(.rekanan-index-header)
+    .client-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #f1f5f9;
+    }
+}
+/* ==========================================
+   FINAL - HEADER REKANAN COMPACT
+========================================== */
+
+@media (min-width: 1024px) {
+
+    .client-page .client-header.client-header-bh.rekanan-index-header {
+        display: block !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        padding: 16px 24px !important;
+        margin: 0 !important;
+
+        border-radius: 14px;
+        box-sizing: border-box;
+    }
+
+    .rekanan-index-header .rekanan-header-content {
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+    }
+
+    .rekanan-index-header .client-back {
+        display: inline-block;
+        margin: 0 0 8px !important;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .rekanan-index-header h2 {
+        margin: 0 0 5px !important;
+        padding: 0 !important;
+
+        font-size: 23px !important;
+        line-height: 1.2 !important;
+    }
+
+    .rekanan-index-header p {
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* HEADER COMPACT - TAMBAH REKANAN */
+
+.client-page .rekanan-create-header {
+    min-height: 0;
+    height: auto;
+    padding: 20px 26px;
+    margin-bottom: 18px;
+    border-radius: 16px;
+    background: #292e4e;
+}
+
+.rekanan-create-header .rekanan-create-back {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.rekanan-create-header h1 {
+    margin: 0 0 4px;
+    font-size: 25px;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.rekanan-create-header p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   REKANAN BANK - HALAMAN TAMBAH
+   ========================================== */
+
+#rekanan-bank-page .rekanan-create-header {
+    background: #292e4e;
+    border-radius: 14px;
+    padding: 16px 24px;
+    margin-bottom: 16px;
+    min-height: 0;
+    height: auto;
+    box-sizing: border-box;
+}
+
+#rekanan-bank-page .rekanan-create-back {
+    display: inline-block;
+    color: #fff;
+    font-size: 12px;
+    margin-bottom: 8px;
+    text-decoration: none;
+}
+
+#rekanan-bank-page .rekanan-create-header h1 {
+    color: #fff;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 5px;
+}
+
+#rekanan-bank-page .rekanan-create-header p {
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Kartu form */
+
+#rekanan-bank-page .bh-form-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+/* Bagian form */
+
+#rekanan-bank-page .bh-section {
+    padding: 20px 0;
+    margin: 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+#rekanan-bank-page .bh-section:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+#rekanan-bank-page .bh-section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e2b4b;
+    margin: 0 0 16px;
+}
+
+/* Grid dua kolom */
+
+#rekanan-bank-page .bh-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    align-items: start;
+}
+
+#rekanan-bank-page .bh-form-grid > * {
+    min-width: 0;
+}
+
+/* Label dan input */
+
+#rekanan-bank-page .bh-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+#rekanan-bank-page .bh-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e2b4b;
+}
+
+#rekanan-bank-page .bh-form-group input,
+#rekanan-bank-page .bh-form-group select,
+#rekanan-bank-page .bh-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #d9e1ec;
+    border-radius: 9px;
+    background: #fff;
+    color: #1e2b4b;
+    font: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+#rekanan-bank-page .bh-form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#rekanan-bank-page .bh-form-group input:focus,
+#rekanan-bank-page .bh-form-group select:focus,
+#rekanan-bank-page .bh-form-group textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.10);
+}
+
+/* Kolom penuh */
+
+#rekanan-bank-page .bh-full-width {
+    grid-column: 1 / -1;
+}
+
+/* Upload dokumen */
+
+#rekanan-bank-page input[type="file"] {
+    padding: 8px 10px;
+    min-height: 42px;
+}
+
+#rekanan-bank-page .bh-form-group small {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Tombol tambah item */
+
+#rekanan-bank-page .bh-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#rekanan-bank-page .bh-add-button:hover {
+    background: #1d4ed8;
+}
+
+/* Area tombol akhir */
+
+#rekanan-bank-page .bh-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+#rekanan-bank-page .bh-form-actions a,
+#rekanan-bank-page .bh-form-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+#rekanan-bank-page .bh-btn-cancel {
+    background: #fff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+#rekanan-bank-page .bh-btn-save {
+    background: #5558e8;
+    color: #fff;
+    border: 1px solid #5558e8;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    #rekanan-bank-page .rekanan-create-header {
+        padding: 18px 20px;
+    }
+
+    #rekanan-bank-page .rekanan-create-header h1 {
+        font-size: 20px;
+    }
+
+    #rekanan-bank-page .bh-form-card {
+        padding: 16px;
+    }
+
+    #rekanan-bank-page .bh-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #rekanan-bank-page .bh-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ==========================================
+   ENOTARIUS
+   FORM TAMBAH REKANAN BANK
+   ========================================== */
+
+/* HEADER */
+
+#rekanan-bank-page .client-header-bh {
+    min-height: 0;
+    height: auto;
+    padding: 18px 26px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+#rekanan-bank-page .client-header-bh h2 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 8px 0 4px;
+}
+
+#rekanan-bank-page .client-header-bh p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+#rekanan-bank-page .client-header-bh .client-back {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+/* KARTU FORM */
+
+#rekanan-bank-page .bh-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-top: 0;
+    box-sizing: border-box;
+}
+
+/* JUDUL BAGIAN */
+
+#rekanan-bank-page .bh-form-card .bh-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 28px 0 16px;
+    padding: 16px 0 0;
+    border-top: 1px solid #e2e8f0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1e2b4b;
+}
+
+#rekanan-bank-page .bh-form-card
+.bh-section-title:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+#rekanan-bank-page .bh-section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4f46e5;
+    flex-shrink: 0;
+}
+
+/* SUBJUDUL */
+
+#rekanan-bank-page .bh-subsection-title {
+    margin: 24px 0 14px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e2b4b;
+}
+
+/* GRID FORM DUA KOLOM */
+
+#rekanan-bank-page .bh-form-card .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 18px;
+    width: 100%;
+    margin: 0 0 12px;
+    align-items: start;
+}
+
+/* GROUP INPUT */
+
+#rekanan-bank-page .bh-form-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    margin: 0;
+}
+
+#rekanan-bank-page .bh-form-card .form-group label {
+    display: block;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #1e2b4b;
+}
+
+/* INPUT, SELECT, TEXTAREA */
+
+#rekanan-bank-page .bh-form-card
+.form-group input,
+#rekanan-bank-page .bh-form-card
+.form-group select,
+#rekanan-bank-page .bh-form-card
+.form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 13px;
+    margin: 0;
+    border: 1px solid #d8e0eb;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1e2b4b;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+
+#rekanan-bank-page .bh-form-card
+.form-group input:focus,
+#rekanan-bank-page .bh-form-card
+.form-group select:focus,
+#rekanan-bank-page .bh-form-card
+.form-group textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.10);
+}
+
+#rekanan-bank-page .bh-form-card
+.form-group select:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* KOLOM LEBAR PENUH */
+
+#rekanan-bank-page .bh-form-card
+.form-grid > .form-full {
+    grid-column: 1 / -1;
+}
+
+/* FILE UPLOAD */
+
+#rekanan-bank-page .bh-form-card
+input[type="file"] {
+    padding: 8px 10px;
+    background: #fff;
+}
+
+#rekanan-bank-page .bh-form-card
+.form-group small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+/* KETERANGAN BAGIAN */
+
+#rekanan-bank-page .bh-form-card
+.bh-section-title + p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: -5px 0 14px;
+}
+
+/* AKTA PERUBAHAN DAN CONTACT PERSON */
+
+#rekanan-bank-page .akta-perubahan-item,
+#rekanan-bank-page .contact-person-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    box-sizing: border-box;
+}
+
+#rekanan-bank-page .akta-perubahan-header,
+#rekanan-bank-page .contact-person-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+#rekanan-bank-page .akta-perubahan-title,
+#rekanan-bank-page .contact-person-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e2b4b;
+}
+
+#rekanan-bank-page .akta-perubahan-item
+.client-detail-section {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e2b4b;
+    margin: 22px 0 14px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* TOMBOL TAMBAH */
+
+#rekanan-bank-page
+#btnTambahAktaPerubahan,
+#rekanan-bank-page
+#btnTambahContactPerson {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 16px;
+    margin: 6px 0 12px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#rekanan-bank-page
+#btnTambahAktaPerubahan:hover,
+#rekanan-bank-page
+#btnTambahContactPerson:hover {
+    background: #1d4ed8;
+}
+
+/* TOMBOL HAPUS ITEM */
+
+#rekanan-bank-page .btn-hapus-akta,
+#rekanan-bank-page .btn-hapus-contact {
+    padding: 8px 14px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* FOOTER SIMPAN */
+
+#rekanan-bank-page .bh-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+#rekanan-bank-page .bh-btn-cancel,
+#rekanan-bank-page .bh-btn-save {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 42px;
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+#rekanan-bank-page .bh-btn-cancel {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+}
+
+#rekanan-bank-page .bh-btn-save {
+    background: #5956e9;
+    border: 1px solid #5956e9;
+    color: #fff;
+}
+
+#rekanan-bank-page .bh-btn-save:hover {
+    background: #4542d5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    #rekanan-bank-page .bh-form-card {
+        padding: 18px 16px;
+    }
+
+    #rekanan-bank-page .bh-form-card .form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #rekanan-bank-page .bh-form-card
+    .form-grid > .form-full {
+        grid-column: auto;
+    }
+
+    #rekanan-bank-page .client-header-bh {
+        padding: 16px 20px;
+    }
+
+    #rekanan-bank-page .client-header-bh h2 {
+        font-size: 20px;
+    }
+
+    #rekanan-bank-page .akta-perubahan-item,
+    #rekanan-bank-page .contact-person-item {
+        padding: 14px;
+    }
+
+    #rekanan-bank-page .bh-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* =========================================
+   PENCARIAN REKANAN BANK
+========================================= */
+
+#rekanan-bank-page .rekanan-search-area {
+    margin: 12px 0 16px;
+}
+
+#rekanan-bank-page .rekanan-search-box {
+    position: relative;
+    width: 100%;
+    max-width: 495px;
+}
+
+#rekanan-bank-page .rekanan-search-box input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px 0 48px;
+    border: 1px solid #dbe3ef;
+    border-radius: 12px;
+    background: #fff;
+    color: #172554;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#rekanan-bank-page .rekanan-search-box input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, .10);
+}
+
+#rekanan-bank-page .rekanan-search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 24px;
+    pointer-events: none;
+}
+
+#rekanan-bank-page .rekanan-search-area small {
+    display: block;
+    margin-top: 8px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* =========================================
+   REKANAN BANK - DASHBOARD
+========================================= */
+
+/* HEADER RINGKAS */
+#rekanan-bank-page .rekanan-index-header {
+    padding: 22px 26px;
+    margin-bottom: 14px;
+    border-radius: 16px;
+}
+
+#rekanan-bank-page .rekanan-index-header h2 {
+    margin: 8px 0 4px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#rekanan-bank-page .rekanan-index-header p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* TOMBOL TAMBAH */
+#rekanan-bank-page .rekanan-add-action {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 14px;
+}
+
+/* KARTU STATISTIK */
+#rekanan-bank-page .client-stat-grid {
+    margin-bottom: 14px;
+}
+
+/* KARTU DAFTAR */
+#rekanan-bank-page .client-table-card {
+    padding: 20px;
+}
+
+/* JUDUL DAFTAR */
+#rekanan-bank-page .client-table-heading {
+    margin-bottom: 12px;
+}
+
+#rekanan-bank-page .client-table-heading h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#rekanan-bank-page .client-table-heading p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* PENCARIAN */
+#rekanan-bank-page .rekanan-search-area {
+    margin: 0 0 12px;
+}
+
+#rekanan-bank-page .rekanan-search-box {
+    position: relative;
+    width: 100%;
+    max-width: 495px;
+}
+
+#rekanan-bank-page .rekanan-search-box input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px 0 48px;
+    border: 1px solid #dbe3ef;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #172554;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#rekanan-bank-page .rekanan-search-box input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.10);
+}
+
+#rekanan-bank-page .rekanan-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    font-size: 22px;
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+#rekanan-bank-page .rekanan-search-area small {
+    display: block;
+    margin-top: 8px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* TABEL */
+#rekanan-bank-page .client-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#rekanan-bank-page .client-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#rekanan-bank-page .client-table th {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#rekanan-bank-page .client-table td {
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+/* PAGINATION */
+#rekanan-bank-page .rekanan-pagination {
+    margin-top: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    #rekanan-bank-page .rekanan-index-header {
+        padding: 18px;
+    }
+
+    #rekanan-bank-page .rekanan-index-header h2 {
+        font-size: 20px;
+    }
+
+    #rekanan-bank-page .client-table-card {
+        padding: 14px;
+    }
+
+    #rekanan-bank-page .rekanan-search-box {
+        max-width: 100%;
+    }
+}

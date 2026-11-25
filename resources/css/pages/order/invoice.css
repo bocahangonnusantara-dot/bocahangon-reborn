@@ -1,0 +1,1194 @@
+/* =========================================
+   DASHBOARD INVOICE
+========================================= */
+
+.invoice-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================
+   HEADER INVOICE
+========================================= */
+
+.invoice-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 30px;
+    background: #ffffff;
+    border: 1px solid #e2e7ef;
+    border-radius: 16px;
+}
+
+.invoice-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #202b49;
+}
+
+.invoice-header p {
+    margin: 0;
+    font-size: 15px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   STATISTIK INVOICE
+========================================= */
+
+.invoice-statistik {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.invoice-stat-card {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e0e5ed;
+    border-radius: 15px;
+}
+
+.invoice-stat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.invoice-stat-number {
+    margin: 14px 0 8px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #202b49;
+}
+
+.invoice-stat-description {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   TOOLBAR INVOICE
+========================================= */
+
+.invoice-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.invoice-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.invoice-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =========================================
+   INPUT DAN FILTER
+========================================= */
+
+.invoice-filter select,
+.invoice-filter input {
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 12px;
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #202b49;
+    outline: none;
+}
+
+.invoice-filter select[name="bulan"] {
+    width: 130px;
+}
+
+.invoice-filter select[name="tahun"] {
+    width: 90px;
+}
+
+.invoice-filter input {
+    flex: 1;
+    min-width: 120px;
+}
+
+.invoice-filter input:focus,
+.invoice-filter select:focus {
+    border-color: #818bad;
+}
+
+
+/* =========================================
+   STANDAR TOMBOL INVOICE
+========================================= */
+
+.invoice-btn-kembali,
+.invoice-btn-filter,
+.invoice-btn-reset,
+.invoice-btn-arsip,
+.invoice-btn-tambah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    background: #ffffff;
+    color: #202b49;
+    cursor: pointer;
+}
+
+.invoice-btn-filter,
+.invoice-btn-tambah {
+    background: #303658;
+    border-color: #303658;
+    color: #ffffff;
+}
+
+.invoice-btn-filter:hover,
+.invoice-btn-tambah:not(:disabled):hover {
+    background: #242a48;
+}
+
+.invoice-toolbar button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   TABEL DAFTAR INVOICE
+========================================= */
+
+.invoice-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e0e5ed;
+    border-radius: 14px;
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: #202b49;
+}
+
+.invoice-table thead {
+    background: #f1f4f8;
+}
+
+.invoice-table th {
+    padding: 16px 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e0e5ed;
+}
+
+.invoice-table td {
+    padding: 16px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.invoice-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* NOMOR, TANGGAL, STATUS DAN AKSI */
+
+.invoice-table th:nth-child(1),
+.invoice-table td:nth-child(1),
+.invoice-table th:nth-child(3),
+.invoice-table td:nth-child(3),
+.invoice-table th:nth-child(7),
+.invoice-table td:nth-child(7),
+.invoice-table th:nth-child(8),
+.invoice-table td:nth-child(8) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.invoice-table td:nth-child(2),
+.invoice-table td:nth-child(4) {
+    white-space: nowrap;
+}
+
+
+/* NOMINAL TAGIHAN */
+
+.invoice-table th:nth-child(6),
+.invoice-table td.invoice-nominal {
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* TABEL KOSONG */
+
+.invoice-table td.invoice-empty {
+    padding: 48px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   KELOMPOK AKSI INVOICE
+========================================= */
+
+.invoice-aksi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.invoice-btn-detail,
+.invoice-btn-edit,
+.invoice-btn-hapus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 62px;
+    height: 32px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+
+/* TOMBOL DETAIL */
+
+.invoice-btn-detail {
+    background: #303658;
+    border: 1px solid #303658;
+    color: #ffffff;
+}
+
+.invoice-btn-detail:not(:disabled):hover {
+    background: #242a48;
+}
+
+
+/* TOMBOL EDIT */
+
+.invoice-btn-edit {
+    background: #f5f7fa;
+    border: 1px solid #cbd5e1;
+    color: #303658;
+}
+
+.invoice-btn-edit:not(:disabled):hover {
+    background: #e2e8f0;
+}
+
+
+/* TOMBOL HAPUS */
+
+.invoice-btn-hapus {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+.invoice-btn-hapus:not(:disabled):hover {
+    background: #fee2e2;
+}
+
+.invoice-aksi button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   RESPONSIVE INVOICE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .invoice-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .invoice-filter {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+    }
+
+    .invoice-toolbar-actions {
+        margin-left: auto;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .invoice-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .invoice-statistik {
+        grid-template-columns: 1fr;
+    }
+
+    .invoice-filter input {
+        flex-basis: 100%;
+    }
+
+}
+/* =========================================
+   TAB DASHBOARD INVOICE
+========================================= */
+
+.invoice-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid #e0e5ed;
+    border-radius: 12px;
+}
+
+.invoice-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #64748b;
+    transition: background 0.2s ease;
+}
+
+.invoice-tab:hover {
+    background: #f1f4f8;
+    color: #303658;
+}
+
+.invoice-tab.active {
+    background: #303658;
+    color: #ffffff;
+}
+
+.invoice-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background: #e8edf4;
+    color: #303658;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.invoice-tab.active .invoice-tab-count {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+
+/* =========================================
+   TABEL DAFTAR ORDER PADA INVOICE
+========================================= */
+
+.invoice-table-order th:nth-child(5),
+.invoice-table-order td:nth-child(5) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.invoice-table-order th:nth-child(6),
+.invoice-table-order td:nth-child(6),
+.invoice-table-order th:nth-child(7),
+.invoice-table-order td:nth-child(7) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.invoice-table-order td:nth-child(4) {
+    white-space: normal;
+}
+
+.invoice-table-order td.invoice-empty {
+    text-align: center;
+}
+
+
+/* =========================================
+   STATUS INVOICE - BELUM DIBUAT
+========================================= */
+
+.invoice-status-belum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   TOMBOL BUAT INVOICE
+========================================= */
+
+.invoice-btn-buat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0 14px;
+    background: #303658;
+    border: 1px solid #303658;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.invoice-btn-buat:not(:disabled):hover {
+    background: #242a48;
+}
+
+.invoice-btn-buat:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.invoice-pagination {
+    padding: 4px 0;
+}
+
+
+/* =========================================
+   RESPONSIVE TAB
+========================================= */
+
+@media (max-width: 600px) {
+
+    .invoice-tab {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+}
+/* =========================================
+   PENYEMPURNAAN TOOLBAR INVOICE
+========================================= */
+
+.invoice-page .invoice-toolbar {
+    gap: 10px;
+}
+
+.invoice-page .invoice-filter {
+    gap: 10px;
+    align-items: center;
+}
+
+.invoice-page .invoice-filter select {
+    height: 42px;
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    color: #202b49;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   KOLOM PENCARIAN INVOICE
+========================================= */
+
+.invoice-page .invoice-search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 200px;
+}
+
+.invoice-page .invoice-search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.invoice-page .invoice-filter input.invoice-search-input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    margin: 0;
+    padding: 0 14px 0 40px;
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    color: #202b49;
+    font-size: 13px;
+    font-weight: 400;
+    outline: none;
+    box-shadow: none;
+}
+
+.invoice-page .invoice-search-input::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+    opacity: 1;
+}
+
+.invoice-page .invoice-filter input.invoice-search-input:focus {
+    background: #ffffff;
+    border-color: #818bad;
+    color: #202b49;
+    box-shadow: 0 0 0 3px rgba(48, 54, 88, 0.08);
+}
+
+
+/* =========================================
+   PENYEMPURNAAN TOMBOL TOOLBAR
+========================================= */
+
+.invoice-page .invoice-btn-filter,
+.invoice-page .invoice-btn-reset,
+.invoice-page .invoice-btn-arsip,
+.invoice-page .invoice-btn-kembali {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.invoice-page .invoice-btn-filter {
+    background: #303658;
+    border: 1px solid #303658;
+    color: #ffffff;
+}
+
+.invoice-page .invoice-btn-filter:hover {
+    background: #242a48;
+    border-color: #242a48;
+    color: #ffffff;
+}
+
+.invoice-page .invoice-btn-reset,
+.invoice-page .invoice-btn-arsip,
+.invoice-page .invoice-btn-kembali {
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    color: #303658;
+}
+
+.invoice-page .invoice-btn-reset:hover,
+.invoice-page .invoice-btn-kembali:hover {
+    background: #f1f4f8;
+}
+
+
+/* =========================================
+   PENYEMPURNAAN TABEL INVOICE
+========================================= */
+
+.invoice-page .invoice-table th {
+    padding: 15px 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.invoice-page .invoice-table td {
+    padding: 14px;
+    font-size: 13px;
+}
+
+.invoice-page .invoice-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.invoice-page .invoice-table td.invoice-nominal {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.invoice-page .invoice-table td.invoice-empty {
+    padding: 48px 20px;
+    text-align: center;
+}
+
+
+/* =========================================
+   PENYEMPURNAAN STATUS INVOICE
+========================================= */
+
+.invoice-page .invoice-status-belum {
+    min-height: 32px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   PENYEMPURNAAN TOMBOL AKSI
+========================================= */
+
+.invoice-page .invoice-btn-buat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 132px;
+    height: 34px;
+    padding: 0 12px;
+    background: #303658;
+    border: 1px solid #303658;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.invoice-page .invoice-btn-buat:not(:disabled):hover {
+    background: #242a48;
+}
+
+.invoice-page .invoice-btn-buat:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.invoice-page .invoice-btn-buat svg,
+.invoice-page .invoice-btn-filter svg,
+.invoice-page .invoice-btn-reset svg {
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE TOOLBAR INVOICE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .invoice-page .invoice-search-wrapper {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+
+    .invoice-page .invoice-btn-filter,
+    .invoice-page .invoice-btn-reset {
+        flex: 1;
+    }
+
+}
+/* =========================================
+   FORMAT TANGGAL INVOICE
+========================================= */
+
+.invoice-form #invoiceTanggalTampilan {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #202b49;
+    cursor: pointer;
+    outline: none;
+}
+
+.invoice-form #invoiceTanggalTampilan:focus {
+    border-color: #818bad;
+    box-shadow: 0 0 0 3px rgba(48, 54, 88, 0.08);
+}
+
+
+/* =========================================
+   TEXTAREA KETERANGAN INVOICE
+========================================= */
+
+.invoice-form #invoiceKeterangan {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 110px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #202b49;
+    resize: vertical;
+    outline: none;
+}
+
+.invoice-form #invoiceKeterangan::placeholder {
+    color: #94a3b8;
+}
+
+.invoice-form #invoiceKeterangan:focus {
+    border-color: #818bad;
+    box-shadow: 0 0 0 3px rgba(48, 54, 88, 0.08);
+}
+/* =========================================
+   BAGIAN 3 - IDENTITAS KLIEN
+========================================= */
+
+.invoice-form #invoiceAlamatKlien {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 14px;
+    background: #f1f4f8;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #475569;
+    resize: vertical;
+    outline: none;
+}
+/* =========================================
+   FORM BUAT INVOICE
+   BAGIAN 4 - RINCIAN TAGIHAN
+========================================= */
+
+
+/* TOOLBAR KELOMPOK */
+
+.invoice-kelompok-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.invoice-kelompok-toolbar h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #202b49;
+}
+
+.invoice-kelompok-toolbar p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* TOMBOL TAMBAH KELOMPOK */
+
+.invoice-btn-tambah-kelompok {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 18px;
+    background: #303658;
+    border: 1px solid #303658;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* DAFTAR KELOMPOK */
+
+.invoice-daftar-kelompok {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.invoice-kelompok-card {
+    min-width: 0;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+
+/* HEADER KELOMPOK */
+
+.invoice-kelompok-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #303658;
+    color: #ffffff;
+}
+
+.invoice-kelompok-nama {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.invoice-btn-edit-kelompok {
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+
+/* TABEL RINCIAN TAGIHAN */
+
+.invoice-rincian-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.invoice-rincian-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: #202b49;
+}
+
+.invoice-rincian-table thead {
+    background: #f1f4f8;
+}
+
+.invoice-rincian-table th,
+.invoice-rincian-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e9f0;
+}
+
+.invoice-rincian-table th {
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+
+/* KOLOM NOMOR */
+
+.invoice-rincian-table thead th:nth-child(1),
+.invoice-rincian-table tbody td:nth-child(1) {
+    width: 60px;
+    text-align: center;
+}
+
+
+/* KOLOM JUMLAH */
+
+.invoice-rincian-table thead th:nth-child(3),
+.invoice-rincian-table tbody td:nth-child(3) {
+    width: 190px;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* KOLOM AKSI */
+
+.invoice-rincian-table thead th:nth-child(4),
+.invoice-rincian-table tbody td:nth-child(4) {
+    width: 120px;
+    text-align: center;
+}
+
+
+/* WARNA BARIS TABEL */
+
+.invoice-rincian-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.invoice-rincian-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+
+/* TOMBOL PINDAH RINCIAN */
+
+.invoice-btn-pindah-rincian {
+    padding: 6px 12px;
+    border: 1px solid #d5ddea;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #303658;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+
+/* SUBTOTAL KELOMPOK */
+
+.invoice-rincian-table tfoot {
+    background: #edf1f7;
+    font-weight: 700;
+}
+
+.invoice-rincian-table tfoot td {
+    padding: 16px;
+    border-bottom: none;
+}
+
+.invoice-rincian-table tfoot td:nth-child(2) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* RINCIAN KOSONG */
+
+.invoice-rincian-empty {
+    padding: 32px 20px;
+    text-align: center;
+    border: 1px dashed #d5ddea;
+    border-radius: 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* VALIDASI TOTAL TAGIHAN */
+
+.invoice-validasi-tagihan {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    background: #f5f7fa;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+}
+
+.invoice-validasi-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 14px;
+    color: #334155;
+}
+
+.invoice-validasi-row strong {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.invoice-validasi-selisih {
+    padding-top: 16px;
+    border-top: 1px solid #dce3ed;
+}
+
+.invoice-selisih-sesuai {
+    color: #15803d;
+}
+
+.invoice-selisih-berbeda {
+    color: #dc2626;
+}
+
+
+/* STATUS TOMBOL BELUM AKTIF */
+
+.invoice-btn-tambah-kelompok:disabled,
+.invoice-btn-edit-kelompok:disabled,
+.invoice-btn-pindah-rincian:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .invoice-kelompok-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .invoice-kelompok-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .invoice-validasi-tagihan {
+        padding: 16px;
+    }
+
+}
+/* =========================================
+   TOTAL TAGIHAN INVOICE
+========================================= */
+
+.invoice-total-tagihan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 22px 24px;
+    background: #303658;
+    border-radius: 10px;
+    color: #ffffff;
+}
+
+.invoice-total-label {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.invoice-total-nominal {
+    font-size: 21px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   PERINGATAN KESESUAIAN TAGIHAN
+========================================= */
+
+.invoice-peringatan-tagihan {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #b91c1c;
+    font-size: 13px;
+}
+/* =========================================
+   TERBILANG INVOICE
+========================================= */
+
+.invoice-terbilang {
+    margin-top: 14px;
+    padding: 18px 22px;
+    background: #f5f7fa;
+    border: 1px solid #dce2ec;
+    border-radius: 10px;
+}
+
+.invoice-terbilang-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.invoice-terbilang-text {
+    font-size: 15px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.6;
+    color: #303658;
+}

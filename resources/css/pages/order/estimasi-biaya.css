@@ -1,0 +1,1264 @@
+
+/* =========================================
+   DASHBOARD ESTIMASI BIAYA
+========================================= */
+
+.estimasi-page {
+    width: 100%;
+}
+
+/* =========================================
+   HEADER ESTIMASI BIAYA
+========================================= */
+
+.estimasi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.estimasi-header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* =========================================
+   TOMBOL KEMBALI DAN TAMBAH
+========================================= */
+
+.estimasi-header .estimasi-btn-kembali,
+.estimasi-toolbar .estimasi-btn-tambah {
+    width: 225px;
+    height: 56px;
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 16px;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    flex-shrink: 0;
+}
+
+/* Tombol kembali */
+
+.estimasi-header .estimasi-btn-kembali {
+    background: #ffffff;
+    color: #24345c;
+    border: 1px solid #cbd5e1;
+}
+
+.estimasi-header .estimasi-btn-kembali:hover {
+    background: #f1f5f9;
+}
+
+/* Tombol tambah */
+
+.estimasi-toolbar .estimasi-btn-tambah {
+    background: #24345c;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+}
+
+.estimasi-toolbar .estimasi-btn-tambah:hover {
+    background: #344b80;
+}
+
+/* =========================================
+   TOOLBAR
+========================================= */
+
+.estimasi-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0 20px;
+}
+
+.estimasi-toolbar input {
+    width: 340px;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 16px;
+    border: 1px solid #dbe2ec;
+    border-radius: 10px;
+
+    background: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.estimasi-toolbar input:focus {
+    border-color: #6366f1;
+}
+
+/* Container tombol toolbar */
+
+.estimasi-toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* =========================================
+   TABEL ESTIMASI BIAYA
+========================================= */
+
+.estimasi-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.estimasi-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.estimasi-table thead {
+    background: #f1f5f9;
+}
+
+.estimasi-table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #1e2d50;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.estimasi-table td {
+    padding: 16px;
+    color: #334155;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.estimasi-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.estimasi-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.estimasi-table .text-center {
+    text-align: center;
+    padding: 36px 16px;
+    color: #64748b;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .estimasi-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .estimasi-header .estimasi-btn-kembali {
+        align-self: stretch;
+        width: 100%;
+    }
+
+    .estimasi-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .estimasi-toolbar input {
+        width: 100%;
+    }
+
+    .estimasi-toolbar-actions {
+        width: 100%;
+    }
+
+    .estimasi-toolbar .estimasi-btn-tambah {
+        width: 100%;
+    }
+
+    .estimasi-table {
+        min-width: 900px;
+    }
+}
+
+/* =========================================
+   PENYELARASAN POSISI TOMBOL ESTIMASI
+========================================= */
+
+@media (min-width: 769px) {
+
+    .estimasi-toolbar .estimasi-btn-tambah {
+        margin-right: 32px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .estimasi-toolbar .estimasi-btn-tambah {
+        margin-right: 0;
+    }
+
+}
+
+/* =========================================
+   RINGKASAN DASHBOARD ESTIMASI BIAYA
+========================================= */
+
+.estimasi-statistik {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+/* KARTU STATISTIK */
+
+.estimasi-stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* JUDUL KARTU */
+
+.estimasi-stat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* ANGKA STATISTIK */
+
+.estimasi-stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e2d50;
+    margin-top: 14px;
+    line-height: 1.2;
+}
+
+/* KETERANGAN */
+
+.estimasi-stat-description {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   RESPONSIVE STATISTIK
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .estimasi-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .estimasi-statistik {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .estimasi-stat-card {
+        padding: 20px;
+    }
+
+    .estimasi-stat-number {
+        font-size: 28px;
+    }
+
+}
+/* =========================================
+   HALAMAN TAMBAH ESTIMASI BIAYA
+========================================= */
+
+.estimasi-form-container {
+    margin-top: 24px;
+    padding: 32px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.estimasi-form-container h2 {
+    margin: 0 0 12px;
+
+    font-size: 20px;
+    font-weight: 600;
+    color: #1e2d50;
+}
+
+.estimasi-form-container p {
+    margin: 0;
+
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* =========================================
+   TOMBOL TAMBAH ESTIMASI
+========================================= */
+
+.estimasi-toolbar .estimasi-btn-tambah {
+    text-decoration: none;
+}
+
+/* =========================================
+   DASHBOARD - TOMBOL DETAIL DAN EDIT
+========================================= */
+
+.estimasi-aksi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.estimasi-btn-detail,
+.estimasi-btn-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 64px;
+    padding: 8px 12px;
+
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+/* Tombol Detail */
+
+.estimasi-btn-detail {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.estimasi-btn-detail:hover {
+    background: #dbeafe;
+}
+
+/* Tombol Edit */
+
+.estimasi-btn-edit {
+    background: #f8fafc;
+    color: #24345c;
+    border: 1px solid #cbd5e1;
+}
+
+.estimasi-btn-edit:hover {
+    background: #e2e8f0;
+}
+
+/* =========================================
+   DASHBOARD - TOMBOL HAPUS ESTIMASI
+========================================= */
+
+.estimasi-btn-hapus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    padding: 8px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.estimasi-btn-hapus:hover {
+    background: #fee2e2;
+}
+
+/* =========================================
+   ARSIP - TOMBOL PULIHKAN ESTIMASI
+========================================= */
+
+.estimasi-btn-pulihkan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 85px;
+    padding: 8px 12px;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    background: #f0fdf4;
+    color: #15803d;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.estimasi-btn-pulihkan:hover {
+    background: #dcfce7;
+}
+
+.estimasi-btn-pulihkan:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   DASHBOARD - TOMBOL ARSIP DAN TAMBAH
+========================================= */
+
+.estimasi-toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.estimasi-toolbar-actions .estimasi-btn-kembali,
+.estimasi-toolbar-actions .estimasi-btn-tambah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .estimasi-toolbar-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   DASHBOARD - TOMBOL LIHAT ARSIP
+========================================= */
+
+.estimasi-toolbar-actions .estimasi-btn-kembali {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 160px;
+    min-height: 60px;
+    padding: 12px 20px;
+
+    background: #ffffff;
+    color: #29345f;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.estimasi-toolbar-actions .estimasi-btn-kembali:hover {
+    background: #eef2ff;
+    border-color: #29345f;
+    color: #29345f;
+}
+
+.estimasi-toolbar-actions .estimasi-btn-kembali:focus-visible {
+    outline: 2px solid #29345f;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   DASHBOARD - FORM PENCARIAN ESTIMASI
+========================================= */
+
+.estimasi-form-pencarian {
+    width: 365px;
+    max-width: 100%;
+}
+
+.estimasi-form-pencarian input[type="search"] {
+    width: 100%;
+}
+
+/* =========================================
+   DETAIL ESTIMASI - KEPUTUSAN KLIEN
+========================================= */
+
+.estimasi-keputusan {
+    padding: 24px;
+}
+
+.estimasi-keputusan h3 {
+    margin-bottom: 10px;
+}
+
+.estimasi-keputusan-deskripsi {
+    margin-bottom: 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.estimasi-keputusan-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #334155;
+}
+
+.estimasi-keputusan-info strong {
+    color: #29345f;
+}
+
+.estimasi-keputusan-aksi {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.estimasi-btn-setujui,
+.estimasi-btn-tolak {
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.estimasi-btn-setujui {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+.estimasi-btn-tolak {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+.estimasi-btn-setujui:disabled,
+.estimasi-btn-tolak:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   FILTER ESTIMASI BIAYA - MODERN
+========================================= */
+
+.estimasi-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.estimasi-form-filter {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex: 1 1 650px;
+    min-width: 0;
+}
+
+.estimasi-form-filter select,
+.estimasi-form-filter input[type="search"] {
+    box-sizing: border-box;
+    height: 46px;
+    border: 1px solid #d8dfeb;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172b4d;
+    font-size: 14px;
+    padding: 0 14px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.estimasi-form-filter select {
+    width: 145px;
+    cursor: pointer;
+}
+
+.estimasi-form-filter select[name="tahun"] {
+    width: 105px;
+}
+
+.estimasi-form-filter input[type="search"] {
+    width: 230px;
+    min-width: 0;
+    flex: 1 1 180px;
+}
+
+.estimasi-form-filter select:focus,
+.estimasi-form-filter input[type="search"]:focus {
+    border-color: #5365a0;
+    box-shadow: 0 0 0 3px rgba(83, 101, 160, .12);
+}
+
+.estimasi-form-filter .estimasi-btn-filter {
+    height: 46px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: #2d365d;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s, transform .2s;
+}
+
+.estimasi-form-filter .estimasi-btn-filter:hover {
+    background: #202947;
+    transform: translateY(-1px);
+}
+
+.estimasi-toolbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .estimasi-toolbar {
+        align-items: stretch;
+    }
+
+    .estimasi-form-filter {
+        flex: 1 1 100%;
+    }
+
+    .estimasi-form-filter select {
+        flex: 1 1 120px;
+        width: auto;
+    }
+
+    .estimasi-form-filter input[type="search"] {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .estimasi-form-filter .estimasi-btn-filter {
+        flex: 1 1 100%;
+    }
+}
+
+.estimasi-btn-reset-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0 16px;
+    border: 1px solid #d8dfeb;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #2d365d;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.estimasi-btn-reset-filter:hover {
+    background: #f1f4f9;
+}
+
+/* =========================================
+   DETAIL ESTIMASI BIAYA - MODERN
+========================================= */
+
+.estimasi-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-bottom: 32px;
+}
+
+/* KARTU INFORMASI */
+
+.estimasi-detail-page .estimasi-table-wrapper {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow-x: auto;
+    box-shadow: 0 4px 16px rgba(25, 40, 75, 0.035);
+}
+
+/* JUDUL SETIAP BAGIAN */
+
+.estimasi-detail-page .estimasi-table-wrapper > h3 {
+    margin: 0;
+    padding: 20px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #24345c;
+    background: #ffffff;
+    border-bottom: 1px solid #e9edf5;
+}
+
+/* TABEL DETAIL */
+
+.estimasi-detail-page .estimasi-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.estimasi-detail-page .estimasi-table thead {
+    background: #f4f7fc;
+}
+
+.estimasi-detail-page .estimasi-table th {
+    padding: 15px 20px;
+    color: #334466;
+    font-weight: 600;
+    border-bottom: 1px solid #e9edf5;
+}
+
+.estimasi-detail-page .estimasi-table td {
+    padding: 15px 20px;
+    color: #334155;
+    line-height: 1.65;
+    vertical-align: middle;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.estimasi-detail-page .estimasi-table tbody tr:last-child th,
+.estimasi-detail-page .estimasi-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.estimasi-detail-page .estimasi-table tbody tr:hover {
+    background: #f8faff;
+}
+
+/* TABEL INFORMASI DUA KOLOM */
+
+.estimasi-detail-page .estimasi-table:not(:has(thead)) th {
+    width: 32%;
+    background: #fbfcff;
+    white-space: normal;
+}
+
+/* KEPUTUSAN KLIEN */
+
+.estimasi-detail-page .estimasi-keputusan {
+    padding: 0 24px 24px;
+}
+
+.estimasi-detail-page .estimasi-keputusan > h3 {
+    margin: 0 -24px 20px;
+}
+
+.estimasi-detail-page .estimasi-keputusan-info {
+    background: #f4f7fc;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .estimasi-detail-page {
+        gap: 16px;
+    }
+
+    .estimasi-detail-page .estimasi-table-wrapper > h3 {
+        padding: 16px;
+    }
+
+    .estimasi-detail-page .estimasi-table th,
+    .estimasi-detail-page .estimasi-table td {
+        padding: 12px 14px;
+    }
+
+    .estimasi-detail-page .estimasi-table:has(thead) {
+        min-width: 760px;
+    }
+
+    .estimasi-detail-page .estimasi-keputusan {
+        padding: 0 16px 20px;
+    }
+
+    .estimasi-detail-page .estimasi-keputusan > h3 {
+        margin-left: -16px;
+        margin-right: -16px;
+    }
+}
+
+/* =========================================
+   RINGKASAN DETAIL ESTIMASI BIAYA
+========================================= */
+
+.estimasi-detail-page .estimasi-ringkasan-card {
+    overflow: hidden;
+}
+
+.estimasi-detail-page .estimasi-ringkasan-content {
+    padding: 24px;
+}
+
+.estimasi-detail-page .estimasi-ringkasan-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 4px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 14px;
+}
+
+.estimasi-detail-page .estimasi-ringkasan-row span {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.estimasi-detail-page .estimasi-ringkasan-row strong {
+    color: #24345c;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.estimasi-detail-page .estimasi-ringkasan-row:last-of-type {
+    border-bottom: none;
+}
+
+.estimasi-detail-page .estimasi-ringkasan-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 24px 28px;
+    background: #2d365d;
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+.estimasi-detail-page .estimasi-ringkasan-total span {
+    color: #dce5ff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+}
+
+.estimasi-detail-page .estimasi-ringkasan-total strong {
+    color: #ffffff;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .estimasi-detail-page .estimasi-ringkasan-content {
+        padding: 16px;
+    }
+
+    .estimasi-detail-page .estimasi-ringkasan-row {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .estimasi-detail-page .estimasi-ringkasan-total {
+        padding: 20px;
+    }
+}
+/* Detail Estimasi Biaya — tambahkan di akhir estimasi-biaya.css */
+.estimasi-detail-modern { gap: 18px; }
+.estimasi-detail-modern .estimasi-table-wrapper { min-width: 0; }
+.estimasi-detail-modern .estimasi-detail-hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 30px; }
+.estimasi-detail-modern .estimasi-detail-eyebrow { display: block; font-size: 11px; letter-spacing: 1.2px; font-weight: 700; color: #64748b; margin-bottom: 8px; }
+.estimasi-detail-modern .estimasi-detail-hero h1 { font-size: clamp(19px, 2vw, 26px); overflow-wrap: anywhere; }
+.estimasi-detail-modern .estimasi-detail-hero-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.estimasi-detail-modern .estimasi-detail-status { display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #fef3c7; color: #92400e; white-space: nowrap; }
+.estimasi-detail-modern .estimasi-detail-status--disetujui { background: #dcfce7; color: #166534; }
+.estimasi-detail-modern .estimasi-detail-status--tidak_dilanjutkan { background: #fee2e2; color: #991b1b; }
+.estimasi-detail-modern .estimasi-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.estimasi-detail-modern .estimasi-detail-info-card { overflow: hidden; }
+.estimasi-detail-modern .estimasi-detail-fields { margin: 0; padding: 8px 22px 14px; }
+.estimasi-detail-modern .estimasi-detail-fields > div { display: grid; grid-template-columns: minmax(110px, 38%) minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid #eef2f7; font-size: 13px; }
+.estimasi-detail-modern .estimasi-detail-fields > div:last-child { border-bottom: 0; }
+.estimasi-detail-modern .estimasi-detail-fields dt { color: #64748b; font-weight: 600; }
+.estimasi-detail-modern .estimasi-detail-fields dd { margin: 0; color: #1e2d50; font-weight: 600; overflow-wrap: anywhere; }
+.estimasi-detail-modern .estimasi-table-wrapper:has(.estimasi-table) { overflow-x: auto; }
+.estimasi-detail-modern .estimasi-detail-objek .estimasi-table { min-width: 1050px; }
+.estimasi-detail-modern .estimasi-detail-rincian .estimasi-table { min-width: 700px; }
+.estimasi-detail-modern .estimasi-detail-pajak .estimasi-table { min-width: 700px; }
+.estimasi-detail-modern .estimasi-table:has(thead) th, .estimasi-detail-modern .estimasi-table:has(thead) td { padding: 13px 16px; }
+.estimasi-detail-modern .estimasi-table:has(thead) td { overflow-wrap: anywhere; }
+.estimasi-detail-modern .estimasi-ringkasan-content { padding: 16px 24px 24px; }
+.estimasi-detail-modern .estimasi-ringkasan-row { padding: 13px 4px; }
+.estimasi-detail-modern .estimasi-ringkasan-total { width: 100%; box-sizing: border-box; margin-top: 18px; padding: 22px 26px; }
+.estimasi-detail-modern .estimasi-detail-keputusan { padding-bottom: 24px; }
+.estimasi-detail-modern .estimasi-detail-keputusan .estimasi-keputusan-deskripsi, .estimasi-detail-modern .estimasi-detail-keputusan .estimasi-keputusan-info, .estimasi-detail-modern .estimasi-detail-keputusan .estimasi-keputusan-aksi { margin-left: 24px; margin-right: 24px; }
+@media (max-width: 900px) { .estimasi-detail-modern .estimasi-detail-grid { grid-template-columns: 1fr; } .estimasi-detail-modern .estimasi-detail-hero { align-items: flex-start; flex-direction: column; } .estimasi-detail-modern .estimasi-detail-hero-actions { justify-content: flex-start; } }
+@media (max-width: 600px) { .estimasi-detail-modern .estimasi-detail-hero { padding: 20px; } .estimasi-detail-modern .estimasi-detail-fields { padding: 8px 16px; } .estimasi-detail-modern .estimasi-detail-fields > div { grid-template-columns: 1fr; gap: 3px; } .estimasi-detail-modern .estimasi-ringkasan-content { padding: 14px; } .estimasi-detail-modern .estimasi-detail-keputusan .estimasi-keputusan-deskripsi, .estimasi-detail-modern .estimasi-detail-keputusan .estimasi-keputusan-info, .estimasi-detail-modern .estimasi-detail-keputusan .estimasi-keputusan-aksi { margin-left: 16px; margin-right: 16px; } }
+/* =========================================
+   TOMBOL PREVIEW ESTIMASI BIAYA
+========================================= */
+
+.estimasi-btn-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    background: #293a63;
+    color: #ffffff;
+
+    border: 1px solid #293a63;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+.estimasi-btn-preview:hover {
+    background: #1c2b4d;
+    color: #ffffff;
+}
+/* =========================================
+   TOMBOL TINDAK LANJUT ESTIMASI BIAYA
+========================================= */
+
+.estimasi-tindak-lanjut-aksi {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.estimasi-btn-tindak-lanjut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    background: #2d3659;
+    color: #ffffff;
+    border: 1px solid #2d3659;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.estimasi-btn-tindak-lanjut:hover {
+    background: #1e2947;
+    border-color: #1e2947;
+}
+/* =========================================
+   TOMBOL TINDAK LANJUT - TABEL DASHBOARD
+========================================= */
+
+.estimasi-btn-tindak-lanjut-tabel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    background: #2d3659;
+    color: #ffffff;
+    border: 1px solid #2d3659;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.estimasi-btn-tindak-lanjut-tabel:hover {
+    background: #1e2947;
+    border-color: #1e2947;
+}
+/* =========================================
+   FINALISASI TAMPILAN DASHBOARD ESTIMASI BIAYA
+========================================= */
+
+/* TOOLBAR DASHBOARD */
+
+.estimasi-page > .estimasi-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* FORM FILTER */
+
+.estimasi-page .estimasi-form-filter {
+    display: flex;
+    align-items: center;
+    flex: 1 1 580px;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* UKURAN DROPDOWN DAN PENCARIAN */
+
+.estimasi-page .estimasi-form-filter select,
+.estimasi-page .estimasi-form-filter input[type="search"] {
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    font-size: 13px;
+}
+
+.estimasi-page .estimasi-form-filter select[name="bulan"] {
+    width: 130px;
+}
+
+.estimasi-page .estimasi-form-filter select[name="tahun"] {
+    width: 90px;
+}
+
+.estimasi-page .estimasi-form-filter input[type="search"] {
+    flex: 1 1 180px;
+    min-width: 160px;
+}
+
+/* PENYERAGAMAN TOMBOL TOOLBAR */
+
+.estimasi-page .estimasi-form-filter .estimasi-btn-filter,
+.estimasi-page .estimasi-form-filter .estimasi-btn-reset-filter,
+.estimasi-page .estimasi-toolbar-actions .estimasi-btn-kembali,
+.estimasi-page .estimasi-toolbar-actions .estimasi-btn-tambah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-width: 0;
+
+    height: 40px;
+    min-height: 40px;
+    max-height: 40px;
+
+    padding: 0 16px;
+    margin: 0;
+
+    box-sizing: border-box;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+
+    flex-shrink: 0;
+}
+
+/* CONTAINER TOMBOL TOOLBAR */
+
+.estimasi-page .estimasi-toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* =========================================
+   PERAPIAN TABEL DASHBOARD
+========================================= */
+
+.estimasi-page > .estimasi-table-wrapper .estimasi-table {
+    width: 100%;
+    table-layout: auto;
+    font-size: 13px;
+}
+
+.estimasi-page > .estimasi-table-wrapper .estimasi-table th,
+.estimasi-page > .estimasi-table-wrapper .estimasi-table td {
+    padding: 14px 10px;
+    vertical-align: middle;
+}
+
+/* KOLOM NOMOR URUT */
+
+.estimasi-page > .estimasi-table-wrapper .estimasi-table th:nth-child(1),
+.estimasi-page > .estimasi-table-wrapper .estimasi-table td:nth-child(1) {
+    width: 40px;
+    text-align: center;
+}
+
+/* KOLOM NOMOR ESTIMASI */
+
+.estimasi-page > .estimasi-table-wrapper .estimasi-table th:nth-child(2),
+.estimasi-page > .estimasi-table-wrapper .estimasi-table td:nth-child(2) {
+    white-space: nowrap;
+}
+
+/* KOLOM TANGGAL - SATU BARIS */
+
+.estimasi-page > .estimasi-table-wrapper .estimasi-table th:nth-child(3),
+.estimasi-page > .estimasi-table-wrapper .estimasi-table td:nth-child(3) {
+    min-width: 100px;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    text-align: center;
+}
+
+/* KOLOM NOMINAL ESTIMASI */
+
+.estimasi-page > .estimasi-table-wrapper .estimasi-table th:nth-child(6),
+.estimasi-page > .estimasi-table-wrapper .estimasi-table td:nth-child(6) {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* KOLOM STATUS */
+
+.estimasi-page > .estimasi-table-wrapper .estimasi-table th:nth-child(7),
+.estimasi-page > .estimasi-table-wrapper .estimasi-table td:nth-child(7) {
+    text-align: center;
+}
+
+/* KOLOM AKSI */
+
+.estimasi-page > .estimasi-table-wrapper .estimasi-table th:nth-child(8),
+.estimasi-page > .estimasi-table-wrapper .estimasi-table td:nth-child(8) {
+    text-align: center;
+}
+
+/* =========================================
+   PENYERAGAMAN TOMBOL AKSI TABEL
+========================================= */
+
+.estimasi-page .estimasi-aksi {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.estimasi-page .estimasi-aksi .estimasi-btn-detail,
+.estimasi-page .estimasi-aksi .estimasi-btn-edit,
+.estimasi-page .estimasi-aksi .estimasi-btn-hapus,
+.estimasi-page .estimasi-aksi .estimasi-btn-tindak-lanjut-tabel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+
+    min-width: 58px;
+    padding: 0 10px;
+    margin: 0;
+
+    box-sizing: border-box;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+
+    white-space: nowrap;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+/* EDIT DAN TINDAK LANJUT SELEBAR */
+
+.estimasi-page .estimasi-aksi .estimasi-btn-edit,
+.estimasi-page .estimasi-aksi .estimasi-btn-tindak-lanjut-tabel {
+    width: 100px;
+}
+
+/* =========================================
+   RESPONSIVE DASHBOARD
+========================================= */
+
+@media (max-width: 768px) {
+
+    .estimasi-page > .estimasi-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .estimasi-page .estimasi-form-filter {
+        flex: 1 1 auto;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .estimasi-page .estimasi-toolbar-actions {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .estimasi-page > .estimasi-table-wrapper .estimasi-table {
+        min-width: 1000px;
+    }
+}

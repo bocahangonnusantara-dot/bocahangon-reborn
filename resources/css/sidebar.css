@@ -1,0 +1,163 @@
+
+/* ========================================
+   eNotarius - Sidebar
+======================================== */
+
+.app-sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    background: var(--primary);
+    color: #ffffff;
+    transition: transform 0.25s ease;
+}
+
+/* Logo dan identitas */
+.sidebar-brand {
+    min-height: 88px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.brand-info h2 {
+    font-size: 19px;
+    margin: 0 0 4px;
+}
+
+.brand-info p {
+    margin: 0;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+/* Navigasi */
+
+/* ========================================
+   Sidebar Navigation - Clean Scrollbar
+======================================== */
+
+.sidebar-navigation {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 18px 12px;
+
+    /* Firefox */
+    scrollbar-width: none;
+
+    /* Internet Explorer / Edge lama */
+    -ms-overflow-style: none;
+}
+
+/* Chrome, Edge Chromium, Safari */
+.sidebar-navigation::-webkit-scrollbar {
+    display: none;
+}
+
+
+.sidebar-section-title {
+    padding: 8px 12px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #94a3b8;
+}
+
+.sidebar-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-menu-item {
+    margin-bottom: 3px;
+}
+
+.sidebar-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #dbe5f2;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s ease;
+}
+
+.sidebar-menu-link:hover {
+    background: rgba(255,255,255,0.10);
+    color: #ffffff;
+}
+
+.sidebar-menu-link.active {
+    background: #315a92;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.sidebar-menu-link[aria-disabled="true"] {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.menu-icon {
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+    font-size: 17px;
+}
+
+.menu-text {
+    flex: 1;
+}
+
+/* Footer */
+.sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* Sidebar tertutup */
+body.sidebar-collapsed .app-sidebar {
+    transform: translateX(-100%);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .app-sidebar {
+        box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+        transform: translateX(-100%);
+    }
+
+    body.sidebar-open .app-sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-collapsed .app-sidebar {
+        transform: translateX(-100%);
+    }
+}

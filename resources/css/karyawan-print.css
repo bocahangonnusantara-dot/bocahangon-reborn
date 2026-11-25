@@ -1,0 +1,386 @@
+
+/* ==========================================
+   ENOTARIUS - CORPORATE NAVY PROFILE
+   A4 PORTRAIT
+========================================== */
+
+:root {
+    --navy: #202D50;
+    --navy-dark: #182542;
+    --indigo: #5546e8;
+    --text: #202D50;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #edf1f7;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+}
+
+/* TOOLBAR */
+
+.toolbar {
+    width: 210mm;
+    max-width: calc(100% - 30px);
+    margin: 22px auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.toolbar a,
+.toolbar button {
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.toolbar-back {
+    background: white;
+    color: var(--navy);
+    border: 1px solid #d6deea;
+}
+
+.toolbar-print {
+    background: var(--indigo);
+    color: white;
+    border: 1px solid var(--indigo);
+}
+
+/* KERTAS A4 */
+
+.paper {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 30px;
+    background: white;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, .12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* HEADER NAVY */
+
+.document-header {
+    background: var(--navy);
+    color: white;
+    padding: 15mm 16mm 12mm;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header-eyebrow {
+    margin: 0 0 7px;
+    color: #b9c7e4;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.document-header h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.header-description {
+    margin: 8px 0 0;
+    color: #d5deef;
+    font-size: 10px;
+}
+
+.header-logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    background: white;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* BODY DOKUMEN */
+
+.document-body {
+    padding: 11mm 16mm 0;
+    flex: 1;
+}
+
+/* KARTU PROFIL */
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #f5f7fb;
+    border: 1px solid #e4eaf3;
+    border-radius: 9px;
+}
+
+.photo {
+    width: 75px;
+    height: 90px;
+    flex-shrink: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #e9eef5;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #94a3b8;
+}
+
+.profile-info {
+    min-width: 0;
+}
+
+.profile-eyebrow {
+    margin: 0 0 7px;
+    color: #64748b;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.profile-info h2 {
+    margin: 0 0 7px;
+    color: var(--navy);
+    font-size: 18px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.profile-position {
+    margin: 0 0 9px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.status-active {
+    background: #e7f6ec;
+    color: #15803d;
+}
+
+.status-inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* SECTION */
+
+.section {
+    margin-top: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    padding: 8px 11px;
+    border-radius: 3px;
+    background: var(--navy);
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: .4px;
+}
+
+.section-title span {
+    color: #a5b4fc;
+    font-size: 10px;
+}
+
+/* DATA */
+
+.data-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px 23px;
+    padding: 0 3px;
+}
+
+.field {
+    min-width: 0;
+    font-size: 10px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.field-label {
+    margin-bottom: 3px;
+    color: #64748b;
+    font-size: 9px;
+}
+
+.field-value {
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: pre-line;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+/* FOOTER */
+
+.document-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 16mm 0;
+    padding: 10px 0 12mm;
+    border-top: 1px solid var(--border);
+    color: #94a3b8;
+    font-size: 9px;
+}
+
+/* PRINT */
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .toolbar {
+        display: none !important;
+    }
+
+    .paper {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .document-header,
+    .profile-card,
+    .section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .section {
+        margin-top: 9px;
+    }
+
+    .data-grid {
+        row-gap: 7px;
+    }
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 850px) {
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    .paper {
+        width: calc(100% - 24px);
+        min-height: auto;
+    }
+
+    .document-header {
+        padding: 28px;
+    }
+
+    .document-body {
+        padding: 25px;
+    }
+
+    .document-footer {
+        margin: 12px 25px 0;
+        padding-bottom: 25px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .document-header h1 {
+        font-size: 18px;
+    }
+
+    .header-logo {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    .data-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+}

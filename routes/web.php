@@ -1,0 +1,1035 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\WilayahController;
+use App\Http\Controllers\NotaryPpatProfileController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\ClientIndividualController;
+use App\Http\Controllers\KlienBadanHukumController;
+use App\Http\Controllers\RekananNotarisPpatController;
+use App\Http\Controllers\RekananBankController;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\EstimasiBiayaController;
+use App\Http\Controllers\OrderPekerjaanController;
+use App\Http\Controllers\ReferensiKlienController;
+use App\Http\Controllers\InvoiceController;
+
+// AUTENTIKASI
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.process');
+});
+Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
+
+// HALAMAN INTERNAL (WAJIB LOGIN)
+Route::middleware('auth')->group(function () {
+    // BERANDA
+    Route::view('/', 'beranda')->name('beranda');
+    // INPUT DATA
+    Route::view('/input-data', 'input-data.index')->name('input-data');
+
+    // NOTARIS & PPAT
+    Route::post('/input-data/notaris-ppat/simpan-bagian', [NotaryPpatProfileController::class, 'storeSection'])->name('notaris-ppat.simpan-bagian');
+    Route::get('/input-data/notaris-ppat/sertifikat', [NotaryPpatProfileController::class, 'certificates'])->name('notaris-ppat.sertifikat.index');
+    Route::post('/input-data/notaris-ppat/sertifikat', [NotaryPpatProfileController::class, 'storeCertificate'])->name('notaris-ppat.sertifikat.store');
+    Route::delete('/input-data/notaris-ppat/sertifikat/{certificate}', [NotaryPpatProfileController::class, 'deleteCertificate'])->name('notaris-ppat.sertifikat.destroy');
+    Route::put('/input-data/notaris-ppat/sertifikat/{certificate}', [NotaryPpatProfileController::class, 'updateCertificate'])->name('notaris-ppat.sertifikat.update');
+    Route::get('/input-data/notaris-ppat/educations', [NotaryPpatProfileController::class, 'educations'])->name('notaris-ppat.educations.index');
+    Route::post('/input-data/notaris-ppat/educations', [NotaryPpatProfileController::class, 'storeEducation'])->name('notaris-ppat.educations.store');
+    Route::post('/input-data/notaris-ppat/educations/{education}', [NotaryPpatProfileController::class, 'updateEducation'])->name('notaris-ppat.educations.update');
+    Route::delete('/input-data/notaris-ppat/educations/{education}', [NotaryPpatProfileController::class, 'deleteEducation'])->name('notaris-ppat.educations.destroy');
+    Route::get('/input-data/notaris-ppat/work-experiences', [NotaryPpatProfileController::class, 'workExperiences'])->name('notaris-ppat.work-experiences.index');
+    Route::post('/input-data/notaris-ppat/work-experiences', [NotaryPpatProfileController::class, 'storeWorkExperience'])->name('notaris-ppat.work-experiences.store');
+    Route::post('/input-data/notaris-ppat/work-experiences/{experience}', [NotaryPpatProfileController::class, 'updateWorkExperience'])->name('notaris-ppat.work-experiences.update');
+    Route::delete('/input-data/notaris-ppat/work-experiences/{experience}', [NotaryPpatProfileController::class, 'deleteWorkExperience'])->name('notaris-ppat.work-experiences.destroy');
+    Route::get('/input-data/notaris-ppat/bank-partners', [NotaryPpatProfileController::class, 'bankPartners'])->name('notaris-ppat.bank-partners.index');
+    Route::post('/input-data/notaris-ppat/bank-partners', [NotaryPpatProfileController::class, 'storeBankPartner'])->name('notaris-ppat.bank-partners.store');
+    Route::post('/input-data/notaris-ppat/bank-partners/{partner}', [NotaryPpatProfileController::class, 'updateBankPartner'])->name('notaris-ppat.bank-partners.update');
+    Route::delete('/input-data/notaris-ppat/bank-partners/{partner}', [NotaryPpatProfileController::class, 'deleteBankPartner'])->name('notaris-ppat.bank-partners.destroy');
+    Route::get('/input-data/notaris-ppat', [NotaryPpatProfileController::class, 'index'])->name('input-data.notaris-ppat');
+    Route::post('/input-data/notaris-ppat/simpan', [NotaryPpatProfileController::class, 'store'])->name('notaris-ppat.simpan');
+    Route::get('/input-data/notaris-ppat/profile', [NotaryPpatProfileController::class, 'profile'])->name('notaris-ppat.profile');
+
+    // KARYAWAN
+    Route::get('/input-data/karyawan', [EmployeeController::class, 'index'])->name('input-data.karyawan');
+    Route::get('/input-data/karyawan/create', [EmployeeController::class, 'create'])->name('input-data.karyawan.create');
+    Route::post('/input-data/karyawan', [EmployeeController::class, 'store'])->name('input-data.karyawan.store');
+    Route::get('/input-data/karyawan/{employee}', [EmployeeController::class, 'show'])->name('input-data.karyawan.show');
+    Route::get('/input-data/karyawan/{employee}/edit', [EmployeeController::class, 'edit'])->name('input-data.karyawan.edit');
+    Route::put('/input-data/karyawan/{employee}', [EmployeeController::class, 'update'])->name('input-data.karyawan.update');
+    Route::delete('/input-data/karyawan/{employee}', [EmployeeController::class, 'destroy'])->name('input-data.karyawan.destroy');
+    Route::get('/input-data/karyawan/{employee}/print', [EmployeeController::class, 'print'])->name('input-data.karyawan.print');
+    Route::get('/input-data/karyawan/{employee}/photo', [EmployeeController::class, 'photo'])->name('input-data.karyawan.photo');
+
+    // KLIEN PERORANGAN
+    Route::get('/input-data/klien-perorangan', [ClientIndividualController::class, 'index'])->name('input-data.klien-perorangan');
+    Route::get('/input-data/klien-perorangan/create', [ClientIndividualController::class, 'create'])->name('input-data.klien-perorangan.create');
+    Route::post('/input-data/klien-perorangan', [ClientIndividualController::class, 'store'])->name('input-data.klien-perorangan.store');
+    Route::get('/input-data/klien-perorangan/{client}', [ClientIndividualController::class, 'show'])->name('input-data.klien-perorangan.show');
+    Route::get('/input-data/klien-perorangan/{client}/edit', [ClientIndividualController::class, 'edit'])->name('input-data.klien-perorangan.edit');
+    Route::put('/input-data/klien-perorangan/{client}', [ClientIndividualController::class, 'update'])->name('input-data.klien-perorangan.update');
+    Route::delete('/input-data/klien-perorangan/{client}', [ClientIndividualController::class, 'destroy'])->name('input-data.klien-perorangan.destroy');
+    Route::get('/input-data/klien-perorangan/{client}/print', [ClientIndividualController::class, 'print'])->name('input-data.klien-perorangan.print');
+
+    // KLIEN BADAN HUKUM
+    Route::get('/input-data/klien-badan-hukum', [KlienBadanHukumController::class, 'index'])->name('input-data.klien-badan-hukum');
+    Route::get('/input-data/klien-badan-hukum/create', [KlienBadanHukumController::class, 'create'])->name('input-data.klien-badan-hukum.create');
+    Route::post('/input-data/klien-badan-hukum', [KlienBadanHukumController::class, 'store'])->name('input-data.klien-badan-hukum.store');
+    Route::get('/input-data/klien-badan-hukum/{client}', [KlienBadanHukumController::class, 'show'])->name('input-data.klien-badan-hukum.show');
+    Route::get('/input-data/klien-badan-hukum/{client}/edit', [KlienBadanHukumController::class, 'edit'])->name('input-data.klien-badan-hukum.edit');
+    Route::put('/input-data/klien-badan-hukum/{client}', [KlienBadanHukumController::class, 'update'])->name('input-data.klien-badan-hukum.update');
+    Route::delete('/input-data/klien-badan-hukum/{client}', [KlienBadanHukumController::class, 'destroy'])->name('input-data.klien-badan-hukum.destroy');
+        // ==========================================
+    // REFERENSI KLIEN
+    // ESTIMASI BIAYA DAN BUAT ORDER
+    // ==========================================
+
+    Route::get(
+        '/referensi/klien',
+        [ReferensiKlienController::class, 'index']
+    )->name('referensi.klien');
+    // REKANAN NOTARIS & PPAT
+    Route::get('/input-data/rekanan-notaris-ppat', [RekananNotarisPpatController::class, 'index'])->name('input-data.rekanan-notaris-ppat');
+    Route::get('/input-data/rekanan-notaris-ppat/create', [RekananNotarisPpatController::class, 'create'])->name('input-data.rekanan-notaris-ppat.create');
+    Route::post('/input-data/rekanan-notaris-ppat', [RekananNotarisPpatController::class, 'store'])->name('input-data.rekanan-notaris-ppat.store');
+    Route::get('/input-data/rekanan-notaris-ppat/{rekanan}', [RekananNotarisPpatController::class, 'show'])->name('input-data.rekanan-notaris-ppat.show');
+    Route::get('/input-data/rekanan-notaris-ppat/{rekanan}/edit', [RekananNotarisPpatController::class, 'edit'])->name('input-data.rekanan-notaris-ppat.edit');
+    Route::put('/input-data/rekanan-notaris-ppat/{rekanan}', [RekananNotarisPpatController::class, 'update'])->name('input-data.rekanan-notaris-ppat.update');
+    Route::delete('/input-data/rekanan-notaris-ppat/{rekanan}', [RekananNotarisPpatController::class, 'destroy'])->name('input-data.rekanan-notaris-ppat.destroy');
+    
+    // ==========================================
+    // REKANAN BANK / LEMBAGA KEUANGAN
+    // ==========================================
+
+    Route::get('/input-data/rekanan-bank', [RekananBankController::class, 'index'])->name('input-data.rekanan-bank');
+    Route::get('/input-data/rekanan-bank/create', [RekananBankController::class, 'create'])->name('rekanan-bank.create');
+    Route::post('/input-data/rekanan-bank', [RekananBankController::class, 'store'] )->name('input-data.rekanan-bank.store');
+    Route::get('/input-data/rekanan-bank/{id}', [RekananBankController::class, 'show'])->name('input-data.rekanan-bank.show');
+    Route::get('/input-data/rekanan-bank/{id}/edit', [RekananBankController::class, 'edit'])->name('input-data.rekanan-bank.edit');
+    Route::put('/input-data/rekanan-bank/{id}', [RekananBankController::class, 'update'])->name('input-data.rekanan-bank.update');
+    Route::delete('/input-data/rekanan-bank/{id}', [RekananBankController::class, 'destroy'])->name('input-data.rekanan-bank.destroy');
+
+    
+    // ==========================================
+    // MASTER LAYANAN
+    // ==========================================
+
+    Route::view('/layanan', 'layanan.index')->name('layanan');
+
+
+    // ==========================================
+    // SUBMENU MASTER LAYANAN
+    // ==========================================
+
+    Route::view('/layanan/akta-notaris', 'layanan.akta-notaris.index')->name('layanan.akta-notaris');
+    Route::view('/layanan/akta-ppat', 'layanan.akta-ppat.index')->name('layanan.akta-ppat');
+    Route::view('/layanan/instansi', 'layanan.instansi.index')->name('layanan.instansi');
+    
+Route::get('/layanan/akta-notaris/badan-hukum', function () {
+
+    $badanHukum = \Illuminate\Support\Facades\DB::table('kategori_layanan')
+        ->where('parent_id', 2)
+        ->orderBy('id')
+        ->get();
+
+    return view('layanan.akta-notaris.badan-hukum', compact('badanHukum'));
+
+})->name('layanan.akta-notaris.badan-hukum');
+
+    
+Route::get('/layanan/akta-notaris/badan-hukum/pt', function () {
+
+    $jenisPT = \Illuminate\Support\Facades\DB::table('kategori_layanan')
+        ->where('parent_id', 20)
+        ->orderBy('id')
+        ->get();
+
+    return view('layanan.akta-notaris.badan-hukum.pt', compact('jenisPT'));
+
+})->name('layanan.akta-notaris.badan-hukum.pt');
+
+
+Route::get('/layanan/akta-notaris/badan-hukum/pt/pmdn', function () {
+
+    $layananPt = DB::table('layanan')
+        ->where('kategori_layanan_id', 24)
+        ->orderBy('id')
+        ->get();
+
+    return view(
+        'layanan.akta-notaris.badan-hukum.pt-layanan',
+        [
+            'jenisPt' => 'PT PMDN',
+            'layananPt' => $layananPt
+        ]
+    );
+
+});
+
+Route::get('/layanan/akta-notaris/badan-hukum/pt/pma', function () {
+
+    $layananPt = DB::table('layanan')
+        ->where('kategori_layanan_id', 25)
+        ->orderBy('id')
+        ->get();
+
+    return view(
+        'layanan.akta-notaris.badan-hukum.pt-layanan',
+        [
+            'jenisPt' => 'PT PMA',
+            'layananPt' => $layananPt
+        ]
+    );
+
+});
+
+
+    Route::get('/layanan/akta-notaris/badan-hukum/yayasan', function () {
+
+    $layananYayasan = DB::table('layanan')
+        ->where('kategori_layanan_id', 21)
+        ->orderBy('id')
+        ->get();
+
+    return view(
+        'layanan.akta-notaris.badan-hukum.yayasan',
+        compact('layananYayasan')
+    );
+
+});
+    
+    Route::get('/layanan/akta-notaris/badan-hukum/perkumpulan', function () {
+
+    $layananPerkumpulan = DB::table('layanan')
+        ->where('kategori_layanan_id', 22)
+        ->orderBy('id')
+        ->get();
+
+    return view(
+        'layanan.akta-notaris.badan-hukum.perkumpulan',
+        compact('layananPerkumpulan')
+    );
+
+});
+    
+
+// ==========================================
+// KOPERASI - DAFTAR JENIS
+// ==========================================
+
+Route::get(
+    '/layanan/akta-notaris/badan-hukum/koperasi',
+    function () {
+
+        $jenisKoperasi = DB::table('kategori_layanan')
+            ->where('parent_id', 23)
+            ->orderBy('id')
+            ->get(['id', 'nama', 'slug']);
+
+        return view(
+            'layanan.akta-notaris.badan-hukum.koperasi',
+            compact('jenisKoperasi')
+        );
+    }
+)->name('layanan.akta-notaris.badan-hukum.koperasi');
+
+
+// ==========================================
+// KOPERASI - DAFTAR LAYANAN PER JENIS
+// ==========================================
+
+Route::get(
+    '/layanan/akta-notaris/badan-hukum/koperasi/{jenis}',
+    function ($jenis) {
+
+        $kategori = DB::table('kategori_layanan')
+            ->where('slug', 'akta-notaris-badan-hukum-koperasi-' . $jenis)
+            ->where('parent_id', 23)
+            ->first();
+
+        abort_unless($kategori, 404);
+
+        $layanan = DB::table('layanan')
+            ->where('kategori_layanan_id', $kategori->id)
+            ->orderBy('id')
+            ->get();
+
+        $namaKoperasi = $kategori->nama;
+        $jenisKoperasi = $jenis;
+
+        return view(
+            'layanan.akta-notaris.badan-hukum.koperasi-jenis',
+            compact('namaKoperasi', 'jenisKoperasi', 'layanan')
+        );
+    }
+)->name('layanan.akta-notaris.badan-hukum.koperasi.jenis');
+
+
+
+
+Route::get(
+    '/layanan/akta-notaris/badan-usaha',
+    function () {
+
+        $badanUsaha = DB::table('kategori_layanan')
+            ->where('parent_id', 3)
+            ->orderBy('id')
+            ->get(['id', 'nama', 'slug']);
+
+        return view(
+            'layanan.akta-notaris.badan-usaha.index',
+            compact('badanUsaha')
+        );
+    }
+)->name('layanan.akta-notaris.badan-usaha');
+
+
+Route::get(
+    '/layanan/akta-notaris/badan-usaha/cv',
+    function () {
+
+        $layanan = DB::table('layanan')
+            ->where('kategori_layanan_id', 33)
+            ->orderBy('id')
+            ->get();
+
+        return view(
+            'layanan.akta-notaris.badan-usaha.cv',
+            compact('layanan')
+        );
+    }
+)->name('layanan.akta-notaris.badan-usaha.cv');
+
+
+Route::get(
+    '/layanan/akta-notaris/badan-usaha/firma',
+    function () {
+
+        $layanan = DB::table('layanan')
+            ->where('kategori_layanan_id', 34)
+            ->orderBy('id')
+            ->get();
+
+        return view(
+            'layanan.akta-notaris.badan-usaha.firma',
+            compact('layanan')
+        );
+    }
+)->name('layanan.akta-notaris.badan-usaha.firma');
+
+
+Route::get(
+    '/layanan/akta-notaris/badan-usaha/persekutuan-perdata',
+    function () {
+
+        $layanan = DB::table('layanan')
+            ->where('kategori_layanan_id', 35)
+            ->orderBy('id')
+            ->get();
+
+        return view(
+            'layanan.akta-notaris.badan-usaha.persekutuan-perdata',
+            compact('layanan')
+        );
+    }
+)->name('layanan.akta-notaris.badan-usaha.persekutuan-perdata');
+
+/*
+|--------------------------------------------------------------------------
+| AKTA PERJANJIAN
+|--------------------------------------------------------------------------
+*/
+
+
+Route::get(
+    '/layanan/akta-notaris/akta-perjanjian',
+    function () {
+
+        $aktaPerjanjian = DB::table('layanan')
+            ->where('kategori_layanan_id', 4)
+            ->orderBy('id')
+            ->get(['id', 'nama', 'slug']);
+
+        return view(
+            'layanan.akta-notaris.akta-perjanjian.index',
+            compact('aktaPerjanjian')
+        );
+    }
+)->name('layanan.akta-notaris.akta-perjanjian');
+
+/*
+|--------------------------------------------------------------------------
+| AKAD SYARIAH
+|--------------------------------------------------------------------------
+*/
+Route::get(
+    '/layanan/akta-notaris/akad-syariah',
+    function () {
+
+        $layanan = DB::table('layanan')
+            ->where('kategori_layanan_id', 5)
+            ->orderBy('id')
+            ->get(['id', 'nama', 'slug']);
+
+        return view(
+            'layanan.akta-notaris.akad-syariah.index',
+            compact('layanan')
+        );
+    }
+)->name('layanan.akta-notaris.akad-syariah');
+
+
+/*
+|--------------------------------------------------------------------------
+| AKTA PERTANAHAN DAN PROPERTI
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/akta-notaris/akta-pertanahan-properti',
+    function () {
+
+        $aktaPertanahan = \Illuminate\Support\Facades\DB::table('layanan')
+            ->where('kategori_layanan_id', 6)
+            ->orderBy('id')
+            ->get(['id', 'nama', 'slug']);
+
+        return view(
+            'layanan.akta-notaris.akta-pertanahan-properti.index',
+            [
+                'judul' => 'Akta Pertanahan dan Properti',
+                'aktaPertanahan' => $aktaPertanahan
+            ]
+        );
+    }
+)->name('layanan.akta-notaris.akta-pertanahan-properti');
+
+
+
+
+/*
+|--------------------------------------------------------------------------
+| AKTA KELUARGA DAN WARIS
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/akta-notaris/akta-keluarga-waris',
+    function () {
+
+        $aktaKeluargaWaris = \Illuminate\Support\Facades\DB::table('layanan')
+            ->where('kategori_layanan_id', 7)
+            ->orderBy('id')
+            ->get(['id', 'nama', 'slug']);
+
+        return view(
+            'layanan.akta-notaris.akta-keluarga-waris.index',
+            [
+                'judul' => 'Akta Keluarga dan Waris',
+                'aktaKeluargaWaris' => $aktaKeluargaWaris
+            ]
+        );
+    }
+)->name('layanan.akta-notaris.akta-keluarga-waris');
+
+
+
+/*
+|--------------------------------------------------------------------------
+| KUASA DAN PERNYATAAN
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/akta-notaris/kuasa-pernyataan',
+    function () {
+
+        $daftarLayanan = \Illuminate\Support\Facades\DB::table('layanan')
+            ->where('kategori_layanan_id', 8)
+            ->orderBy('id')
+            ->get(['id', 'nama', 'slug']);
+
+        return view(
+            'layanan.akta-notaris.kuasa-pernyataan.index',
+            compact('daftarLayanan')
+        );
+    }
+)->name('layanan.akta-notaris.kuasa-pernyataan');
+
+
+/*
+|--------------------------------------------------------------------------
+| LEGALISASI DAN WAARMERKING
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/akta-notaris/legalisasi-waarmerking',
+    function () {
+
+        $daftarLayanan = DB::table('layanan')
+            ->where('kategori_layanan_id', 9)
+            ->orderBy('id')
+            ->get();
+
+        return view(
+            'layanan.akta-notaris.legalisasi-waarmerking.index',
+            compact('daftarLayanan')
+        );
+    }
+)->name('layanan.akta-notaris.legalisasi-waarmerking');
+
+
+/*
+|--------------------------------------------------------------------------
+| LAYANAN NOTARIS LAINNYA
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/akta-notaris/layanan-lainnya',
+    function () {
+
+        $daftarLayanan = \Illuminate\Support\Facades\DB::table('layanan')
+            ->where('kategori_layanan_id', 10)
+            ->orderBy('id')
+            ->get(['id', 'nama', 'slug']);
+
+        return view(
+            'layanan.akta-notaris.layanan-lainnya.index',
+            compact('daftarLayanan')
+        );
+    }
+)->name('layanan.akta-notaris.layanan-lainnya');
+
+
+/*
+|--------------------------------------------------------------------------
+| LAYANAN AKTA PPAT
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/akta-ppat',
+    function () {
+
+        // Ambil kategori Akta PPAT
+        $kategori = DB::table('kategori_layanan')
+            ->where('slug', 'akta-ppat')
+            ->firstOrFail();
+
+        // Ambil layanan Akta PPAT dari database
+        $layananPPAT = DB::table('layanan')
+            ->where('kategori_layanan_id', $kategori->id)
+            ->orderBy('id')
+            ->get();
+
+        // Kirim data ke Blade
+        return view(
+            'layanan.akta-ppat.index',
+            compact('layananPPAT')
+        );
+    }
+)->name('layanan.akta-ppat');
+
+
+/*
+|--------------------------------------------------------------------------
+| LAYANAN INSTANSI
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/instansi/bpn',
+    function () {
+
+        // Ambil kategori BPN dari database
+        $kategori = DB::table('kategori_layanan')
+            ->where('slug', 'instansi-bpn')
+            ->firstOrFail();
+
+        // Ambil daftar layanan BPN
+        $layananBPN = DB::table('layanan')
+            ->where('kategori_layanan_id', $kategori->id)
+            ->orderBy('id')
+            ->get();
+
+        // Kirim data ke Blade BPN
+        return view(
+            'layanan.instansi.bpn',
+            compact('layananBPN')
+        );
+
+    }
+)->name('layanan.instansi.bpn');
+
+
+
+Route::get(
+    '/layanan/instansi/bapenda',
+    function () {
+
+        $kategori = DB::table('kategori_layanan')
+            ->where('slug', 'instansi-bapenda')
+            ->first();
+
+        $layananBapenda = collect();
+
+        if ($kategori) {
+            $layananBapenda = DB::table('layanan')
+                ->where('kategori_layanan_id', $kategori->id)
+                ->orderBy('kode')
+                ->get();
+        }
+
+        return view(
+            'layanan.instansi.bapenda',
+            compact('layananBapenda')
+        );
+    }
+)->name('layanan.instansi.bapenda');
+
+
+
+/*
+|--------------------------------------------------------------------------
+| LAYANAN INSTANSI - KPP
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/instansi/kpp',
+    function () {
+
+        $kategori = DB::table('kategori_layanan')
+            ->where('slug', 'instansi-kantor-pajak-pratama-kpp')
+            ->first();
+
+        $layananKPP = collect();
+
+        if ($kategori) {
+            $layananKPP = DB::table('layanan')
+                ->where('kategori_layanan_id', $kategori->id)
+                ->orderBy('kode')
+                ->get();
+        }
+
+        return view(
+            'layanan.instansi.kpp',
+            compact('layananKPP')
+        );
+    }
+)->name('layanan.instansi.kpp');
+
+
+
+/*
+|--------------------------------------------------------------------------
+| LAYANAN INSTANSI - KEMENKUM RI
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/instansi/kemenkum',
+    function () {
+
+        $kategori = DB::table('kategori_layanan')
+            ->where('slug', 'instansi-kemenkum-ri')
+            ->first();
+
+        $layananKemenkum = collect();
+
+        if ($kategori) {
+            $layananKemenkum = DB::table('layanan')
+                ->where('kategori_layanan_id', $kategori->id)
+                ->orderBy('kode')
+                ->get();
+        }
+
+        return view(
+            'layanan.instansi.kemenkum',
+            compact('layananKemenkum')
+        );
+    }
+)->name('layanan.instansi.kemenkum');
+
+
+/*
+|--------------------------------------------------------------------------
+| LAYANAN INSTANSI - PERIJINAN
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/instansi/perijinan',
+    function () {
+
+        $kategori = DB::table('kategori_layanan')
+            ->where('slug', 'instansi-perijinan')
+            ->first();
+
+        $layananPerijinan = collect();
+
+        if ($kategori) {
+            $layananPerijinan = DB::table('layanan')
+                ->where('kategori_layanan_id', $kategori->id)
+                ->orderBy('kode')
+                ->get();
+        }
+
+        return view(
+            'layanan.instansi.perijinan',
+            compact('layananPerijinan')
+        );
+    }
+)->name('layanan.instansi.perijinan');
+
+
+/*
+|--------------------------------------------------------------------------
+| LAYANAN INSTANSI - DESA/KELURAHAN
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/instansi/desa-kelurahan',
+    function () {
+
+        $layananDesa = DB::table('layanan')
+            ->where('kategori_layanan_id', 18)
+            ->orderBy('id')
+            ->get();
+
+        return view(
+            'layanan.instansi.desa-kelurahan',
+            compact('layananDesa')
+        );
+    }
+)->name('layanan.instansi.desa-kelurahan');
+
+
+
+
+/*
+|--------------------------------------------------------------------------
+| LAYANAN INSTANSI - KECAMATAN
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/layanan/instansi/kecamatan',
+    function () {
+
+        $layananKecamatan = DB::table('layanan')
+            ->where('kategori_layanan_id', 19)
+            ->orderBy('id')
+            ->get();
+
+        return view(
+            'layanan.instansi.kecamatan',
+            compact('layananKecamatan')
+        );
+    }
+)->name('layanan.instansi.kecamatan');
+
+
+    // ==========================================
+    // DASHBOARD ORDER
+    // ==========================================
+
+    Route::get('/order', function () {
+        return view('order.index');
+    })->name('order');
+
+
+/*
+|--------------------------------------------------------------------------
+| DASHBOARD ESTIMASI BIAYA
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/order/estimasi-biaya',
+    [EstimasiBiayaController::class, 'index']
+)->name('order.estimasi-biaya');
+
+
+/*
+|--------------------------------------------------------------------------
+| TAMBAH ESTIMASI BIAYA
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/order/estimasi-biaya/tambah',
+    function () {
+
+        $kategoriLayanan = DB::table('kategori_layanan')
+            ->where('aktif', true)
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->get([
+                'id',
+                'nama',
+                'slug',
+                'parent_id'
+            ]);
+
+        $daftarLayanan = DB::table('layanan')
+            ->where('aktif', true)
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->get([
+                'id',
+                'kode',
+                'nama',
+                'kategori_layanan_id'
+            ]);
+
+        return view(
+            'order.estimasi-biaya.create',
+            compact(
+                'kategoriLayanan',
+                'daftarLayanan'
+            )
+        );
+    }
+)->name('order.estimasi-biaya.create');
+
+
+Route::post(
+    '/order/estimasi-biaya',
+    [EstimasiBiayaController::class, 'store']
+)->name('order.estimasi-biaya.store');
+
+/*
+|--------------------------------------------------------------------------
+| PREVIEW ESTIMASI BIAYA
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/order/estimasi-biaya/{id}/preview',
+    [EstimasiBiayaController::class, 'preview']
+)->whereNumber('id')
+  ->name('order.estimasi-biaya.preview');
+
+  /*
+|--------------------------------------------------------------------------
+| UNDUH PDF ESTIMASI BIAYA
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/order/estimasi-biaya/{id}/pdf',
+    [EstimasiBiayaController::class, 'downloadPdf']
+)->whereNumber('id')
+  ->name('order.estimasi-biaya.pdf');
+
+/*
+|--------------------------------------------------------------------------
+| DETAIL ESTIMASI BIAYA
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/order/estimasi-biaya/{id}',
+    [EstimasiBiayaController::class, 'show']
+)->whereNumber('id')
+  ->name('order.estimasi-biaya.show');
+
+
+/*
+|--------------------------------------------------------------------------
+| EDIT ESTIMASI BIAYA
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/order/estimasi-biaya/{id}/edit',
+    [EstimasiBiayaController::class, 'edit']
+)->whereNumber('id')
+  ->name('order.estimasi-biaya.edit');
+
+
+/*
+|--------------------------------------------------------------------------
+| UPDATE ESTIMASI BIAYA
+|--------------------------------------------------------------------------
+*/
+
+Route::put(
+    '/order/estimasi-biaya/{id}',
+    [EstimasiBiayaController::class, 'update']
+)->whereNumber('id')
+  ->name('order.estimasi-biaya.update');
+
+/*
+|--------------------------------------------------------------------------
+| KEPUTUSAN KLIEN - PERUBAHAN STATUS ESTIMASI
+|--------------------------------------------------------------------------
+*/
+
+Route::patch(
+    '/order/estimasi-biaya/{id}/status',
+    [EstimasiBiayaController::class, 'updateStatus']
+)->whereNumber('id')
+  ->name('order.estimasi-biaya.update-status');
+
+
+/*
+|--------------------------------------------------------------------------
+| HAPUS SEMENTARA ESTIMASI BIAYA
+|--------------------------------------------------------------------------
+*/
+
+Route::delete(
+    '/order/estimasi-biaya/{id}',
+    [EstimasiBiayaController::class, 'destroy']
+)->whereNumber('id')
+  ->name('order.estimasi-biaya.destroy');
+
+
+/*
+|--------------------------------------------------------------------------
+| ARSIP ESTIMASI BIAYA
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/order/estimasi-biaya/arsip',
+    [EstimasiBiayaController::class, 'arsip']
+)->name('order.estimasi-biaya.arsip');
+
+
+/*
+|--------------------------------------------------------------------------
+| PULIHKAN ESTIMASI BIAYA DARI ARSIP
+|--------------------------------------------------------------------------
+*/
+
+Route::patch(
+    '/order/estimasi-biaya/{id}/restore',
+    [EstimasiBiayaController::class, 'restore']
+)->whereNumber('id')
+  ->name('order.estimasi-biaya.restore');
+
+/*
+|--------------------------------------------------------------------------
+| BUAT ORDER
+|--------------------------------------------------------------------------
+*/
+
+// DASHBOARD BUAT ORDER
+
+Route::get(
+    '/order/buat-order',
+    [OrderPekerjaanController::class, 'index']
+)->name('order.buat-order');
+
+
+// FORMULIR BUAT ORDER
+
+Route::get(
+    '/order/buat-order/tambah',
+    [OrderPekerjaanController::class, 'create']
+)->name('order.buat-order.create');
+
+Route::post('/order/buat-order',
+    [OrderPekerjaanController::class, 'store']
+)->name('order.buat-order.store');
+
+Route::get('/order/buat-order/{id}',
+    [OrderPekerjaanController::class, 'show']
+)->whereNumber('id')->name('order.buat-order.show');
+
+// EDIT ORDER PEKERJAAN
+
+Route::get('/order/buat-order/{id}/edit', [OrderPekerjaanController::class, 'edit'])
+    ->whereNumber('id')
+    ->name('order.buat-order.edit');
+
+
+// UPDATE ORDER PEKERJAAN
+
+Route::put('/order/buat-order/{id}', [OrderPekerjaanController::class, 'update'])
+    ->whereNumber('id')
+    ->name('order.buat-order.update');
+
+
+// HAPUS ORDER PEKERJAAN
+
+Route::delete('/order/buat-order/{id}', [OrderPekerjaanController::class, 'destroy'])
+    ->whereNumber('id')
+    ->name('order.buat-order.destroy');
+
+    // ARSIP ORDER PEKERJAAN
+
+Route::get('/order/buat-order/arsip', [OrderPekerjaanController::class, 'arsip'])
+    ->name('order.buat-order.arsip');
+
+
+// PULIHKAN ORDER PEKERJAAN
+
+Route::patch('/order/buat-order/{id}/restore', [OrderPekerjaanController::class, 'restore'])
+    ->whereNumber('id')
+    ->name('order.buat-order.restore');
+
+    /*
+|--------------------------------------------------------------------------
+| INVOICE
+|--------------------------------------------------------------------------
+*/
+
+// DASHBOARD INVOICE
+
+Route::get(
+    '/order/invoice',
+    [InvoiceController::class, 'index']
+)->name('order.invoice');
+
+// ==========================================
+// BUAT INVOICE BERDASARKAN ORDER PEKERJAAN
+// ==========================================
+
+Route::get('/order/invoice/buat/{id}', [
+    InvoiceController::class,
+    'create'
+])
+    ->whereNumber('id')
+    ->name('order.invoice.create');
+
+    // ==========================================
+    // MENU UTAMA
+    // ==========================================
+
+    $modul = [
+        'proses' => 'Proses',
+        'pendaftaran' => 'Pendaftaran',
+        'monitoring' => 'Monitoring',
+        'surat-surat' => 'Surat-Surat',
+        'pembukuan' => 'Pembukuan',
+        'laporan-bulanan' => 'Laporan Bulanan',
+        'peraturan' => 'Peraturan',
+        'link' => 'Link',
+        'kbli' => 'KBLI',
+    ];
+
+    foreach ($modul as $slug => $judul) {
+        Route::get('/' . $slug, function () use ($judul) {
+            return view('modul', compact('judul'));
+        })->name($slug);
+    }
+
+
+
+    // MASTER WILAYAH INDONESIA
+    Route::prefix('wilayah')->name('wilayah.')->group(function () {
+        Route::get('/provinces', [WilayahController::class, 'provinces'])->name('provinces');
+        Route::get('/regencies/{provinceId}', [WilayahController::class, 'regencies'])->name('regencies');
+        Route::get('/districts/{regencyId}', [WilayahController::class, 'districts'])->name('districts');
+        Route::get('/villages/{districtId}', [WilayahController::class, 'villages'])->name('villages');
+    });
+});

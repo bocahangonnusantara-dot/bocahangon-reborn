@@ -1,0 +1,217 @@
+/* ========================================
+   eNotarius
+   Preview & Cetak Klien Perorangan
+======================================== */
+
+@page {
+    size: A4;
+    margin: 18mm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #e5e7eb;
+    color: #111827;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   TOOLBAR
+======================================== */
+
+.toolbar {
+    padding: 16px;
+    text-align: center;
+}
+
+.toolbar button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ========================================
+   KERTAS A4
+======================================== */
+
+.paper {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 24px;
+    padding: 18mm;
+    background: white;
+    box-shadow: 0 4px 18px #0002;
+}
+
+/* ========================================
+   HEADER PREVIEW - ENOTARIUS
+======================================== */
+
+.document-header {
+    display: block;
+    width: 100%;
+    background: #272e4d;
+    border: none;
+    border-radius: 18px;
+    padding: 32px 30px;
+    margin-bottom: 26px;
+    text-align: left;
+    color: #ffffff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.document-header-content {
+    width: 100%;
+    text-align: left;
+}
+
+.document-back {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #ffffff;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.document-back:hover {
+    text-decoration: underline;
+}
+
+.document-header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: left;
+}
+
+.document-header p {
+    margin: 12px 0 0;
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* ========================================
+   JUDUL BAGIAN
+======================================== */
+
+.section-title {
+    margin: 24px 0 12px;
+    padding: 10px 14px;
+
+    background: #eef0f8;
+    color: #272e4d;
+
+    border-left: 4px solid #272e4d;
+    border-radius: 0 6px 6px 0;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* ========================================
+   TABEL DATA
+======================================== */
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detail-table td {
+    padding: 6px 4px;
+    vertical-align: top;
+}
+
+.detail-table td:first-child {
+    width: 34%;
+}
+
+.detail-table td:nth-child(2) {
+    width: 3%;
+}
+
+.detail-table td:last-child {
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   BAGIAN DOKUMEN
+======================================== */
+
+.section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer {
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 1px solid #cbd5e1;
+    text-align: center;
+    color: #64748b;
+    font-size: 10px;
+}
+
+/* ========================================
+   PENGATURAN CETAK
+======================================== */
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .toolbar {
+        display: none;
+    }
+
+    .paper {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .document-header {
+        background: #272e4d !important;
+        color: #ffffff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .document-header h1,
+    .document-header p {
+        color: #ffffff !important;
+    }
+
+    .document-back {
+        display: none;
+    }
+
+    .section-title {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}

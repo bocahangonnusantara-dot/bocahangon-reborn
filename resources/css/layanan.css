@@ -1,0 +1,1632 @@
+
+.layanan-page {
+    padding: 30px;
+}
+
+.layanan-header {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+}
+
+.layanan-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e2a4a;
+}
+
+.layanan-header p {
+    margin-top: 8px;
+    color: #64748b;
+}
+
+.layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.layanan-card {
+    background: #fff;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    color: #1e2a4a;
+    transition: 0.2s;
+}
+
+.layanan-card:hover {
+    border-color: #6366f1;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px #0000000d;
+}
+
+.layanan-icon {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.layanan-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.layanan-card p {
+    margin: 12px 0 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.layanan-card span {
+    color: #4f46e5;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .layanan-page {
+        padding: 16px;
+    }
+
+    .layanan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* AKTA NOTARIS - TAMPILAN RINGKAS */
+
+.layanan-page:has(
+    a[href*="/layanan/akta-notaris/badan-hukum"]
+) {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.layanan-page:has(
+    a[href*="/layanan/akta-notaris/badan-hukum"]
+) .layanan-header {
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
+
+.layanan-page:has(
+    a[href*="/layanan/akta-notaris/badan-hukum"]
+) .layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.layanan-page:has(
+    a[href*="/layanan/akta-notaris/badan-hukum"]
+) .layanan-card {
+    padding: 16px 20px;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.layanan-page:has(
+    a[href*="/layanan/akta-notaris/badan-hukum"]
+) .layanan-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.layanan-page:has(
+    a[href*="/layanan/akta-notaris/badan-hukum"]
+) .layanan-card h3 {
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+.layanan-page:has(
+    a[href*="/layanan/akta-notaris/badan-hukum"]
+) .layanan-card p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .layanan-page:has(
+        a[href*="/layanan/akta-notaris/badan-hukum"]
+    ) .layanan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .layanan-page:has(
+        a[href*="/layanan/akta-notaris/badan-hukum"]
+    ) .layanan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========================================
+   PT PMDN & PT PMA - COMPACT DASHBOARD
+======================================== */
+
+.pt-layanan-page {
+    padding-top: 8px;
+    padding-bottom: 12px;
+}
+
+/* Header ringkas */
+.pt-layanan-page .layanan-header {
+    padding: 16px 22px;
+    margin-bottom: 14px;
+}
+
+.pt-layanan-page .layanan-header h1 {
+    font-size: 23px;
+    margin: 4px 0;
+}
+
+.pt-layanan-page .layanan-header p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* 5 kolom, 2 baris */
+.pt-layanan-page .layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Kartu layanan */
+.pt-layanan-page .layanan-card {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 125px;
+    height: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Icon */
+.pt-layanan-page .layanan-icon {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+/* Judul */
+.pt-layanan-page .layanan-card h3 {
+    font-size: 15px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+}
+
+/* Deskripsi */
+.pt-layanan-page .layanan-card p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Laptop sedang */
+@media (max-width: 1200px) {
+    .pt-layanan-page .layanan-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .pt-layanan-page .layanan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP */
+@media (max-width: 480px) {
+    .pt-layanan-page .layanan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   BADAN USAHA
+===================================== */
+
+.badan-usaha-page {
+    padding-top: 20px;
+}
+
+.badan-usaha-page .layanan-header {
+    padding: 20px 24px;
+    margin-bottom: 16px;
+}
+
+.badan-usaha-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.badan-usaha-grid .badan-usaha-card {
+    min-height: 140px;
+    height: auto;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.badan-usaha-card .layanan-icon {
+    margin: 0;
+    font-size: 25px;
+}
+
+.badan-usaha-card h3 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.badan-usaha-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .badan-usaha-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .badan-usaha-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========================================
+   SUBMENU PERSEKUTUAN KOMANDITER (CV)
+======================================== */
+
+.cv-page {
+    padding: 20px 30px;
+}
+
+/* Header */
+.cv-page .layanan-header {
+    padding: 18px 24px;
+    margin-bottom: 16px;
+}
+
+.cv-page .layanan-header h1 {
+    font-size: 24px;
+    margin: 6px 0;
+}
+
+.cv-page .layanan-header p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Grid 3 kolom */
+.cv-page .layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Kartu */
+.cv-page .layanan-card {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 135px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Icon */
+.cv-page .layanan-icon {
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+/* Judul */
+.cv-page .layanan-card h3 {
+    font-size: 16px;
+    line-height: 1.35;
+    margin: 0 0 6px;
+}
+
+/* Deskripsi */
+.cv-page .layanan-card p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .cv-page .layanan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .cv-page {
+        padding: 16px;
+    }
+
+    .cv-page .layanan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   SUBMENU FIRMA
+   Mengikuti tampilan CV
+======================================== */
+
+.firma-page {
+    padding: 20px 30px;
+}
+
+.firma-page .layanan-header {
+    padding: 18px 24px;
+    margin-bottom: 16px;
+}
+
+.firma-page .layanan-header h1 {
+    font-size: 24px;
+    margin: 6px 0;
+}
+
+.firma-page .layanan-header p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.firma-page .layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.firma-page .layanan-card {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 135px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.firma-page .layanan-icon {
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+.firma-page .layanan-card h3 {
+    font-size: 16px;
+    line-height: 1.35;
+    margin: 0 0 6px;
+}
+
+.firma-page .layanan-card p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .firma-page .layanan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .firma-page {
+        padding: 16px;
+    }
+
+    .firma-page .layanan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   SUBMENU PERSEKUTUAN PERDATA
+========================================== */
+
+.persekutuan-perdata-page {
+    padding: 20px 30px;
+}
+
+.persekutuan-perdata-page .layanan-header {
+    padding: 18px 24px;
+    margin-bottom: 16px;
+}
+
+.persekutuan-perdata-page .layanan-header h1 {
+    font-size: 24px;
+    margin: 6px 0;
+}
+
+.persekutuan-perdata-page .layanan-header p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Grid 3 kolom */
+
+.persekutuan-perdata-page .layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Kartu layanan */
+
+.persekutuan-perdata-page .layanan-card {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 135px;
+    padding: 18px 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.persekutuan-perdata-page .layanan-icon {
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+.persekutuan-perdata-page .layanan-card h3 {
+    font-size: 16px;
+    line-height: 1.35;
+    margin: 0 0 6px;
+}
+
+.persekutuan-perdata-page .layanan-card p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .persekutuan-perdata-page .layanan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .persekutuan-perdata-page {
+        padding: 16px;
+    }
+
+    .persekutuan-perdata-page .layanan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   AKTA PERJANJIAN
+===================================== */
+
+.akta-perjanjian-page {
+    padding-top: 20px;
+}
+
+.akta-perjanjian-page .layanan-header {
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
+
+.akta-perjanjian-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.akta-perjanjian-card {
+    min-width: 0;
+    min-height: 110px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.akta-perjanjian-card .layanan-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.akta-perjanjian-card h3 {
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+    .akta-perjanjian-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .akta-perjanjian-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .akta-perjanjian-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   AKAD SYARIAH
+===================================== */
+
+.akad-syariah-page {
+    padding-top: 20px;
+}
+
+.akad-syariah-page .layanan-header {
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
+
+.akad-syariah-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.akad-syariah-card {
+    min-width: 0;
+    min-height: 125px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.akad-syariah-card .layanan-icon {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.akad-syariah-card h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .akad-syariah-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .akad-syariah-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   AKTA PERTANAHAN DAN PROPERTI
+===================================== */
+
+.pertanahan-page {
+    padding-top: 20px;
+}
+
+.pertanahan-page .layanan-header {
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
+
+.pertanahan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pertanahan-card {
+    min-width: 0;
+    min-height: 115px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.pertanahan-card .layanan-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.pertanahan-card h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .pertanahan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .pertanahan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   AKTA KELUARGA DAN WARIS
+===================================== */
+
+.keluarga-waris-page {
+    padding-top: 20px;
+}
+
+.keluarga-waris-page .layanan-header {
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
+
+.keluarga-waris-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.keluarga-waris-card {
+    min-width: 0;
+    min-height: 135px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.keluarga-waris-card .layanan-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.keluarga-waris-card h3 {
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .keluarga-waris-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   KUASA DAN PERNYATAAN
+===================================== */
+
+.kuasa-pernyataan-page {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.kuasa-pernyataan-page .layanan-header {
+    padding: 18px 24px;
+    margin-bottom: 18px;
+}
+
+.kuasa-pernyataan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.kuasa-pernyataan-card {
+    min-width: 0;
+    min-height: 120px;
+    padding: 18px 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.kuasa-pernyataan-card .layanan-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.kuasa-pernyataan-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+@media (max-width: 1100px) {
+    .kuasa-pernyataan-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .kuasa-pernyataan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .kuasa-pernyataan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   LEGALISASI DAN WAARMERKING
+===================================== */
+
+.legalisasi-page {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.legalisasi-page .layanan-header {
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
+
+.legalisasi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.legalisasi-card {
+    min-width: 0;
+    min-height: 160px;
+    padding: 24px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.legalisasi-card .layanan-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.legalisasi-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.legalisasi-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .legalisasi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   LAYANAN NOTARIS LAINNYA
+===================================== */
+
+.layanan-lainnya-page {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.layanan-lainnya-page .layanan-header {
+    padding: 18px 24px;
+    margin-bottom: 18px;
+}
+
+.layanan-lainnya-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.layanan-lainnya-card {
+    min-width: 0;
+    min-height: 110px;
+    padding: 18px 22px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.layanan-lainnya-card .layanan-icon {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.layanan-lainnya-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .layanan-lainnya-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .layanan-lainnya-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   LAYANAN AKTA PPAT
+===================================== */
+
+.akta-ppat-page {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.akta-ppat-page .layanan-header {
+    padding: 18px 24px;
+    margin-bottom: 18px;
+}
+
+.akta-ppat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.akta-ppat-card {
+    min-width: 0;
+    min-height: 100px;
+    padding: 18px 24px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.akta-ppat-card .layanan-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.akta-ppat-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .akta-ppat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   AKTA PPAT - TAMPILAN RINGKAS
+===================================== */
+
+.akta-ppat-page {
+    padding-top: 12px;
+    padding-bottom: 16px;
+}
+
+/* HEADER */
+.akta-ppat-page .layanan-header {
+    padding: 18px 24px;
+    margin-bottom: 16px;
+}
+
+.akta-ppat-page .layanan-header h1 {
+    font-size: 24px;
+    margin: 6px 0;
+}
+
+.akta-ppat-page .layanan-header p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* GRID 2 KOLOM */
+.akta-ppat-page .akta-ppat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+}
+
+/* KARTU */
+.akta-ppat-page .akta-ppat-card {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 95px;
+    padding: 16px 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ICON */
+.akta-ppat-page .akta-ppat-card .layanan-icon {
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+/* JUDUL */
+.akta-ppat-page .akta-ppat-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .akta-ppat-page .akta-ppat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .akta-ppat-page .akta-ppat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   LAYANAN INSTANSI - COMPACT
+===================================== */
+
+.instansi-page {
+    padding-top: 10px;
+    padding-bottom: 12px;
+}
+
+/* HEADER */
+.instansi-page .layanan-header {
+    padding: 16px 22px;
+    margin-bottom: 14px;
+}
+
+.instansi-page .layanan-header h1 {
+    font-size: 23px;
+    margin: 5px 0;
+}
+
+.instansi-page .layanan-header p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* GRID 3 KOLOM */
+.instansi-page .instansi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 14px;
+}
+
+/* KARTU INSTANSI */
+.instansi-page .instansi-card {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 115px;
+    height: auto;
+    padding: 14px 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ICON */
+.instansi-page .instansi-card .layanan-icon {
+    font-size: 23px;
+    margin: 0 0 7px;
+}
+
+/* JUDUL */
+.instansi-page .instansi-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 5px;
+}
+
+/* DESKRIPSI */
+.instansi-page .instansi-card p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .instansi-page .instansi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .instansi-page .instansi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   INSTANSI - SUBMENU BPN
+===================================== */
+
+.bpn-page {
+    padding-top: 12px;
+    padding-bottom: 24px;
+}
+
+/* HEADER */
+.bpn-page .layanan-header {
+    padding: 16px 24px;
+    margin-bottom: 14px;
+}
+
+.bpn-page .layanan-header h1 {
+    font-size: 23px;
+    margin: 5px 0;
+}
+
+.bpn-page .layanan-header p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* TOOLBAR */
+.bpn-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.bpn-count {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.bpn-count strong {
+    color: #1e2a4a;
+}
+
+.bpn-search input {
+    width: 280px;
+    max-width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 13px;
+    outline: none;
+}
+
+.bpn-search input:focus {
+    border-color: #6366f1;
+}
+
+/* GRID */
+.bpn-page .bpn-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* KARTU */
+.bpn-page .bpn-card {
+    position: relative;
+    min-width: 0;
+    min-height: 112px;
+    padding: 16px 18px;
+    box-sizing: border-box;
+}
+
+.bpn-page .bpn-card[hidden] {
+    display: none;
+}
+
+.bpn-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.bpn-page .bpn-card .layanan-icon {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.bpn-page .bpn-card h3 {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
+    padding-right: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* PENCARIAN KOSONG */
+.bpn-empty {
+    text-align: center;
+    padding: 24px;
+    color: #64748b;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .bpn-page .bpn-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .bpn-page .bpn-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .bpn-page .bpn-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bpn-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bpn-search input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* =====================================
+   INSTANSI - BAPENDA
+===================================== */
+
+.bapenda-page {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.bapenda-page .layanan-header {
+    padding: 20px 24px;
+    margin-bottom: 16px;
+}
+
+.bapenda-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.bapenda-grid .bapenda-card {
+    min-width: 0;
+    min-height: 135px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.bapenda-card .layanan-icon {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.bapenda-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .bapenda-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .bapenda-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   INSTANSI - KANTOR PAJAK PRATAMA
+===================================== */
+
+.kpp-page {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.kpp-page .layanan-header {
+    padding: 20px 24px;
+    margin-bottom: 16px;
+}
+
+.kpp-page .layanan-header h1 {
+    font-size: 24px;
+}
+
+.kpp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.kpp-grid .kpp-card {
+    min-width: 0;
+    min-height: 140px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.kpp-card .layanan-icon {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.kpp-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .kpp-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .kpp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   INSTANSI - KEMENKUM RI
+===================================== */
+
+.kemenkum-page {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.kemenkum-page .layanan-header {
+    padding: 18px 24px;
+    margin-bottom: 16px;
+}
+
+.kemenkum-page .layanan-header h1 {
+    font-size: 24px;
+}
+
+.kemenkum-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.kemenkum-grid .kemenkum-card {
+    min-width: 0;
+    min-height: 115px;
+    padding: 16px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.kemenkum-card .layanan-icon {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.kemenkum-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .kemenkum-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .kemenkum-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   INSTANSI - PERIJINAN
+===================================== */
+
+.perijinan-page {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.perijinan-page .layanan-header {
+    padding: 16px 24px;
+    margin-bottom: 14px;
+}
+
+.perijinan-page .layanan-header h1 {
+    font-size: 24px;
+    margin: 4px 0;
+}
+
+.perijinan-page .layanan-header p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Grid 4 kolom */
+.perijinan-page .perijinan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Kartu layanan */
+.perijinan-page .perijinan-card {
+    min-width: 0;
+    min-height: 105px;
+    padding: 14px 18px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Ikon */
+.perijinan-card .layanan-icon {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+/* Nama layanan */
+.perijinan-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0;
+}
+
+/* Laptop sedang */
+@media (max-width: 1200px) {
+    .perijinan-page .perijinan-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .perijinan-page .perijinan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP */
+@media (max-width: 480px) {
+    .perijinan-page .perijinan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   INSTANSI - DESA/KELURAHAN
+===================================== */
+
+.desa-kelurahan-page {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.desa-kelurahan-page .layanan-header {
+    padding: 16px 24px;
+    margin-bottom: 14px;
+}
+
+.desa-kelurahan-page .layanan-header h1 {
+    font-size: 24px;
+    margin: 4px 0;
+}
+
+.desa-kelurahan-page .layanan-header p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Grid 4 kolom */
+.desa-kelurahan-page .desa-kelurahan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Kartu layanan */
+.desa-kelurahan-page .desa-kelurahan-card {
+    min-width: 0;
+    min-height: 110px;
+    padding: 14px 18px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Ikon */
+.desa-kelurahan-card .layanan-icon {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+/* Nama layanan */
+.desa-kelurahan-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0;
+}
+
+/* Laptop sedang */
+@media (max-width: 1200px) {
+    .desa-kelurahan-page .desa-kelurahan-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .desa-kelurahan-page .desa-kelurahan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP */
+@media (max-width: 480px) {
+    .desa-kelurahan-page .desa-kelurahan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   INSTANSI - KECAMATAN
+===================================== */
+
+.kecamatan-page {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.kecamatan-page .layanan-header {
+    padding: 20px 24px;
+    margin-bottom: 16px;
+}
+
+.kecamatan-page .layanan-header h1 {
+    font-size: 24px;
+    margin: 4px 0;
+}
+
+.kecamatan-page .layanan-header p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Dua kartu sejajar */
+.kecamatan-page .kecamatan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.kecamatan-page .kecamatan-card {
+    min-width: 0;
+    min-height: 135px;
+    padding: 20px 24px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.kecamatan-card .layanan-icon {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.kecamatan-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .kecamatan-page .kecamatan-grid {
+        grid-template-columns: 1fr;
+    }
+}
