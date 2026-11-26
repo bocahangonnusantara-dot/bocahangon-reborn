@@ -16,6 +16,7 @@
 /public/build
 /public/hot
 /public/storage
+/Microsoft/Windows/PowerShell/ModuleAnalysisCache
 /storage/*.key
 /storage/pail
 /vendor
