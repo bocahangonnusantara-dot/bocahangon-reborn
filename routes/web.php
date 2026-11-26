@@ -14,6 +14,7 @@ use App\Http\Controllers\EstimasiBiayaController;
 use App\Http\Controllers\OrderPekerjaanController;
 use App\Http\Controllers\ReferensiKlienController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\KbliController;
 
 // AUTENTIKASI
 
@@ -1005,24 +1006,66 @@ Route::get('/order/invoice/buat/{id}', [
     // MENU UTAMA
     // ==========================================
 
-    $modul = [
-        'proses' => 'Proses',
-        'pendaftaran' => 'Pendaftaran',
-        'monitoring' => 'Monitoring',
-        'surat-surat' => 'Surat-Surat',
-        'pembukuan' => 'Pembukuan',
-        'laporan-bulanan' => 'Laporan Bulanan',
-        'peraturan' => 'Peraturan',
-        'link' => 'Link',
-        'kbli' => 'KBLI',
-    ];
+    Route::prefix('proses')->name('proses.')->group(function () {
+        Route::get('/', function () {
+            return view('pages.proses.index', [
+                'modules' => [
+                    ['title' => 'Pembuatan Surat', 'description' => 'Kelola proses pembuatan surat.', 'route' => 'proses.pembuatan-surat'],
+                    ['title' => 'Minuta Akta', 'description' => 'Buka pengelolaan minuta akta.', 'route' => 'proses.minuta-akta'],
+                    ['title' => 'Salinan Akta', 'description' => 'Buka pengelolaan salinan akta.', 'route' => 'proses.salinan-akta'],
+                    ['title' => 'Bayar Pajak', 'description' => 'Buka proses pembayaran pajak.', 'route' => 'proses.bayar-pajak'],
+                    ['title' => 'Bayar PNBP', 'description' => 'Buka proses pembayaran PNBP.', 'route' => 'proses.bayar-pnbp'],
+                ],
+            ]);
+        })->name('index');
+        Route::view('/pembuatan-surat', 'pages.proses.pembuatan-surat')->name('pembuatan-surat');
+        Route::view('/minuta-akta', 'pages.proses.minuta-akta')->name('minuta-akta');
+        Route::view('/salinan-akta', 'pages.proses.salinan-akta')->name('salinan-akta');
+        Route::view('/bayar-pajak', 'pages.proses.bayar-pajak')->name('bayar-pajak');
+        Route::view('/bayar-pnbp', 'pages.proses.bayar-pnbp')->name('bayar-pnbp');
+    });
 
-    foreach ($modul as $slug => $judul) {
-        Route::get('/' . $slug, function () use ($judul) {
-            return view('modul', compact('judul'));
-        })->name($slug);
-    }
+    Route::prefix('pendaftaran')->name('pendaftaran.')->group(function () {
+        Route::get('/', function () {
+            return view('pages.pendaftaran.index', [
+                'modules' => [
+                    ['title' => 'Pendaftaran Instansi', 'description' => 'Kelola pendaftaran instansi.', 'route' => 'pendaftaran.instansi'],
+                    ['title' => 'Biaya Pendaftaran', 'description' => 'Lihat dan kelola biaya pendaftaran.', 'route' => 'pendaftaran.biaya'],
+                    ['title' => 'Tanda Terima Pendaftaran', 'description' => 'Buka tanda terima pendaftaran.', 'route' => 'pendaftaran.tanda-terima'],
+                    ['title' => 'Upload Tanda Terima Pendaftaran', 'description' => 'Unggah dokumen tanda terima pendaftaran.', 'route' => 'pendaftaran.upload-tanda-terima'],
+                ],
+            ]);
+        })->name('index');
+        Route::view('/instansi', 'pages.pendaftaran.pendaftaran-instansi')->name('instansi');
+        Route::view('/biaya', 'pages.pendaftaran.biaya-pendaftaran')->name('biaya');
+        Route::view('/tanda-terima', 'pages.pendaftaran.tanda-terima-pendaftaran')->name('tanda-terima');
+        Route::view('/upload-tanda-terima', 'pages.pendaftaran.upload-tanda-terima-pendaftaran')->name('upload-tanda-terima');
+    });
 
+    Route::prefix('monitoring')->name('monitoring.')->group(function () {
+        Route::get('/', function () {
+            return view('pages.monitoring.index', [
+                'modules' => [
+                    ['title' => 'Monitoring Pekerjaan', 'description' => 'Pantau pekerjaan yang sedang berjalan.', 'route' => 'monitoring.pekerjaan'],
+                    ['title' => 'Pengecekan Instansi', 'description' => 'Periksa status dan kelengkapan instansi.', 'route' => 'monitoring.pengecekan-instansi'],
+                    ['title' => 'Kendala dan Tindak Lanjut', 'description' => 'Catat kendala dan tindak lanjut pekerjaan.', 'route' => 'monitoring.kendala-tindak-lanjut'],
+                    ['title' => 'Riwayat Monitoring', 'description' => 'Lihat riwayat kegiatan monitoring.', 'route' => 'monitoring.riwayat'],
+                ],
+            ]);
+        })->name('index');
+        Route::view('/pekerjaan', 'pages.monitoring.monitoring-pekerjaan')->name('pekerjaan');
+        Route::view('/pengecekan-instansi', 'pages.monitoring.pengecekan-instansi')->name('pengecekan-instansi');
+        Route::view('/kendala-tindak-lanjut', 'pages.monitoring.kendala-tindak-lanjut')->name('kendala-tindak-lanjut');
+        Route::view('/riwayat', 'pages.monitoring.riwayat-monitoring')->name('riwayat');
+    });
+
+    Route::get('/kbli', [KbliController::class, 'index'])->name('kbli.index');
+
+    require __DIR__ . '/modules/surat-surat.php';
+    require __DIR__ . '/modules/pembukuan.php';
+    require __DIR__ . '/modules/laporan-bulanan.php';
+    require __DIR__ . '/modules/peraturan.php';
+    require __DIR__ . '/modules/link-instansi.php';
 
 
     // MASTER WILAYAH INDONESIA

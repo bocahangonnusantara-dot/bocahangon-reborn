@@ -38,4 +38,12 @@ import './pages/order/buat-order-hapus.js';
 import './pages/order/buat-order-pulihkan.js';
 import './pages/order/invoice-dashboard.js';
 import './pages/order/invoice-form';
+import './pages/kbli.js';
+import './pages/pembukuan.js';
+import './pages/laporan-bulanan.js';
+import '../css/pages/proses/proses.css';
+import '../css/pages/pendaftaran/pendaftaran.css';
+import '../css/pages/monitoring/monitoring.css';
+import '../css/pages/surat-surat/bpn.css';
+import '../css/pages/surat-surat/surat-surat.css';
 

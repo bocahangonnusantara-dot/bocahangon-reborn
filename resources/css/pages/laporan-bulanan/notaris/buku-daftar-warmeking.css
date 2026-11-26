@@ -1,0 +1,317 @@
+
+/* =====================================================
+   BUKU DAFTAR WARMEEKING
+===================================================== */
+
+.buku-warmeking-page {
+    width: 100%;
+    padding-bottom: 35px;
+}
+
+/* HEADER */
+
+.buku-warmeking-page .page-header {
+    margin-bottom: 22px;
+}
+
+.buku-warmeking-page .page-header h1 {
+    color: #1e293b;
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.buku-warmeking-page .page-header p {
+    color: #718096;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* TOOLBAR */
+
+.buku-warmeking-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.buku-warmeking-toolbar .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* AREA KERTAS */
+
+.buku-warmeking-container {
+    width: 100%;
+    padding: 25px;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.045);
+}
+
+.buku-warmeking-kertas {
+    width: 100%;
+    min-width: 950px;
+    padding: 18px 12px;
+    background: #fff;
+    color: #111827;
+    font-family: "Times New Roman", serif;
+}
+
+/* JUDUL */
+
+.buku-warmeking-kertas h2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 0 0 35px;
+    color: #111;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+.buku-warmeking-kertas h2 span {
+    font-size: 18px;
+}
+
+/* IDENTITAS */
+
+.buku-warmeking-identitas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+    color: #111;
+    font-size: 13px;
+}
+
+.buku-warmeking-identitas span {
+    display: inline-block;
+    min-width: 190px;
+}
+
+/* TABEL */
+
+.buku-warmeking-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabel-buku-warmeking {
+    width: 100%;
+    min-width: 950px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    color: #111;
+    font-family: "Times New Roman", serif;
+    font-size: 13px;
+}
+
+.tabel-buku-warmeking th,
+.tabel-buku-warmeking td {
+    border: 1px solid #334155;
+    padding: 10px 8px;
+    vertical-align: middle;
+}
+
+.tabel-buku-warmeking thead th {
+    height: 75px;
+    background: #f1f5f9;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.tabel-buku-warmeking tbody td {
+    height: 48px;
+    background: #fff;
+}
+
+.tabel-buku-warmeking tbody tr:nth-child(even) td {
+    background: #f8fafc;
+}
+
+/* LEBAR KOLOM */
+
+.tabel-buku-warmeking th:nth-child(1) {
+    width: 85px;
+}
+
+.tabel-buku-warmeking th:nth-child(2) {
+    width: 145px;
+}
+
+.tabel-buku-warmeking th:nth-child(3) {
+    width: 165px;
+}
+
+.tabel-buku-warmeking th:nth-child(4) {
+    width: 220px;
+}
+
+.tabel-buku-warmeking th:nth-child(5) {
+    width: 335px;
+}
+
+.tabel-buku-warmeking td:first-child {
+    text-align: center;
+}
+
+/* CATATAN */
+
+.buku-warmeking-catatan {
+    margin-top: 22px;
+    color: #111;
+    font-family: "Times New Roman", serif;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.buku-warmeking-catatan strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .buku-warmeking-container {
+        padding: 12px;
+    }
+
+    .buku-warmeking-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .buku-warmeking-page .page-header h1 {
+        font-size: 22px;
+    }
+}
+
+/* =====================================================
+   PRINT
+===================================================== */
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: visible !important;
+    }
+
+    .no-print,
+    .buku-warmeking-toolbar,
+    .sidebar,
+    .app-sidebar,
+    .topbar,
+    .app-header,
+    nav {
+        display: none !important;
+    }
+
+    .buku-warmeking-page {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .buku-warmeking-container {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .buku-warmeking-kertas {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    .buku-warmeking-kertas h2 {
+        margin-bottom: 25px !important;
+        color: #000 !important;
+        font-size: 17pt !important;
+    }
+
+    .buku-warmeking-kertas h2 span {
+        font-size: 15pt !important;
+    }
+
+    .buku-warmeking-identitas {
+        color: #000 !important;
+        font-size: 10pt !important;
+    }
+
+    .buku-warmeking-table-wrapper {
+        overflow: visible !important;
+    }
+
+    .tabel-buku-warmeking {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        color: #000 !important;
+        font-size: 10pt !important;
+    }
+
+    .tabel-buku-warmeking th,
+    .tabel-buku-warmeking td {
+        border: 1px solid #000 !important;
+        padding: 9px 6px !important;
+        color: #000 !important;
+        background: #fff !important;
+    }
+
+    .tabel-buku-warmeking thead {
+        display: table-header-group !important;
+    }
+
+    .tabel-buku-warmeking tr {
+        page-break-inside: avoid !important;
+    }
+
+    .tabel-buku-warmeking tbody td {
+        height: 42px !important;
+    }
+
+    .buku-warmeking-catatan {
+        color: #000 !important;
+        font-size: 9pt !important;
+    }
+}

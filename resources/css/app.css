@@ -26,4 +26,13 @@
 @import './pages/order/buat-order.css';
 @import './pages/order/invoice.css';
 @import './pages/order/invoice-form.css';
+@import './pages/kbli.css';
+@import './pages/referensi.css';
+@import './pages/pembukuan/dashboard.css';
+@import './pages/pembukuan/akun.css';
+@import './pages/pembukuan/data.css';
+@import './pages/pembukuan/transaksi.css';
+@import './pages/pembukuan/laporan-jurnal.css';
+@import './pages/pembukuan/slip-gaji.css';
+@import './pages/pembukuan/spt-tahunan.css';
 

@@ -1,0 +1,106 @@
+.pembukuan-dashboard {
+    display: grid;
+    gap: 24px;
+    width: 100%;
+}
+
+.pembukuan-dashboard-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.pembukuan-dashboard-eyebrow {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.pembukuan-dashboard-header h1 {
+    margin: 0;
+    color: #172b4d;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+}
+
+.pembukuan-dashboard-header > div > p:last-child {
+    margin: 8px 0 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.pembukuan-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pembukuan-dashboard-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 15px;
+    min-height: 108px;
+    padding: 20px;
+    color: inherit;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #dbe3ed;
+    border-radius: 12px;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.pembukuan-dashboard-card:hover {
+    border-color: #8da9cf;
+    box-shadow: 0 8px 22px rgb(23 43 77 / 8%);
+    transform: translateY(-2px);
+}
+
+.pembukuan-dashboard-card:focus-visible {
+    outline: 3px solid rgb(59 130 246 / 35%);
+    outline-offset: 2px;
+}
+
+.pembukuan-dashboard-card-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    color: #315f9e;
+    font-size: 19px;
+    background: #edf3fb;
+    border-radius: 12px;
+}
+
+.pembukuan-dashboard-card-copy {
+    display: grid;
+    gap: 6px;
+}
+
+.pembukuan-dashboard-card-copy strong {
+    color: #172b4d;
+    font-size: 15px;
+}
+
+.pembukuan-dashboard-card-copy span {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pembukuan-dashboard-card-arrow {
+    color: #a56a22;
+    font-size: 19px;
+}
+
+@media (max-width: 900px) {
+    .pembukuan-dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 580px) {
+    .pembukuan-dashboard-grid { grid-template-columns: 1fr; }
+    .pembukuan-dashboard-card { min-height: 96px; padding: 16px; }
+}

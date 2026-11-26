@@ -39,7 +39,10 @@
             @include('partials.header')
 
             {{-- Konten Halaman --}}
-            <main class="main-content">
+            <main class="main-content {{ request()->routeIs('surat-surat.*') ? 'main-content-surat-surat' : '' }}">
+                @if (request()->routeIs('surat-surat.*'))
+                    @include('pages.surat-surat.partials.breadcrumb')
+                @endif
                 @yield('content')
             </main>
 

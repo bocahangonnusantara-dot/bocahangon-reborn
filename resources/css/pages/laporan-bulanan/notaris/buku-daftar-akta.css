@@ -1,0 +1,140 @@
+/* ==================================================
+   BUKU DAFTAR AKTA NOTARIS
+================================================== */
+
+.buku-akta-container {
+    width: 100%;
+}
+
+.buku-akta-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 18px;
+}
+
+.buku-akta-toolbar button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #243b63;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.buku-akta-kertas {
+    width: 100%;
+    min-height: 700px;
+    background: #fff;
+    padding: 65px 32px 40px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.buku-akta-kertas h2 {
+    margin: 0 0 24px;
+    text-align: center;
+    color: #000;
+    font-family: "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.tabel-buku-akta {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-family: "Times New Roman", serif;
+    font-size: 14px;
+    color: #000;
+}
+
+.tabel-buku-akta th,
+.tabel-buku-akta td {
+    border: 1px solid #000;
+    padding: 4px 6px;
+}
+
+.tabel-buku-akta th {
+    height: 34px;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.tabel-buku-akta td {
+    height: 28px;
+    vertical-align: top;
+}
+
+.tabel-buku-akta td:nth-child(1),
+.tabel-buku-akta td:nth-child(2),
+.tabel-buku-akta td:nth-child(3) {
+    text-align: center;
+}
+
+/* ==================================================
+   CETAK A4
+================================================== */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    .buku-akta-kertas,
+    .buku-akta-kertas * {
+        visibility: visible;
+    }
+
+    .buku-akta-kertas {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        padding: 25mm 18mm 15mm !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .buku-akta-kertas h2 {
+        font-size: 16pt;
+        margin-bottom: 8mm;
+    }
+
+    .tabel-buku-akta {
+        font-size: 11pt;
+    }
+
+    .tabel-buku-akta th,
+    .tabel-buku-akta td {
+        border: 1px solid #000 !important;
+    }
+
+    .buku-akta-toolbar,
+    .page-header {
+        display: none !important;
+    }
+}

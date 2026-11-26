@@ -24,47 +24,55 @@
         [
             'label' => 'Proses',
             'icon' => '⚙️',
-            'route' => 'proses',
+            'route' => 'proses.index',
+            'active' => 'proses.*',
         ],
         [
             'label' => 'Pendaftaran',
             'icon' => '📝',
-            'route' => 'pendaftaran',
+            'route' => 'pendaftaran.index',
+            'active' => 'pendaftaran.*',
         ],
         [
             'label' => 'Monitoring',
             'icon' => '📊',
-            'route' => 'monitoring',
+            'route' => 'monitoring.index',
+            'active' => 'monitoring.*',
         ],
         [
             'label' => 'Surat-Surat',
             'icon' => '✉️',
-            'route' => 'surat-surat',
+            'route' => 'surat-surat.index',
+            'active' => 'surat-surat.*',
         ],
         [
             'label' => 'Pembukuan',
             'icon' => '📚',
-            'route' => 'pembukuan',
+            'route' => 'pembukuan.index',
+            'active' => 'pembukuan.*',
         ],
         [
             'label' => 'Laporan Bulanan',
             'icon' => '📈',
-            'route' => 'laporan-bulanan',
+            'route' => 'laporan-bulanan.index',
+            'active' => 'laporan-bulanan.*',
         ],
         [
             'label' => 'Peraturan',
             'icon' => '⚖️',
-            'route' => 'peraturan',
+            'route' => 'peraturan.index',
+            'active' => 'peraturan.*',
         ],
         [
             'label' => 'Link',
             'icon' => '🔗',
-            'route' => 'link',
+            'route' => 'link-instansi.index',
+            'active' => 'link-instansi.*',
         ],
         [
             'label' => 'KBLI',
             'icon' => '🏢',
-            'route' => 'kbli',
+            'route' => 'kbli.index',
         ],
     ];
 @endphp
@@ -94,7 +102,7 @@
 
                     <a
                         href="{{ Route::has($menu['route']) ? route($menu['route']) : '#' }}"
-                        class="sidebar-menu-link {{ request()->routeIs($menu['route']) ? 'active' : '' }}"
+                        class="sidebar-menu-link {{ request()->routeIs($menu['active'] ?? $menu['route']) ? 'active' : '' }}"
                         @if (!Route::has($menu['route']))
                             aria-disabled="true"
                             title="Halaman belum tersedia"

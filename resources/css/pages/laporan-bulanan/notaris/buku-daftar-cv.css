@@ -1,0 +1,284 @@
+
+/* =====================================================
+   BUKU DAFTAR CV
+   Mengikuti format Buku Daftar Akta Notaris
+===================================================== */
+
+.buku-cv-container {
+    width: 100%;
+}
+
+.buku-cv-container .buku-akta-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.buku-cv-container .btn-kembali-buku {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #fff;
+    color: #334155;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.buku-cv-container .btn-kembali-buku:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+/* AREA KERTAS */
+
+.buku-cv-kertas {
+    width: 100%;
+    padding: 35px;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.buku-cv-kertas h2 {
+    margin: 0 0 25px;
+    text-align: center;
+    color: #172033;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* IDENTITAS BUKU */
+
+.buku-cv-identitas {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 15px;
+    color: #334155;
+    font-size: 12px;
+}
+
+/* TABEL */
+
+.tabel-buku-cv {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    color: #1e293b;
+    font-size: 12px;
+}
+
+.tabel-buku-cv th,
+.tabel-buku-cv td {
+    border: 1px solid #334155;
+    padding: 9px 7px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tabel-buku-cv thead th {
+    background: #f1f5f9;
+    color: #172033;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.tabel-buku-cv thead tr:first-child th {
+    height: 48px;
+}
+
+.tabel-buku-cv thead tr:nth-child(2) th {
+    height: 38px;
+}
+
+.tabel-buku-cv tbody td {
+    height: 42px;
+    background: #fff;
+}
+
+.tabel-buku-cv tbody tr:nth-child(even) td {
+    background: #fafbfc;
+}
+
+.tabel-buku-cv tbody td:nth-child(4),
+.tabel-buku-cv tbody td:nth-child(7),
+.tabel-buku-cv tbody td:nth-child(8) {
+    text-align: left;
+}
+
+/* CATATAN */
+
+.buku-cv-catatan {
+    margin-top: 25px;
+    color: #334155;
+    font-size: 12px;
+}
+
+.buku-cv-catatan span {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.buku-cv-catatan div {
+    min-height: 40px;
+    border-bottom: 1px dotted #94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .buku-cv-kertas {
+        padding: 20px 14px;
+    }
+
+    .buku-cv-identitas {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .buku-cv-container .buku-akta-toolbar {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =====================================================
+   PRINT BUKU DAFTAR CV
+===================================================== */
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: visible !important;
+    }
+
+    /* Pastikan konten cetak tidak ikut tersembunyi */
+    body * {
+        visibility: visible !important;
+    }
+
+    /* Sembunyikan elemen aplikasi */
+    .no-print,
+    .page-header,
+    .buku-akta-toolbar,
+    .sidebar,
+    .app-sidebar,
+    .topbar,
+    .app-header,
+    nav {
+        display: none !important;
+    }
+
+    /* Hilangkan pembatas layout aplikasi */
+    .buku-cv-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Area kertas */
+    .buku-cv-kertas {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+
+        background: #fff !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .buku-cv-kertas h2 {
+        display: block !important;
+        margin: 0 0 20px !important;
+        padding: 0 !important;
+        color: #000 !important;
+        text-align: center !important;
+        font-size: 16pt !important;
+        font-weight: bold !important;
+    }
+
+    .buku-cv-identitas {
+        display: flex !important;
+        justify-content: space-between !important;
+        margin-bottom: 12px !important;
+        color: #000 !important;
+        font-size: 9pt !important;
+    }
+
+    /* Tabel */
+    .tabel-buku-cv {
+        display: table !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+
+        color: #000 !important;
+        font-size: 8pt !important;
+    }
+
+    .tabel-buku-cv thead {
+        display: table-header-group !important;
+    }
+
+    .tabel-buku-cv tbody {
+        display: table-row-group !important;
+    }
+
+    .tabel-buku-cv tr {
+        page-break-inside: avoid !important;
+    }
+
+    .tabel-buku-cv th,
+    .tabel-buku-cv td {
+        padding: 6px 4px !important;
+        border: 1px solid #000 !important;
+        color: #000 !important;
+        background: #fff !important;
+    }
+
+    .tabel-buku-cv th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    .tabel-buku-cv td {
+        height: 35px !important;
+    }
+
+    .buku-cv-catatan {
+        margin-top: 20px !important;
+        color: #000 !important;
+    }
+}
+

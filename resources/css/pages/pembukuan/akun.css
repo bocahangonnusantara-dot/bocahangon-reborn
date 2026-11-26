@@ -1,0 +1,332 @@
+
+/* =========================================
+   MASTER AKUN PEMBUKUAN
+========================================= */
+
+.pembukuan-akun {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* RINGKASAN */
+
+.akun-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.akun-summary-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.akun-summary-label {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.akun-summary-card strong {
+    font-size: 26px;
+    color: #1e293b;
+}
+
+.akun-summary-card small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* PANEL */
+
+.akun-panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.akun-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.akun-panel-header h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    color: #1e293b;
+}
+
+.akun-panel-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* TOMBOL TAMBAH */
+
+.akun-tambah-wrapper {
+    position: relative;
+}
+
+.btn-tambah-akun {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border-radius: 7px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.btn-tambah-akun::-webkit-details-marker {
+    display: none;
+}
+
+/* FORM */
+
+.akun-form-panel {
+    margin-top: 16px;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.akun-form-panel h4 {
+    margin: 0 0 18px;
+    color: #1e293b;
+}
+
+.akun-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.akun-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.akun-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.akun-form-group input,
+.akun-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.akun-form-panel > small {
+    display: block;
+    margin-top: 15px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* TABEL */
+
+.akun-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.akun-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.akun-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.akun-table td {
+    padding: 14px 12px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.akun-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.akun-status {
+    display: inline-block;
+    padding: 4px 9px;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* CATATAN */
+
+.akun-table-note {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .akun-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .akun-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .akun-panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .akun-table-note {
+        flex-direction: column;
+    }
+}
+
+/* INFORMASI AKUN PENGENDALI PIUTANG */
+
+.akun-info-piutang {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.akun-info-piutang strong {
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.akun-info-piutang p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .akun-info-piutang {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   DATA HUTANG
+========================================= */
+
+.hutang-filter {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.hutang-filter input,
+.hutang-filter select {
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+}
+
+.akun-form-full {
+    grid-column: 1 / -1;
+}
+
+.akun-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+}
+
+.akun-form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+@media (max-width: 768px) {
+    .hutang-filter {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   PEMBAYARAN HUTANG
+========================================= */
+
+.pembayaran-info {
+    grid-column: 1 / -1;
+    padding: 15px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.pembayaran-info strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.pembayaran-info p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
