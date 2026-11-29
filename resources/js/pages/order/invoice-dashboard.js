@@ -1,3 +1,5 @@
+import Swal from 'sweetalert2';
+
 /* =========================================
    LIVE SEARCH DASHBOARD INVOICE
 ========================================= */
@@ -413,7 +415,197 @@ function initInvoiceDashboard() {
 
     });
 
+/* =========================================
+   HAPUS INVOICE
+========================================= */
 
+let prosesHapus = false;
+
+hasil.addEventListener('click', async function (event) {
+
+    const tombol = event.target.closest(
+        '.invoice-btn-hapus[data-url]'
+    );
+
+    if (!tombol || tombol.disabled || prosesHapus) {
+        return;
+    }
+
+    event.preventDefault();
+
+    prosesHapus = true;
+
+    tombol.disabled = true;
+
+    try {
+
+        const url = tombol.dataset.url;
+
+        const nomor = tombol.dataset.nomor;
+
+        const klien = tombol.dataset.klien;
+
+        // 01. Konfirmasi penghapusan
+
+        const konfirmasi = await Swal.fire({
+
+            title: 'Hapus Invoice?',
+
+            text:
+                `Nomor Invoice: ${nomor}\n` +
+                `Nama Klien: ${klien}\n\n` +
+                'Invoice akan dipindahkan ke arsip ' +
+                'dan dapat dipulihkan kembali.',
+
+            icon: 'warning',
+
+            showCancelButton: true,
+
+            confirmButtonText: 'Ya, Hapus Invoice',
+
+            cancelButtonText: 'Batal',
+
+            confirmButtonColor: '#dc2626',
+
+            cancelButtonColor: '#64748b',
+
+            reverseButtons: true
+
+        });
+
+        if (!konfirmasi.isConfirmed) {
+            return;
+        }
+
+        // 02. Ambil CSRF Token
+
+        const csrfToken = document.querySelector(
+            'meta[name="csrf-token"]'
+        )?.content;
+
+        if (!csrfToken) {
+
+            throw new Error(
+                'CSRF Token tidak ditemukan.'
+            );
+
+        }
+
+        batalkanRequest();
+
+        // 03. Tampilkan proses penghapusan
+
+        Swal.fire({
+
+            title: 'Memproses penghapusan...',
+
+            text: 'Mohon tunggu sebentar.',
+
+            allowOutsideClick: false,
+
+            allowEscapeKey: false,
+
+            showConfirmButton: false,
+
+            didOpen: function () {
+
+                Swal.showLoading();
+
+            }
+
+        });
+
+        // 04. Kirim request DELETE
+
+        const response = await fetch(url, {
+
+            method: 'DELETE',
+
+            headers: {
+
+                'X-CSRF-TOKEN': csrfToken,
+
+                'X-Requested-With': 'XMLHttpRequest',
+
+                'Accept': 'application/json'
+
+            }
+
+        });
+
+        const data = await response.json().catch(
+            () => null
+        );
+
+        if (!response.ok || !data?.success) {
+
+            throw new Error(
+
+                data?.errors?.invoice?.[0] ||
+
+                data?.message ||
+
+                'Invoice gagal dihapus.'
+
+            );
+
+        }
+
+        // 05. Notifikasi berhasil
+
+        await Swal.fire({
+
+            title: 'Invoice berhasil dihapus!',
+
+            text:
+                `Invoice ${nomor} telah ` +
+                'dipindahkan ke arsip.',
+
+            icon: 'success',
+
+            confirmButtonText: 'OK',
+
+            confirmButtonColor: '#323653'
+
+        });
+
+        // 06. Muat ulang dashboard
+        // Agar statistik dan tabel ikut diperbarui
+
+        window.location.assign(
+            buatUrlFilter().toString()
+        );
+
+    } catch (error) {
+
+        console.error(
+            'Hapus Invoice:',
+            error
+        );
+
+        await Swal.fire({
+
+            title: 'Penghapusan tidak dapat dikonfirmasi',
+
+            text:
+                error.message +
+                ' Periksa kembali daftar Invoice.',
+
+            icon: 'error',
+
+            confirmButtonText: 'OK'
+
+        });
+
+    } finally {
+
+        prosesHapus = false;
+
+        tombol.disabled = false;
+
+    }
+
+});
     /* =========================================
        10. SEMBUNYIKAN TOMBOL TERAPKAN
     ========================================= */
@@ -430,19 +622,244 @@ function initInvoiceDashboard() {
 
 }
 
-
 /* =========================================
-   INISIALISASI DASHBOARD INVOICE
+   PULIHKAN INVOICE DARI ARSIP
 ========================================= */
+
+function initInvoiceRestore() {
+
+    const daftarTombol = document.querySelectorAll(
+        '.invoice-btn-restore[data-url]'
+    );
+
+    if (!daftarTombol.length) {
+        return;
+    }
+
+    let prosesRestore = false;
+
+    daftarTombol.forEach(function (tombol) {
+
+        tombol.addEventListener('click', async function (event) {
+
+            event.preventDefault();
+
+            if (prosesRestore || tombol.disabled) {
+                return;
+            }
+
+            prosesRestore = true;
+
+            tombol.disabled = true;
+
+            try {
+
+                const url = tombol.dataset.url;
+
+                const nomor = tombol.dataset.nomor;
+
+                const klien = tombol.dataset.klien;
+
+
+                // 01. Konfirmasi pemulihan
+
+                const konfirmasi = await Swal.fire({
+
+                    title: 'Pulihkan Invoice?',
+
+                    text:
+                        `Nomor Invoice: ${nomor}\n` +
+                        `Nama Klien: ${klien}\n\n` +
+                        'Invoice akan dikembalikan ' +
+                        'ke daftar Invoice aktif.',
+
+                    icon: 'question',
+
+                    showCancelButton: true,
+
+                    confirmButtonText: 'Ya, Pulihkan Invoice',
+
+                    cancelButtonText: 'Batal',
+
+                    confirmButtonColor: '#323653',
+
+                    cancelButtonColor: '#64748b',
+
+                    reverseButtons: true
+
+                });
+
+                if (!konfirmasi.isConfirmed) {
+                    return;
+                }
+
+
+                // 02. Ambil CSRF Token
+
+                const csrfToken = document.querySelector(
+                    'meta[name="csrf-token"]'
+                )?.content;
+
+                if (!csrfToken) {
+
+                    throw new Error(
+                        'CSRF Token tidak ditemukan.'
+                    );
+
+                }
+
+
+                // 03. Tampilkan proses pemulihan
+
+                Swal.fire({
+
+                    title: 'Memproses pemulihan...',
+
+                    text: 'Mohon tunggu sebentar.',
+
+                    allowOutsideClick: false,
+
+                    allowEscapeKey: false,
+
+                    showConfirmButton: false,
+
+                    didOpen: function () {
+
+                        Swal.showLoading();
+
+                    }
+
+                });
+
+
+                // 04. Kirim request PATCH
+
+                const response = await fetch(url, {
+
+                    method: 'PATCH',
+
+                    headers: {
+
+                        'X-CSRF-TOKEN': csrfToken,
+
+                        'X-Requested-With': 'XMLHttpRequest',
+
+                        'Accept': 'application/json'
+
+                    }
+
+                });
+
+                const data = await response.json().catch(
+                    () => null
+                );
+
+                if (!response.ok || !data?.success) {
+
+                    throw new Error(
+
+                        data?.errors?.invoice?.[0] ||
+
+                        data?.message ||
+
+                        'Invoice gagal dipulihkan.'
+
+                    );
+
+                }
+
+
+                // 05. Notifikasi berhasil
+
+                await Swal.fire({
+
+                    title: 'Invoice berhasil dipulihkan!',
+
+                    text:
+                        `Invoice ${nomor} telah ` +
+                        'dikembalikan ke daftar Invoice aktif.',
+
+                    icon: 'success',
+
+                    confirmButtonText: 'OK',
+
+                    confirmButtonColor: '#323653'
+
+                });
+
+
+                // 06. Muat ulang halaman Arsip
+
+                const urlArsip = new URL(
+                    window.location.href
+                );
+
+                urlArsip.searchParams.delete('page');
+
+                window.location.assign(
+                    urlArsip.toString()
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    'Pulihkan Invoice:',
+                    error
+                );
+
+                await Swal.fire({
+
+                    title: 'Pemulihan tidak dapat dikonfirmasi',
+
+                    text:
+                        error.message +
+                        ' Periksa kembali daftar Arsip Invoice.',
+
+                    icon: 'error',
+
+                    confirmButtonText: 'OK'
+
+                });
+
+            } finally {
+
+                prosesRestore = false;
+
+                tombol.disabled = false;
+
+            }
+
+        });
+
+    });
+
+    console.info(
+        'Fitur Pulihkan Invoice berhasil diinisialisasi.'
+    );
+
+}
+/* =========================================
+   INISIALISASI DASHBOARD DAN ARSIP INVOICE
+========================================= */
+
+function initInvoicePages() {
+
+    initInvoiceRestore();
+
+    initInvoiceDashboard();
+
+}
 
 if (document.readyState === 'loading') {
 
     document.addEventListener(
         'DOMContentLoaded',
-        initInvoiceDashboard
+        initInvoicePages
     );
 
 } else {
 
-    initInvoiceDashboard();
+    initInvoicePages();
+
 }

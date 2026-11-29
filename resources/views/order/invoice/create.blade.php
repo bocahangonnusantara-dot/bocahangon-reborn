@@ -1,6 +1,11 @@
 @extends('layouts.app')
 
-@section('page-title', 'Buat Invoice')
+@php
+    $modeEdit = $modeEdit ?? false;
+    $judulInvoice = $modeEdit ? 'Edit Invoice' : 'Buat Invoice';
+@endphp
+
+@section('page-title', $judulInvoice)
 
 @section('content')
 
@@ -14,18 +19,15 @@
 
         <div class="invoice-header-info">
 
-            <h1>Buat Invoice</h1>
+            <h1>{{ $judulInvoice }}</h1>
 
             <p>
-                Buat tagihan berdasarkan Order Pekerjaan
-                Notaris, PPAT, dan Instansi.
+                {{ $modeEdit ? 'Ubah informasi Invoice yang telah diterbitkan.' : 'Buat tagihan berdasarkan Order Pekerjaan Notaris, PPAT, dan Instansi.' }}
             </p>
 
         </div>
 
-        <a href="{{ route('order.invoice', [
-            'tab' => 'order'
-        ]) }}"
+        <a href="{{ ($modeEdit ? route('order.invoice.show', $invoice->id) : route('order.invoice', ['tab' => 'order'])) }}"
            class="invoice-btn-kembali">
 
             Kembali ke Invoice
@@ -40,7 +42,15 @@
     ========================================= --}}
 
     <form id="formBuatInvoice"
-          class="invoice-form">
+          class="invoice-form"
+          method="POST"
+          data-mode-edit="{{ $modeEdit ? '1' : '0' }}"
+          action="{{ $modeEdit ? route('order.invoice.update', $invoice->id) : route('order.invoice.store') }}">
+
+        @csrf
+        @if ($modeEdit)
+            @method('PUT')
+        @endif
 
         <input
             type="hidden"
@@ -133,13 +143,13 @@
                     <div class="invoice-form-group">
 
                         <label for="invoiceTotalBiayaOrder">
-                            Total Biaya Order
+                            {{ $modeEdit ? 'Total Tagihan Tersimpan (Rp)' : 'Total Biaya Order (Rp)' }}
                         </label>
 
                         <input
                             id="invoiceTotalBiayaOrder"
                             type="text"
-                            value="Rp {{ number_format(
+                            value="{{ number_format(
                                 $order->total_biaya,
                                 0,
                                 ',',
@@ -154,8 +164,12 @@
 
                 <div class="invoice-form-note">
 
-                    Data referensi diambil secara otomatis
+                    @if ($modeEdit)
+Referensi Order tetap; identitas dan nominal menggunakan data Invoice tersimpan.
+@else
+Data referensi diambil secara otomatis
                     dari Order Pekerjaan yang dipilih.
+@endif
 
                 </div>
 
@@ -196,7 +210,7 @@
                         <input
                             id="invoiceNomor"
                             type="text"
-                            value="Otomatis saat disimpan"
+                            value="{{ $modeEdit ? $invoice->nomor_invoice : 'Otomatis saat disimpan' }}"
                             readonly
                         >
 
@@ -217,8 +231,12 @@
     name="tanggal_invoice"
     value="{{ old(
         'tanggal_invoice',
-        now()->format('Y-m-d')
+        $modeEdit ? \Carbon\Carbon::parse($invoice->tanggal_invoice)->format('Y-m-d') : now()->format('Y-m-d')
     ) }}"
+    @if ($modeEdit)
+        data-min-date="{{ \Carbon\Carbon::parse($invoice->tanggal_invoice)->startOfMonth()->format('Y-m-d') }}"
+        data-max-date="{{ \Carbon\Carbon::parse($invoice->tanggal_invoice)->endOfMonth()->format('Y-m-d') }}"
+    @endif
     placeholder="dd-mm-yyyy"
     autocomplete="off"
     required
@@ -241,7 +259,7 @@
                             id="invoiceDibuatOleh"
                             type="text"
                             name="dibuat_oleh"
-                            value="{{ auth()->user()->name ?? '' }}"
+                            value="{{ $modeEdit ? $invoice->dibuat_oleh : (auth()->user()->name ?? '') }}"
                             readonly
                         >
 
@@ -260,9 +278,10 @@
                         <textarea
                             id="invoiceKeterangan"
                             name="keterangan"
+                            maxlength="10000"
                             rows="4"
                             placeholder="Masukkan keterangan pekerjaan yang ditagihkan..."
-                        >{{ old('keterangan') }}</textarea>
+                        >{{ old('keterangan', $modeEdit ? $invoice->keterangan : null) }}</textarea>
 
                     </div>
 
@@ -271,9 +290,13 @@
 
                 <div class="invoice-form-note">
 
-                    Nomor Invoice akan diterbitkan secara
+                    @if ($modeEdit)
+Nomor Invoice tetap. Tanggal hanya dapat diubah dalam bulan dan tahun yang sama.
+@else
+Nomor Invoice akan diterbitkan secara
                     otomatis oleh sistem setelah Invoice
                     berhasil disimpan.
+@endif
 
                 </div>
 
@@ -384,8 +407,12 @@
 
                 <div class="invoice-form-note">
 
-                    Identitas klien diambil secara otomatis
+                    @if ($modeEdit)
+Identitas klien menggunakan data Invoice tersimpan.
+@else
+Identitas klien diambil secara otomatis
                     dari Order Pekerjaan yang dipilih.
+@endif
 
                 </div>
 
@@ -448,25 +475,25 @@
                                             $objek->pemegang_hak,
 
                                         'Luas Tanah' =>
-                                            number_format(
-                                                $objek->luas_tanah,
-                                                2, ',', '.'
-                                            ) . ' m²',
+    rtrim(rtrim(number_format(
+        $objek->luas_tanah,
+        2, ',', '.'
+    ), '0'), ',') . ' m²',
 
-                                        'Luas Bangunan' =>
-                                            number_format(
-                                                $objek->luas_bangunan,
-                                                2, ',', '.'
-                                            ) . ' m²',
+'Luas Bangunan' =>
+    rtrim(rtrim(number_format(
+        $objek->luas_bangunan,
+        2, ',', '.'
+    ), '0'), ',') . ' m²',
 
-                                        'Nilai NJOP' =>
-                                            'Rp ' . number_format(
+                                        'Nilai NJOP (Rp)' =>
+                                            number_format(
                                                 $objek->njop,
                                                 0, ',', '.'
                                             ),
 
-                                        'Nilai Transaksi' =>
-                                            'Rp ' . number_format(
+                                        'Nilai Transaksi (Rp)' =>
+                                            number_format(
                                                 $objek->nilai_transaksi,
                                                 0, ',', '.'
                                             ),
@@ -527,8 +554,12 @@
 
             <div class="invoice-form-note">
 
-                Seluruh data objek diambil secara otomatis
+                @if ($modeEdit)
+Data objek menggunakan data Invoice tersimpan.
+@else
+Seluruh data objek diambil secara otomatis
                 dari Order Pekerjaan yang dipilih.
+@endif
 
             </div>
 
@@ -587,7 +618,7 @@
                             <div class="invoice-kelompok-nama">
 
                                 {{ chr(65 + $index) }}.
-                                {{ $kelompok['nama_kelompok'] }}
+                                {{ data_get($kelompok, 'nama_kelompok') }}
 
                             </div>
 
@@ -618,7 +649,7 @@
 
                             <tbody>
 
-                                @foreach ($kelompok['rincian'] as $rincian)
+                                @foreach (data_get($kelompok, 'rincian') as $rincian)
 
                                     <tr>
 
@@ -627,12 +658,12 @@
                                         </td>
 
                                         <td>
-                                            {{ $rincian['uraian_biaya'] }}
+                                            {{ data_get($rincian, 'uraian_biaya') }}
                                         </td>
 
                                         <td>
                                             {{ number_format(
-                                                $rincian['jumlah'],
+                                                data_get($rincian, 'jumlah'),
                                                 0,
                                                 ',',
                                                 '.'
@@ -664,7 +695,7 @@
                                         <td>
 
                                             {{ number_format(
-                                                $kelompok['subtotal'],
+                                                data_get($kelompok, 'subtotal'),
                                                 0,
                                                 ',',
                                                 '.'
@@ -704,14 +735,14 @@
 
             <span class="invoice-total-label">
 
-                TOTAL TAGIHAN
+                TOTAL TAGIHAN (Rp)
 
             </span>
 
             <strong id="invoiceTotalRincian"
                     class="invoice-total-nominal">
 
-                Rp {{ number_format(
+                {{ number_format(
                     $totalTagihan,
                     0,
                     ',',
@@ -754,16 +785,6 @@
     </div>
 
 </details>
-    </form>
-
-    </div>
-
-</details>
-
-
-{{-- =========================================
-     BAGIAN 6 - INFORMASI REKENING PEMBAYARAN
-========================================= --}}
 
 {{-- =========================================
      BAGIAN 6 - INFORMASI REKENING PEMBAYARAN
@@ -1032,7 +1053,7 @@
         <input type="hidden"
                id="invoiceDataRekening"
                name="rekening"
-               value="[]">
+               value="{{ $modeEdit ? $daftarRekening->map(fn ($r) => ['nama_bank' => $r->nama_bank, 'nomor_rekening' => (string) $r->nomor_rekening, 'atas_nama' => $r->atas_nama])->values()->toJson() : '[]' }}">
 
 
         {{-- CATATAN --}}
@@ -1149,7 +1170,7 @@
                 <span>Nomor Invoice</span>
 
                 <strong>
-                    Otomatis saat disimpan
+                    {{ $modeEdit ? $invoice->nomor_invoice : 'Otomatis saat disimpan' }}
                 </strong>
 
             </div>
@@ -1169,11 +1190,11 @@
 
             <div class="invoice-penyelesaian-total">
 
-                <span>TOTAL TAGIHAN</span>
+                <span>TOTAL TAGIHAN (Rp)</span>
 
                 <strong>
 
-                    Rp {{ number_format(
+                    {{ number_format(
                         $totalTagihan,
                         0,
                         ',',
@@ -1191,11 +1212,15 @@
 
         <div class="invoice-form-note">
 
-            Invoice akan disimpan beserta seluruh
+            @if ($modeEdit)
+Hanya tanggal, keterangan dan rekening pembayaran yang diperbarui. Nomor dan tagihan tetap.
+@else
+Invoice akan disimpan beserta seluruh
             rincian tagihan, pajak dan rekening pembayaran.
 
             Nomor Invoice akan diterbitkan secara
             otomatis oleh sistem.
+@endif
 
         </div>
 
@@ -1204,9 +1229,7 @@
 
         <div class="invoice-penyelesaian-actions">
 
-            <a href="{{ route('order.invoice', [
-                'tab' => 'order'
-            ]) }}"
+            <a href="{{ ($modeEdit ? route('order.invoice.show', $invoice->id) : route('order.invoice', ['tab' => 'order'])) }}"
                class="invoice-btn-batal-simpan">
 
                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -1231,9 +1254,8 @@
 
 
             <button type="button"
-                    id="invoiceSimpan"
-                    class="invoice-btn-simpan"
-                    disabled>
+        id="invoiceSimpan"
+        class="invoice-btn-simpan">
 
                 <svg xmlns="http://www.w3.org/2000/svg"
                      width="18"
@@ -1255,7 +1277,7 @@
 
                 </svg>
 
-                Simpan Invoice
+                {{ $modeEdit ? 'Simpan Perubahan' : 'Simpan Invoice' }}
 
             </button>
 

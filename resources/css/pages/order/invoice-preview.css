@@ -1,0 +1,94 @@
+/* Preview Invoice — scoped to the standalone document */
+.invoice-preview-page { margin:0; background:#e8edf3; color:#17243a; font-family:Arial,sans-serif; }
+.invoice-preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 210mm;
+    margin: 20px auto 12px;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+.invoice-preview-toolbar a { display:inline-block; padding:10px 16px; border-radius:6px; background:#17304e; color:white; text-decoration:none; font-size:14px; }
+.invoice-preview-paper { box-sizing:border-box; width:210mm; min-height:297mm; margin:0 auto 32px; padding:15mm; background:white; box-shadow:0 4px 20px #17243a20; }
+.invoice-document { font-family:Arial,sans-serif; font-size:10pt; line-height:1.45; color:#17243a; }
+.invoice-document-header { text-align:center; border-bottom:3px solid #17304e; padding-bottom:12px; }
+.invoice-document-profesi { font-size:13pt; font-weight:bold; letter-spacing:1.5px; }
+.invoice-document-header h1 { font-size:19pt; font-weight:bold; margin:4px 0; line-height:1.2; }
+.invoice-document-header p { font-size:9pt; margin:2px 0; }
+.invoice-document-title { text-align:center; font-size:18pt; font-weight:bold; letter-spacing:2px; margin:18px 0 12px; }
+.invoice-document table { width:100%; border-collapse:collapse; font-size:10pt; }
+.invoice-document-meta { margin-bottom:16px; }
+.invoice-document-meta th { width:32%; text-align:left; font-weight:normal; vertical-align:top; }
+.invoice-document-meta td { overflow-wrap:anywhere; }
+.invoice-document-meta th,.invoice-document-meta td { padding:3px 0; vertical-align:top; }
+.invoice-document-tagihan th,.invoice-document-tagihan td,.invoice-document-payment th,.invoice-document-payment td { border:1px solid #cbd5e1; padding:7px 9px; vertical-align:top; }
+.invoice-document-tagihan thead th,.invoice-document-payment thead th { background:#17304e; color:white; font-weight:bold; text-align:left; }
+.invoice-document-tagihan thead th:first-child,.invoice-document-tagihan tbody tr:not(.invoice-document-subtotal):not(.invoice-document-total):not(.invoice-document-group) td:first-child { width:8%; text-align:center; }
+.invoice-document-tagihan thead th:last-child { width:29%; text-align:right; }
+.invoice-document-tagihan tbody tr:nth-child(even) { background:#f3f6fa; }
+.invoice-document-amount { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.invoice-document-group th { background:#e3eaf3; text-align:left; font-weight:bold; }
+.invoice-document-subtotal th,.invoice-document-subtotal td { background:#e9eef5; font-weight:bold; text-align:right; }
+.invoice-document-total th,.invoice-document-total td { background:#17304e; color:white; font-weight:bold; text-align:right; }
+.invoice-document-terbilang { margin:12px 0 18px; padding:10px 12px; background:#f5f7fa; border-left:3px solid #b69a5a; font-style:italic; }
+.invoice-document-payment h3 { font-size:11pt; font-weight:bold; margin:0 0 8px; }
+.invoice-document-payment td { overflow-wrap:anywhere; }
+.invoice-document-signature { width:48%; margin:26px 0 0 auto; text-align:center; page-break-inside:avoid; }
+.invoice-document-signature p { margin:0; }
+.invoice-document-signature-space { height:22mm; }
+.invoice-document-signature strong { display:block; font-weight:bold; text-decoration:underline; }
+.invoice-document thead { display:table-header-group; }
+.invoice-document tr { page-break-inside:avoid; }
+@media screen and (max-width:820px) { .invoice-preview-page { overflow-x:auto; } .invoice-preview-paper { margin-left:12px; margin-right:12px; } }
+@page {
+    size: A4 portrait;
+    margin: 15mm;
+}
+
+@media print {
+    @page {
+        @bottom-right {
+            content: "Page " counter(page) " of " counter(pages);
+            font-family: Arial, sans-serif;
+            font-size: 9pt;
+            color: #64748b;
+        }
+    }
+}
+@media print {
+ .invoice-preview-page { background:white; margin:0; }
+ .invoice-preview-toolbar { display:none !important; }
+ .invoice-preview-paper { width:auto; min-height:0; margin:0; padding:0; box-shadow:none; }
+ .invoice-document { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+}
+/* =========================================
+   KELOMPOK TOMBOL PREVIEW INVOICE
+========================================= */
+
+.invoice-preview-toolbar .invoice-preview-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.invoice-preview-toolbar .invoice-preview-btn-cetak {
+    display: inline-block;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #17304e;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.invoice-preview-toolbar a:hover,
+.invoice-preview-toolbar .invoice-preview-btn-cetak:hover {
+    background: #10243c;
+}

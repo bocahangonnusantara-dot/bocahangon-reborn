@@ -1,0 +1,1096 @@
+
+/* =========================================
+   HALAMAN DETAIL TANDA TERIMA
+========================================= */
+
+.tanda-terima-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    color: #1e293b;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.tt-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 28px 30px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.tt-detail-header h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.tt-detail-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.tt-detail-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* =========================================
+   TOMBOL
+========================================= */
+
+.tt-detail-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    min-height: 38px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.tt-detail-btn-primary {
+    background: #303658;
+    color: #ffffff;
+}
+
+.tt-detail-btn-primary:hover:not(:disabled) {
+    background: #242a48;
+}
+
+.tt-detail-btn-secondary {
+    background: #ffffff;
+    color: #334155;
+    border-color: #dbe2ea;
+}
+
+.tt-detail-btn-secondary:hover {
+    background: #f1f5f9;
+}
+
+.tt-detail-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   SECTION
+========================================= */
+
+.tt-detail-section {
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.tt-detail-section h2 {
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+
+/* =========================================
+   GRID INFORMASI
+========================================= */
+
+.tt-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tt-detail-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.tt-detail-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.tt-detail-full {
+    grid-column: 1 / -1;
+}
+
+.tt-detail-value,
+.tt-detail-number {
+    display: block;
+    min-height: 40px;
+    padding: 11px 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #f8fafc;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+.tt-detail-number {
+    font-weight: 700;
+    color: #303658;
+    background: #eef2f7;
+}
+
+.tt-detail-multiline {
+    min-height: 65px;
+    white-space: pre-line;
+}
+
+
+/* =========================================
+   TABEL RINCIAN DOKUMEN
+========================================= */
+
+.tt-detail-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.tt-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.tt-detail-table thead {
+    background: #eef2f7;
+}
+
+.tt-detail-table th {
+    padding: 13px 12px;
+    font-weight: 600;
+    color: #334155;
+    text-align: center;
+    white-space: nowrap;
+    border-bottom: 1px solid #dbe2ea;
+}
+
+.tt-detail-table td {
+    padding: 13px 12px;
+    color: #334155;
+    line-height: 1.5;
+    vertical-align: top;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+.tt-detail-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tt-detail-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.tt-detail-center {
+    text-align: center;
+}
+
+.tt-detail-empty {
+    padding: 25px !important;
+    text-align: center;
+    color: #64748b !important;
+    background: #f8fafc;
+}
+
+
+/* =========================================
+   TOTAL ITEM DOKUMEN
+========================================= */
+
+.tt-detail-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: #eef2f7;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #303658;
+}
+
+.tt-detail-total strong {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   RIWAYAT AKTIVITAS
+========================================= */
+
+.tt-detail-history {
+    display: flex;
+    flex-direction: column;
+}
+
+.tt-detail-history-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tt-detail-history-item:first-child {
+    padding-top: 0;
+}
+
+.tt-detail-history-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.tt-detail-history-marker {
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    margin-top: 5px;
+    border: 3px solid #dce2ee;
+    border-radius: 50%;
+    background: #303658;
+}
+
+.tt-detail-history-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.tt-detail-history-content h3 {
+    margin: 0 0 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.tt-detail-history-meta {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.tt-detail-history-reason {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #f8fafc;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #475569;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   RIWAYAT AKTIVITAS - RINGKASAN PERUBAHAN
+========================================= */
+
+.tt-detail-history-summary {
+
+    margin-top: 12px;
+
+    padding: 12px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 6px;
+
+}
+
+
+.tt-detail-history-summary-title {
+
+    margin: 0 0 10px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: #1e293b;
+
+}
+
+
+.tt-detail-history-summary-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+
+}
+
+
+.tt-detail-history-summary-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    padding: 12px 10px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 6px;
+
+    text-align: center;
+
+}
+
+
+.tt-detail-history-summary-label {
+
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.tt-detail-history-summary-value {
+
+    display: block;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+
+    color: #303658;
+
+}
+/* =========================================
+   RIWAYAT AKTIVITAS - CONTAINER RINCIAN
+========================================= */
+
+.tt-detail-history-details {
+
+    margin-top: 12px;
+
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 6px;
+
+}
+
+
+.tt-detail-history-details-summary {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 12px 14px;
+
+    background: #f8fafc;
+
+    border-radius: 5px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: #303658;
+
+    cursor: pointer;
+
+    list-style: none;
+
+    transition: background-color 0.2s ease;
+
+}
+
+
+/* HILANGKAN INDIKATOR BAWAAN BROWSER */
+
+.tt-detail-history-details-summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+
+.tt-detail-history-details-summary::marker {
+
+    content: '';
+
+}
+
+
+/* INDIKATOR PANAH */
+
+.tt-detail-history-details-summary::after {
+
+    content: '';
+
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 8px;
+
+    height: 8px;
+
+    margin-right: 3px;
+
+    border-right: 2px solid currentColor;
+
+    border-bottom: 2px solid currentColor;
+
+    transform: rotate(45deg);
+
+    transition: transform 0.2s ease;
+
+}
+
+
+/* KONDISI HOVER */
+
+.tt-detail-history-details-summary:hover {
+
+    background: #eef2f7;
+
+}
+
+
+/* FOKUS NAVIGASI KEYBOARD */
+
+.tt-detail-history-details-summary:focus-visible {
+
+    outline: 2px solid #303658;
+
+    outline-offset: -2px;
+
+}
+
+
+/* KONDISI CONTAINER TERBUKA */
+
+.tt-detail-history-details[open]
+> .tt-detail-history-details-summary {
+
+    background: #eef2f7;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    border-radius: 5px 5px 0 0;
+
+}
+
+
+.tt-detail-history-details[open]
+> .tt-detail-history-details-summary::after {
+
+    transform: rotate(225deg);
+
+}
+
+
+/* ISI RINCIAN PERUBAHAN */
+
+.tt-detail-history-details-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+
+    min-width: 0;
+
+    padding: 14px;
+
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.tt-detail-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+}
+/* =========================================
+   RIWAYAT AKTIVITAS - KELOMPOK PERUBAHAN
+========================================= */
+
+.tt-detail-history-change-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+
+/* PEMISAH ANTARKELOMPOK PERUBAHAN */
+
+.tt-detail-history-change-group
++ .tt-detail-history-change-group {
+
+    padding-top: 16px;
+
+    border-top: 1px solid #e2e8f0;
+
+}
+
+
+/* JUDUL KELOMPOK PERUBAHAN */
+
+.tt-detail-history-change-title {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: #1e293b;
+
+    overflow-wrap: anywhere;
+
+}
+/* =========================================
+   RIWAYAT AKTIVITAS - TABEL PERBANDINGAN
+========================================= */
+
+.tt-detail-history-table-wrapper {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    overflow-x: auto;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 6px;
+
+}
+
+
+/* STRUKTUR TABEL */
+
+.tt-detail-history-change-table {
+
+    width: 100%;
+
+    min-width: 420px;
+
+    table-layout: fixed;
+
+    border-collapse: collapse;
+
+    border-spacing: 0;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    color: #334155;
+
+}
+
+
+/* HEADER TABEL */
+
+.tt-detail-history-change-table th {
+
+    padding: 10px 12px;
+
+    background: #eef2f7;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-align: left;
+
+    vertical-align: top;
+
+    color: #303658;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ISI TABEL */
+
+.tt-detail-history-change-table td {
+
+    padding: 10px 12px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    text-align: left;
+
+    vertical-align: top;
+
+    white-space: pre-line;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* PEMISAH ANTARKOLOM */
+
+.tt-detail-history-change-table th
++ th,
+
+.tt-detail-history-change-table td
++ td {
+
+    border-left: 1px solid #e2e8f0;
+
+}
+
+
+/* LEBAR KOLOM ATRIBUT */
+
+.tt-detail-history-change-table th:first-child {
+
+    width: 30%;
+
+}
+
+
+/* LABEL ATRIBUT */
+
+.tt-detail-history-change-table td:first-child {
+
+    font-weight: 500;
+
+    color: #334155;
+
+}
+
+
+/* HILANGKAN BORDER BAWAH BARIS TERAKHIR */
+
+.tt-detail-history-change-table tbody
+tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+/* =========================================
+   RIWAYAT AKTIVITAS - RINCIAN DOKUMEN
+========================================= */
+
+.tt-detail-history-document {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    min-width: 0;
+
+    padding: 12px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 6px;
+
+}
+
+
+/* JUDUL DOKUMEN */
+
+.tt-detail-history-document-title {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: #303658;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* INFORMASI PERUBAHAN DOKUMEN */
+
+.tt-detail-history-document-meta {
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* JARAK TABEL RINCIAN DOKUMEN */
+
+.tt-detail-history-document
+> .tt-detail-history-table-wrapper {
+
+    margin-top: 4px;
+
+}
+/* =========================================
+   RIWAYAT AKTIVITAS - PENEKANAN PERUBAHAN
+========================================= */
+
+
+/* NILAI SEBELUM PERUBAHAN */
+
+.tt-detail-history-change-table
+td.tt-detail-history-before {
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+}
+
+
+/* NILAI SESUDAH PERUBAHAN */
+
+.tt-detail-history-change-table
+td.tt-detail-history-after {
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+}
+
+
+/* INFORMASI DOKUMEN DITAMBAHKAN */
+
+.tt-detail-history-document-meta.tt-detail-history-added {
+
+    color: #15803d;
+
+    font-weight: 500;
+
+}
+
+
+/* INFORMASI DOKUMEN DIHAPUS */
+
+.tt-detail-history-document-meta.tt-detail-history-removed {
+
+    color: #b91c1c;
+
+    font-weight: 500;
+
+}
+/* =========================================
+   RIWAYAT AKTIVITAS - PESAN KONDISI KHUSUS
+========================================= */
+
+
+/* SNAPSHOT TIDAK TERSEDIA / TIDAK VALID */
+
+.tt-detail-history-unavailable {
+
+    margin-top: 12px;
+
+    padding: 10px 12px;
+
+    background: #fffbeb;
+
+    border: 1px solid #fde68a;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    color: #92400e;
+
+    white-space: pre-line;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* TIDAK TERDAPAT PERUBAHAN ATRIBUT */
+
+.tt-detail-history-no-changes {
+
+    margin-top: 12px;
+
+    padding: 10px 12px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    color: #64748b;
+
+    white-space: pre-line;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .tt-detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    /* RIWAYAT AKTIVITAS - RESPONSIVE TABLET */
+
+    .tt-detail-history-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .tt-detail-header {
+        padding: 20px;
+    }
+
+    .tt-detail-section {
+        padding: 18px;
+    }
+
+    .tt-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tt-detail-header-actions {
+        width: 100%;
+    }
+
+    .tt-detail-header-actions .tt-detail-btn {
+        flex-grow: 1;
+        white-space: normal;
+    }
+
+    .tt-detail-footer {
+        padding: 18px;
+    }
+
+    .tt-detail-footer .tt-detail-btn {
+        width: 100%;
+    }
+
+
+    /* =========================================
+       RIWAYAT AKTIVITAS - RESPONSIVE MOBILE
+    ========================================= */
+
+    .tt-detail-history-item {
+        gap: 10px;
+    }
+
+
+    /* RINGKASAN PERUBAHAN */
+
+    .tt-detail-history-summary {
+        padding: 10px;
+    }
+
+    .tt-detail-history-summary-grid {
+        gap: 8px;
+    }
+
+    .tt-detail-history-summary-item {
+        padding: 10px 6px;
+        gap: 6px;
+    }
+
+    .tt-detail-history-summary-value {
+        font-size: 20px;
+    }
+
+
+    /* CONTAINER BUKA/TUTUP */
+
+    .tt-detail-history-details-summary {
+        padding: 10px 12px;
+    }
+
+    .tt-detail-history-details-content {
+        padding: 10px;
+        gap: 12px;
+    }
+
+
+    /* KELOMPOK PERUBAHAN */
+
+    .tt-detail-history-change-group
+    + .tt-detail-history-change-group {
+        padding-top: 12px;
+    }
+
+
+    /* CONTAINER DOKUMEN */
+
+    .tt-detail-history-document {
+        padding: 10px;
+    }
+
+
+    /* TABEL PERBANDINGAN */
+
+    .tt-detail-history-change-table th,
+    .tt-detail-history-change-table td {
+        padding: 8px 10px;
+    
+    }
+
+    .tt-detail-section {
+        padding: 18px;
+    }
+
+    .tt-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tt-detail-header-actions {
+        width: 100%;
+    }
+
+    .tt-detail-header-actions .tt-detail-btn {
+        flex-grow: 1;
+        white-space: normal;
+    }
+
+    .tt-detail-footer {
+        padding: 18px;
+    }
+
+    .tt-detail-footer .tt-detail-btn {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,555 @@
+/* =========================================
+   01. HALAMAN MASTER DOKUMEN
+========================================= */
+
+.master-dokumen-page {
+    padding: 24px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   02. HEADER HALAMAN
+========================================= */
+
+.master-dokumen-page .md-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 24px 28px;
+    margin-bottom: 24px;
+
+    background: #303658;
+    border-radius: 12px;
+    color: #ffffff;
+}
+
+.master-dokumen-page .md-header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.master-dokumen-page .md-header h1 {
+    margin: 0 0 8px;
+
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.master-dokumen-page .md-header p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+.master-dokumen-page .md-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================
+   03. TOMBOL HEADER
+========================================= */
+
+.master-dokumen-page .md-btn-tambah,
+.master-dokumen-page .md-btn-kembali {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 40px;
+    padding: 10px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background 0.2s ease;
+}
+
+.master-dokumen-page .md-btn-tambah {
+    background: #ffffff;
+    color: #303658;
+}
+
+.master-dokumen-page .md-btn-tambah:hover {
+    background: #e2e8f0;
+}
+
+.master-dokumen-page .md-btn-kembali {
+    background: transparent;
+    border-color: #8c94b2;
+    color: #ffffff;
+}
+
+.master-dokumen-page .md-btn-kembali:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* =========================================
+   04. NOTIFIKASI
+========================================= */
+
+.master-dokumen-page .md-alert-success {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+
+    color: #166534;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   05. CARD DAFTAR MASTER DOKUMEN
+========================================= */
+
+.master-dokumen-page .md-card {
+    min-width: 0;
+
+    padding: 24px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.master-dokumen-page .md-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.master-dokumen-page .md-card-header h2 {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 700;
+    color: #303658;
+}
+
+.master-dokumen-page .md-list-count {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   06. FORM PENCARIAN
+========================================= */
+
+.master-dokumen-page .md-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.master-dokumen-page .md-search-wrapper {
+    flex: 1;
+    max-width: 480px;
+    min-width: 0;
+}
+
+.master-dokumen-page .md-search-wrapper input {
+    width: 100%;
+    height: 42px;
+    padding: 10px 14px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    font-size: 14px;
+    color: #334155;
+
+    outline: none;
+    box-sizing: border-box;
+}
+
+.master-dokumen-page .md-search-wrapper input:focus {
+    border-color: #303658;
+    box-shadow: 0 0 0 3px rgba(48, 54, 88, 0.08);
+}
+
+.master-dokumen-page .md-search-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* =========================================
+   07. TOMBOL CARI DAN RESET
+========================================= */
+
+.master-dokumen-page .md-btn-cari,
+.master-dokumen-page .md-btn-reset {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 42px;
+    padding: 0 18px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.master-dokumen-page .md-btn-cari {
+    background: #303658;
+    color: #ffffff;
+}
+
+.master-dokumen-page .md-btn-cari:hover {
+    background: #252a47;
+}
+
+.master-dokumen-page .md-btn-reset {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #475569;
+}
+
+.master-dokumen-page .md-btn-reset:hover {
+    background: #f1f5f9;
+}
+
+
+/* =========================================
+   08. TABEL MASTER DOKUMEN
+========================================= */
+
+.master-dokumen-page .md-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.master-dokumen-page .md-table {
+    width: 100%;
+    min-width: 600px;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    font-size: 13px;
+}
+
+.master-dokumen-page .md-table th {
+    padding: 14px 12px;
+
+    background: #303658;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.master-dokumen-page .md-table td {
+    padding: 12px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #334155;
+    line-height: 1.5;
+    vertical-align: middle;
+
+    overflow-wrap: anywhere;
+}
+
+.master-dokumen-page .md-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.master-dokumen-page .md-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.master-dokumen-page .md-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   09. PENGATURAN KOLOM
+========================================= */
+
+.master-dokumen-page .md-table .md-col-no {
+    width: 7%;
+    text-align: center;
+}
+
+.master-dokumen-page .md-table .md-col-nama {
+    width: 53%;
+    text-align: left;
+}
+
+.master-dokumen-page .md-table .md-col-singkatan {
+    width: 16%;
+    text-align: center;
+}
+
+.master-dokumen-page .md-table .md-col-satuan {
+    width: 12%;
+    text-align: center;
+}
+
+.master-dokumen-page .md-table .md-col-aksi {
+    width: 12%;
+    text-align: center;
+}
+
+
+/* =========================================
+   10. TOMBOL EDIT
+========================================= */
+
+.master-dokumen-page .md-btn-edit {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 58px;
+    padding: 6px 12px;
+
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 5px;
+
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    box-sizing: border-box;
+}
+
+.master-dokumen-page .md-btn-edit:hover {
+    background: #fde68a;
+}
+
+
+/* =========================================
+   11. DATA KOSONG
+========================================= */
+
+.master-dokumen-page .md-table .md-empty {
+    padding: 40px 20px;
+
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   12. PAGINATION
+========================================= */
+
+.master-dokumen-page .md-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    margin-top: 20px;
+}
+
+.master-dokumen-page .md-pagination-info {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.master-dokumen-page .md-pagination-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.master-dokumen-page .md-page-link,
+.master-dokumen-page .md-page-active,
+.master-dokumen-page .md-page-disabled,
+.master-dokumen-page .md-page-dots {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+
+    box-sizing: border-box;
+}
+
+.master-dokumen-page .md-page-link {
+    background: #ffffff;
+    color: #334155;
+}
+
+.master-dokumen-page .md-page-link:hover {
+    background: #f1f5f9;
+}
+
+.master-dokumen-page .md-page-active {
+    background: #303658;
+    border-color: #303658;
+    color: #ffffff;
+}
+
+.master-dokumen-page .md-page-disabled {
+    background: #f8fafc;
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.master-dokumen-page .md-page-dots {
+    border-color: transparent;
+    color: #64748b;
+}
+
+
+/* =========================================
+   13. LIVE SEARCH STATE
+========================================= */
+
+.master-dokumen-page .md-hidden {
+    display: none !important;
+}
+
+.master-dokumen-page .md-results {
+    transition: opacity 0.15s ease;
+}
+
+.master-dokumen-page .md-results.md-loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   14. RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .master-dokumen-page .md-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .master-dokumen-page {
+        padding: 16px;
+    }
+
+    .master-dokumen-page .md-header {
+        padding: 20px;
+    }
+
+    .master-dokumen-page .md-header h1 {
+        font-size: 22px;
+    }
+
+    .master-dokumen-page .md-card {
+        padding: 16px;
+    }
+
+    .master-dokumen-page .md-filter-form {
+        flex-wrap: wrap;
+    }
+
+    .master-dokumen-page .md-search-wrapper {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .master-dokumen-page .md-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .master-dokumen-page .md-header-actions {
+        width: 100%;
+    }
+
+    .master-dokumen-page .md-btn-tambah,
+    .master-dokumen-page .md-btn-kembali {
+        width: 100%;
+    }
+
+    .master-dokumen-page .md-card-header {
+        flex-wrap: wrap;
+    }
+
+}
+/* =========================================
+   LIVE SEARCH DAN PAGINATION
+========================================= */
+
+.master-dokumen-page .md-hidden {
+    display: none !important;
+}
+
+.master-dokumen-page .md-results {
+    transition: opacity 0.15s ease;
+}
+
+.master-dokumen-page .md-results.md-loading {
+    opacity: 0.55;
+    pointer-events: none;
+    cursor: wait;
+}

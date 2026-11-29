@@ -1,0 +1,304 @@
+/* =========================================
+   01. HALAMAN FORM MASTER DOKUMEN
+========================================= */
+
+.master-dokumen-form-page {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   02. HEADER
+========================================= */
+
+.master-dokumen-form-page .mdf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 18px 24px;
+margin-bottom: 18px;
+
+    background: #303658;
+    color: #ffffff;
+    border-radius: 12px;
+}
+
+.master-dokumen-form-page .mdf-header h1 {
+    margin: 0 0 5px;
+font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.master-dokumen-form-page .mdf-header p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+.master-dokumen-form-page .mdf-btn-header {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px 18px;
+
+    border: 1px solid #8c94b2;
+    border-radius: 7px;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.master-dokumen-form-page .mdf-btn-header:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* =========================================
+   03. CARD FORMULIR
+========================================= */
+
+.master-dokumen-form-page .mdf-card {
+   width: 100%;
+max-width: none;
+padding: 24px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.master-dokumen-form-page .mdf-card h2 {
+    margin: 0 0 18px;
+padding-bottom: 12px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #303658;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   04. FIELD FORMULIR
+========================================= */
+
+.master-dokumen-form-page .mdf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+    margin-bottom: 16px;
+}
+/* GRID SINGKATAN DAN SATUAN */
+
+.master-dokumen-form-page .mdf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.master-dokumen-form-page .mdf-field label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.master-dokumen-form-page .mdf-required {
+    color: #dc2626;
+}
+
+.master-dokumen-form-page .mdf-field input,
+.master-dokumen-form-page .mdf-field select {
+    width: 100%;
+    min-height: 42px;
+padding: 9px 12px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    font-size: 14px;
+    color: #334155;
+
+    outline: none;
+    box-sizing: border-box;
+}
+
+.master-dokumen-form-page .mdf-field input:focus,
+.master-dokumen-form-page .mdf-field select:focus {
+    border-color: #303658;
+
+    box-shadow: 0 0 0 3px rgba(48, 54, 88, 0.08);
+}
+
+.master-dokumen-form-page .mdf-field input::placeholder {
+    color: #94a3b8;
+}
+
+.master-dokumen-form-page .mdf-help {
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   05. VALIDASI FORMULIR
+========================================= */
+
+.master-dokumen-form-page .mdf-alert-error {
+    margin-bottom: 22px;
+    padding: 12px 16px;
+
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.master-dokumen-form-page .mdf-field .mdf-invalid {
+    border-color: #dc2626;
+}
+
+.master-dokumen-form-page .mdf-error {
+    color: #dc2626;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   06. FOOTER FORMULIR
+========================================= */
+
+.master-dokumen-form-page .mdf-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 8px;
+padding-top: 16px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+
+/* =========================================
+   07. TOMBOL FORMULIR
+========================================= */
+
+.master-dokumen-form-page .mdf-btn-primary,
+.master-dokumen-form-page .mdf-btn-secondary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 42px;
+    padding: 10px 20px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.master-dokumen-form-page .mdf-btn-primary {
+    background: #303658;
+    color: #ffffff;
+}
+
+.master-dokumen-form-page .mdf-btn-primary:hover {
+    background: #252a47;
+}
+
+.master-dokumen-form-page .mdf-btn-secondary {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #475569;
+}
+
+.master-dokumen-form-page .mdf-btn-secondary:hover {
+    background: #f1f5f9;
+}
+
+.master-dokumen-form-page .mdf-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   08. RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .master-dokumen-form-page {
+        padding: 16px;
+    }
+
+    .master-dokumen-form-page .mdf-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .master-dokumen-form-page .mdf-header h1 {
+        font-size: 22px;
+    }
+
+    .master-dokumen-form-page .mdf-card {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .master-dokumen-form-page .mdf-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .master-dokumen-form-page .mdf-btn-header {
+        width: 100%;
+        box-sizing: border-box;
+    }
+/* =========================================
+   09. RESPONSIVE GRID FORMULIR
+========================================= */
+
+@media (max-width: 768px) {
+
+    .master-dokumen-form-page .mdf-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+}

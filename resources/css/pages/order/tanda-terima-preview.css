@@ -1,0 +1,552 @@
+
+/* =========================================
+   01. HALAMAN PREVIEW TANDA TERIMA
+========================================= */
+
+.tt-preview-page {
+    margin: 0;
+    padding: 0;
+    background: #e8edf3;
+    color: #17243a;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================================
+   02. TOOLBAR PREVIEW
+========================================= */
+
+.tt-preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 210mm;
+    margin: 20px auto 12px;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+.tt-preview-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* =========================================
+   03. TOMBOL PREVIEW
+========================================= */
+
+.tt-preview-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #17304e;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.tt-preview-btn:not(:disabled):hover {
+    background: #10243c;
+}
+
+.tt-preview-btn:focus-visible {
+    outline: 2px solid #64748b;
+    outline-offset: 3px;
+}
+
+.tt-preview-btn:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+
+/* =========================================
+   04. KERTAS A4
+========================================= */
+
+.tt-preview-paper {
+    box-sizing: border-box;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 32px;
+    padding: 15mm;
+    background: #ffffff;
+    box-shadow: 0 4px 20px #17243a20;
+}
+
+
+/* =========================================
+   05. PENGATURAN DASAR DOKUMEN
+========================================= */
+
+.tt-document {
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #17243a;
+}
+
+.tt-document table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+}
+
+.tt-document th,
+.tt-document td {
+    vertical-align: top;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   06. KOP KANTOR NOTARIS & PPAT
+========================================= */
+
+.tt-document-header {
+    text-align: center;
+    border-bottom: 3px solid #17304e;
+    padding-bottom: 12px;
+    page-break-inside: avoid;
+}
+
+.tt-document-profesi {
+    font-size: 13pt;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.tt-document-header h1 {
+    font-size: 19pt;
+    font-weight: bold;
+    margin: 4px 0;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+.tt-document-header p {
+    font-size: 9pt;
+    margin: 2px 0;
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================
+   07. JUDUL DAN NOMOR TANDA TERIMA
+========================================= */
+
+.tt-document-heading {
+    text-align: center;
+    margin: 18px 0 20px;
+    page-break-inside: avoid;
+}
+
+.tt-document-title {
+    font-size: 18pt;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.3;
+    margin: 0 0 5px;
+}
+
+.tt-document-number {
+    font-size: 11pt;
+    margin: 0;
+    font-weight: normal;
+}
+
+
+/* =========================================
+   08. IDENTITAS PENERIMAAN
+========================================= */
+
+.tt-document-meta {
+    table-layout: fixed;
+    margin-bottom: 16px;
+}
+
+.tt-document-meta th {
+    width: 29%;
+    text-align: left;
+    font-weight: normal;
+}
+
+.tt-document-meta th,
+.tt-document-meta td {
+    padding: 3px 0;
+    vertical-align: top;
+}
+
+.tt-document-meta .tt-document-separator {
+    width: 4%;
+    text-align: center;
+}
+
+.tt-document-meta td:last-child {
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================
+   09. PERNYATAAN PENERIMAAN
+========================================= */
+
+.tt-document-introduction {
+    margin: 16px 0 12px;
+    text-align: left;
+}
+
+
+/* =========================================
+   10. JUDUL BAGIAN DOKUMEN
+========================================= */
+
+.tt-document-section-title {
+    margin: 0 0 8px;
+    font-size: 11pt;
+    font-weight: bold;
+    color: #17304e;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+
+/* =========================================
+   11. BAGIAN RINCIAN DOKUMEN
+========================================= */
+
+.tt-document-items {
+    margin-top: 16px;
+    margin-bottom: 18px;
+}
+
+.tt-document-items-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+
+/* =========================================
+   12. LEBAR KOLOM RINCIAN DOKUMEN
+========================================= */
+
+.tt-document-col-no {
+    width: 5%;
+}
+
+.tt-document-col-nama {
+    width: 30%;
+}
+
+.tt-document-col-atas-nama {
+    width: 18%;
+}
+
+.tt-document-col-jenis {
+    width: 12%;
+}
+
+.tt-document-col-jumlah {
+    width: 12%;
+}
+
+.tt-document-col-keterangan {
+    width: 23%;
+}
+
+
+/* =========================================
+   13. TAMPILAN TABEL RINCIAN DOKUMEN
+========================================= */
+
+.tt-document-items-table th,
+.tt-document-items-table td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 6px;
+    vertical-align: top;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.tt-document-items-table thead th {
+    background: #17304e;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 9pt;
+}
+
+.tt-document-items-table thead th:nth-child(1),
+.tt-document-items-table thead th:nth-child(4),
+.tt-document-items-table thead th:nth-child(5) {
+    text-align: center;
+}
+
+.tt-document-items-table tbody td {
+    font-size: 9pt;
+}
+
+.tt-document-items-table tbody tr:nth-child(even) {
+    background: #f3f6fa;
+}
+
+.tt-document-items-table .tt-document-cell-center {
+    text-align: center;
+}
+
+.tt-document-items-table .tt-document-cell-keterangan {
+    white-space: pre-line;
+}
+
+.tt-document-items-table .tt-document-cell-empty {
+    padding: 14px 8px;
+    text-align: center;
+    font-style: italic;
+    color: #64748b;
+}
+
+
+/* =========================================
+   14. NAMA DAN NOMOR DOKUMEN
+========================================= */
+
+.tt-document-nama-dokumen {
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.tt-document-nomor-dokumen {
+    margin-top: 3px;
+    font-size: 9pt;
+    line-height: 1.4;
+    color: #475569;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   15. RINGKASAN JUMLAH ITEM DOKUMEN
+========================================= */
+
+.tt-document-summary-table {
+    margin-top: 8px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.tt-document-summary-table th,
+.tt-document-summary-table td {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    background: #e3eaf3;
+    color: #17304e;
+    font-weight: bold;
+}
+
+.tt-document-summary-table th {
+    text-align: left;
+}
+
+.tt-document-summary-table td {
+    width: 25%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   16. KETERANGAN PENERIMAAN
+========================================= */
+
+.tt-document-description {
+    margin: 18px 0;
+}
+
+.tt-document-description-text {
+    margin: 0;
+    padding: 10px 12px;
+    background: #f5f7fa;
+    border-left: 3px solid #b69a5a;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   17. PERNYATAAN PENUTUP
+========================================= */
+
+.tt-document-closing {
+    margin: 18px 0 0;
+    text-align: left;
+}
+
+
+/* =========================================
+   18. TANDA TANGAN
+========================================= */
+
+.tt-document-signature {
+    margin-top: 26px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.tt-document-signature-date {
+    margin: 0 0 14px;
+    text-align: right;
+}
+
+.tt-document-signature-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.tt-document-signature-table td {
+    width: 50%;
+    padding: 0 12px;
+    text-align: center;
+    vertical-align: top;
+}
+
+.tt-document-signature-table p {
+    margin: 0;
+}
+
+.tt-document-signature-space {
+    height: 22mm;
+}
+
+.tt-document-signature-table strong {
+    display: block;
+    font-weight: bold;
+    text-decoration: underline;
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================
+   19. FOOTER DOKUMEN
+========================================= */
+
+.tt-document-footer {
+    margin-top: 24px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd5e1;
+    text-align: center;
+    font-size: 9pt;
+    font-style: italic;
+    color: #64748b;
+    page-break-inside: avoid;
+}
+
+
+/* =========================================
+   20. PENGATURAN DOKUMEN MULTIHALAMAN
+========================================= */
+
+.tt-document-items-table thead {
+    display: table-header-group;
+}
+
+.tt-document-items-table tbody {
+    display: table-row-group;
+}
+
+.tt-document-items-table tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.tt-document-signature-table tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+
+/* =========================================
+   21. RESPONSIVE PREVIEW
+========================================= */
+
+@media screen and (max-width: 820px) {
+
+    .tt-preview-page {
+        overflow-x: auto;
+    }
+
+    .tt-preview-paper {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    .tt-preview-toolbar {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+}
+
+
+/* =========================================
+   22. UKURAN HALAMAN CETAK TANDA TERIMA
+========================================= */
+
+@page tanda-terima-document {
+    size: A4 portrait;
+    margin: 15mm;
+}
+
+
+/* =========================================
+   23. PENGATURAN MEDIA CETAK
+========================================= */
+
+@media print {
+
+    .tt-preview-page {
+        page: tanda-terima-document;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .tt-preview-page .tt-preview-toolbar {
+        display: none !important;
+    }
+
+    .tt-preview-page .tt-preview-paper {
+        display: block;
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        box-shadow: none;
+    }
+
+    .tt-preview-page .tt-document {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+}

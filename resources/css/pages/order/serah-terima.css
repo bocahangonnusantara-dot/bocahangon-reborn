@@ -1,0 +1,785 @@
+
+/* =========================================
+   DASHBOARD SERAH TERIMA
+========================================= */
+
+.serah-terima-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.serah-terima-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 30px;
+    background: #ffffff;
+    border: 1px solid #e2e7ef;
+    border-radius: 16px;
+}
+
+.serah-terima-header-info {
+    min-width: 0;
+}
+
+.serah-terima-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #202b49;
+}
+
+.serah-terima-header p {
+    margin: 0;
+    font-size: 15px;
+    color: #64748b;
+}
+
+.serah-terima-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* =========================================
+   STANDAR TOMBOL DASHBOARD
+========================================= */
+
+.serah-terima-btn-kembali,
+.serah-terima-btn-buat,
+.serah-terima-btn-terapkan,
+.serah-terima-btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.serah-terima-btn-kembali,
+.serah-terima-btn-reset {
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    color: #303658;
+}
+
+.serah-terima-btn-kembali:hover,
+.serah-terima-btn-reset:hover {
+    background: #f1f4f8;
+}
+
+.serah-terima-btn-buat,
+.serah-terima-btn-terapkan {
+    background: #303658;
+    border: 1px solid #303658;
+    color: #ffffff;
+}
+
+.serah-terima-btn-buat:not(:disabled):hover,
+.serah-terima-btn-terapkan:hover {
+    background: #242a48;
+}
+
+
+/* =========================================
+   STATISTIK
+========================================= */
+
+.serah-terima-statistik {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.serah-terima-stat-card {
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e0e5ed;
+    border-radius: 15px;
+}
+
+.serah-terima-stat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.serah-terima-stat-number {
+    margin: 14px 0 8px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #202b49;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.serah-terima-stat-description {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   JUDUL DAFTAR
+========================================= */
+
+.serah-terima-list-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.serah-terima-list-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #202b49;
+}
+
+.serah-terima-list-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    background: #e8edf4;
+    border-radius: 6px;
+    color: #303658;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   TOOLBAR FILTER
+========================================= */
+
+.serah-terima-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.serah-terima-filter-select {
+    height: 42px;
+    padding: 0 14px;
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    color: #202b49;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+}
+
+#serahTerimaFilterBulan {
+    min-width: 132px;
+}
+
+#serahTerimaFilterTahun {
+    min-width: 125px;
+}
+
+.serah-terima-filter-select:focus {
+    border-color: #64748b;
+}
+
+
+/* =========================================
+   KOLOM PENCARIAN
+========================================= */
+
+.serah-terima-search-wrapper {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+    min-width: 220px;
+    height: 42px;
+    padding: 0 14px;
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+}
+
+.serah-terima-search-wrapper svg {
+    flex-shrink: 0;
+    color: #64748b;
+}
+
+.serah-terima-search-wrapper:focus-within {
+    border-color: #64748b;
+}
+
+.serah-terima-search-input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    color: #202b49;
+    font-size: 13px;
+}
+
+.serah-terima-search-input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* =========================================
+   TABEL SERAH TERIMA
+========================================= */
+
+.serah-terima-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e0e5ed;
+    border-radius: 14px;
+}
+
+.serah-terima-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: #202b49;
+}
+
+.serah-terima-table thead {
+    background: #f1f4f8;
+}
+
+.serah-terima-table th {
+    padding: 15px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e0e5ed;
+}
+
+.serah-terima-table td {
+    padding: 14px;
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.serah-terima-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.serah-terima-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+
+/* =========================================
+   PENGATURAN KOLOM
+========================================= */
+
+.serah-terima-table th:first-child,
+.serah-terima-table td:first-child,
+.serah-terima-table th:nth-child(3),
+.serah-terima-table td:nth-child(3),
+.serah-terima-table th:nth-child(7),
+.serah-terima-table td:nth-child(7),
+.serah-terima-table th:last-child,
+.serah-terima-table td:last-child {
+    text-align: center;
+}
+
+.serah-terima-table td:nth-child(2),
+.serah-terima-table td:nth-child(3),
+.serah-terima-table td:nth-child(4) {
+    white-space: nowrap;
+}
+
+.serah-terima-table td:nth-child(5) {
+    min-width: 140px;
+    overflow-wrap: anywhere;
+}
+
+.serah-terima-jumlah {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   KELOMPOK TOMBOL AKSI
+========================================= */
+
+.serah-terima-aksi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.serah-terima-btn-detail,
+.serah-terima-btn-edit,
+.serah-terima-btn-hapus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 7px;
+    box-sizing: border-box;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+
+/* TOMBOL DETAIL */
+
+.serah-terima-btn-detail {
+    background: #f5f7fa;
+    border: 1px solid #cbd5e1;
+    color: #303658;
+}
+
+.serah-terima-btn-detail:not(:disabled):hover {
+    background: #e2e8f0;
+}
+
+
+/* TOMBOL EDIT */
+
+.serah-terima-btn-edit {
+    background: #303658;
+    border: 1px solid #303658;
+    color: #ffffff;
+}
+
+.serah-terima-btn-edit:not(:disabled):hover {
+    background: #242944;
+}
+
+
+/* TOMBOL HAPUS */
+
+.serah-terima-btn-hapus {
+    background: #dc2626;
+    border: 1px solid #dc2626;
+    color: #ffffff;
+}
+
+.serah-terima-btn-hapus:not(:disabled):hover {
+    background: #b91c1c;
+}
+
+
+/* TOMBOL BELUM AKTIF */
+
+.serah-terima-page button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   TABEL KOSONG
+========================================= */
+
+.serah-terima-table td.serah-terima-empty {
+    padding: 48px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    background: #f8fafc;
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.serah-terima-pagination {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 0 4px;
+}
+
+.serah-terima-pagination-info {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   RESPONSIVE DASHBOARD
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .serah-terima-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .serah-terima-header {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .serah-terima-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .serah-terima-statistik {
+        grid-template-columns: 1fr;
+    }
+
+    .serah-terima-stat-card {
+        padding: 20px;
+    }
+
+    .serah-terima-filter-select {
+        flex: 1;
+    }
+
+    .serah-terima-search-wrapper {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+
+    .serah-terima-btn-terapkan,
+    .serah-terima-btn-reset {
+        flex: 1;
+    }
+
+    .serah-terima-table th,
+    .serah-terima-table td {
+        padding: 12px;
+    }
+
+}
+/* =========================================
+   LIVE SEARCH DASHBOARD SERAH TERIMA
+========================================= */
+
+.serah-terima-hidden {
+    display: none !important;
+}
+
+
+/* =========================================
+   LOADING DASHBOARD SERAH TERIMA
+========================================= */
+
+#serahTerimaDashboardResults {
+    transition: opacity 0.15s ease;
+}
+
+#serahTerimaDashboardResults.serah-terima-loading {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: wait;
+}
+/* =========================================
+   POPUP KONFIRMASI HAPUS SERAH TERIMA
+========================================= */
+
+/* 01. KONTAINER POPUP */
+
+.swal2-popup.st-hapus-popup {
+    box-sizing: border-box;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+
+/* 02. IKON PERINGATAN */
+
+.st-hapus-popup .st-hapus-icon {
+    width: 3em;
+    height: 3em;
+    margin: 4px auto 8px;
+}
+
+.st-hapus-popup .st-hapus-icon .swal2-icon-content {
+    font-size: 2em;
+}
+
+
+/* 03. JUDUL POPUP */
+
+.st-hapus-popup .st-hapus-title {
+    padding: 4px 0 0;
+    margin: 0;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+
+/* 04. KONTAINER HTML */
+
+.st-hapus-popup .st-hapus-html {
+    padding: 0;
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* 05. KONTEN KONFIRMASI */
+
+.st-hapus-popup .st-hapus-konten {
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.st-hapus-popup .st-hapus-pengantar {
+    margin: 0 0 10px;
+    color: #4b5563;
+}
+
+
+/* 06. IDENTITAS SERAH TERIMA */
+
+.st-hapus-popup .st-hapus-identitas {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: #f9fafb;
+}
+
+.st-hapus-popup .st-hapus-identitas-baris {
+    display: grid;
+    grid-template-columns: 165px 10px minmax(0, 1fr);
+    align-items: start;
+    gap: 4px;
+    padding: 3px 0;
+}
+
+.st-hapus-popup .st-hapus-identitas-baris strong {
+    font-weight: 600;
+    color: #374151;
+}
+
+.st-hapus-popup .st-hapus-identitas-baris span {
+    color: #374151;
+    overflow-wrap: anywhere;
+}
+
+
+/* 07. KOTAK PERINGATAN */
+
+.st-hapus-popup .st-hapus-peringatan {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.st-hapus-popup .st-hapus-peringatan strong {
+    font-weight: 600;
+}
+
+.st-hapus-popup .st-hapus-peringatan ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+.st-hapus-popup .st-hapus-peringatan li {
+    margin: 2px 0;
+}
+
+
+/* 08. LABEL ALASAN PENGHAPUSAN */
+
+.st-hapus-popup .st-hapus-input-label {
+    justify-content: flex-start;
+    margin: 12px 0 5px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    color: #374151;
+}
+
+
+/* 09. TEXTAREA ALASAN PENGHAPUSAN */
+
+.st-hapus-popup .st-hapus-textarea {
+    box-sizing: border-box;
+    width: 100%;
+    height: 76px;
+    min-height: 76px;
+    max-height: 120px;
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.st-hapus-popup .st-hapus-textarea:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+
+/* 10. PESAN VALIDASI */
+
+.st-hapus-popup .st-hapus-validasi {
+    margin: 8px 0 0;
+    padding: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    border-radius: 6px;
+}
+
+
+/* 11. KONTAINER TOMBOL */
+
+.st-hapus-popup .st-hapus-actions {
+    width: 100%;
+    margin: 14px 0 0;
+    padding: 0;
+    gap: 8px;
+}
+
+
+/* 12. TOMBOL KONFIRMASI DAN BATAL */
+
+.st-hapus-popup .st-hapus-confirm,
+.st-hapus-popup .st-hapus-cancel {
+    margin: 0;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* =========================================
+   RESPONSIVE POPUP HAPUS SERAH TERIMA
+========================================= */
+
+@media (max-width: 576px) {
+
+    .swal2-popup.st-hapus-popup {
+        max-width: calc(100vw - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+
+    .st-hapus-popup .st-hapus-title {
+        font-size: 20px;
+    }
+
+    .st-hapus-popup .st-hapus-identitas-baris {
+        grid-template-columns: 125px 8px minmax(0, 1fr);
+        font-size: 12px;
+    }
+
+    .st-hapus-popup .st-hapus-peringatan {
+        font-size: 12px;
+    }
+
+    .st-hapus-popup .st-hapus-confirm,
+    .st-hapus-popup .st-hapus-cancel {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   PENYESUAIAN UNTUK LAYAR PENDEK
+========================================= */
+
+@media (max-height: 700px) {
+
+    .st-hapus-popup .st-hapus-icon {
+        width: 2.5em;
+        height: 2.5em;
+        margin: 0 auto 4px;
+    }
+
+    .st-hapus-popup .st-hapus-icon .swal2-icon-content {
+        font-size: 1.7em;
+    }
+
+    .st-hapus-popup .st-hapus-title {
+        font-size: 20px;
+    }
+
+    .st-hapus-popup .st-hapus-html {
+        margin-top: 8px;
+    }
+
+    .st-hapus-popup .st-hapus-input-label {
+        margin-top: 8px;
+    }
+
+    .st-hapus-popup .st-hapus-textarea {
+        height: 64px;
+        min-height: 64px;
+    }
+
+    .st-hapus-popup .st-hapus-actions {
+        margin-top: 10px;
+    }
+
+}
+.serah-terima-table td:nth-child(6) { min-width: 110px; overflow-wrap: anywhere; }

@@ -38,4 +38,21 @@ import './pages/order/buat-order-hapus.js';
 import './pages/order/buat-order-pulihkan.js';
 import './pages/order/invoice-dashboard.js';
 import './pages/order/invoice-form';
+import './pages/order/kwitansi-dashboard.js';
+import './pages/order/kwitansi-form.js';
+import './pages/order/kwitansi-edit.js';
+import './pages/order/kwitansi-batalkan.js';
+import './pages/order/tanda-terima-dashboard.js';
+import './pages/order/tanda-terima-form.js';
+import './pages/order/master-dokumen-form';
+import './pages/order/master-dokumen';
+import './pages/order/tanda-terima-edit.js';
+import './pages/order/tanda-terima-hapus.js';
+import './pages/order/serah-terima-dashboard.js';
+import './pages/order/serah-terima-form.js';
+import './pages/order/serah-terima-edit.js';
+import './pages/order/serah-terima-hapus.js';
+
+
+
 

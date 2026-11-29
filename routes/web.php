@@ -14,6 +14,10 @@ use App\Http\Controllers\EstimasiBiayaController;
 use App\Http\Controllers\OrderPekerjaanController;
 use App\Http\Controllers\ReferensiKlienController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\KwitansiController;
+use App\Http\Controllers\TandaTerimaController;
+use App\Http\Controllers\SerahTerimaController;
+use App\Http\Controllers\MasterDokumenController;
 
 // AUTENTIKASI
 
@@ -977,18 +981,21 @@ Route::patch('/order/buat-order/{id}/restore', [OrderPekerjaanController::class,
     ->whereNumber('id')
     ->name('order.buat-order.restore');
 
-    /*
+/*
 |--------------------------------------------------------------------------
 | INVOICE
 |--------------------------------------------------------------------------
 */
 
+// ==========================================
 // DASHBOARD INVOICE
+// ==========================================
 
 Route::get(
     '/order/invoice',
     [InvoiceController::class, 'index']
 )->name('order.invoice');
+
 
 // ==========================================
 // BUAT INVOICE BERDASARKAN ORDER PEKERJAAN
@@ -1001,7 +1008,440 @@ Route::get('/order/invoice/buat/{id}', [
     ->whereNumber('id')
     ->name('order.invoice.create');
 
+
+// ==========================================
+// SIMPAN INVOICE
+// ==========================================
+
+Route::post(
+    '/order/invoice',
+    [InvoiceController::class, 'store']
+)->name('order.invoice.store');
+
+// ==========================================
+// DETAIL INVOICE
+// ==========================================
+
+Route::get('/order/invoice/{id}', [
+    InvoiceController::class,
+    'show'
+])
+    ->whereNumber('id')
+    ->name('order.invoice.show');
+
     // ==========================================
+// PREVIEW INVOICE
+// ==========================================
+
+Route::get(
+    '/order/invoice/{id}/preview',
+    [InvoiceController::class, 'preview']
+)
+    ->whereNumber('id')
+    ->name('order.invoice.preview');
+
+    /*
+|--------------------------------------------------------------------------
+| UNDUH PDF INVOICE
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/order/invoice/{id}/pdf',
+    [InvoiceController::class, 'downloadPdf']
+)
+    ->whereNumber('id')
+    ->name('order.invoice.pdf');
+
+    // ==========================================
+// EDIT INVOICE
+// ==========================================
+
+Route::get(
+    '/order/invoice/{id}/edit',
+    [InvoiceController::class, 'edit']
+)
+    ->whereNumber('id')
+    ->name('order.invoice.edit');
+
+// ==========================================
+// UPDATE INVOICE
+// ==========================================
+
+Route::put(
+    '/order/invoice/{id}',
+    [InvoiceController::class, 'update']
+)
+    ->whereNumber('id')
+    ->name('order.invoice.update');
+    // ==========================================
+// HAPUS INVOICE
+// ==========================================
+
+Route::delete(
+    '/order/invoice/{id}',
+    [InvoiceController::class, 'destroy']
+)
+    ->whereNumber('id')
+    ->name('order.invoice.destroy');
+
+    // ==========================================
+// ARSIP INVOICE
+// ==========================================
+
+Route::get(
+    '/order/invoice/arsip',
+    [InvoiceController::class, 'arsip']
+)
+    ->name('order.invoice.arsip');
+
+    Route::patch('/order/invoice/{id}/restore', [InvoiceController::class, 'restore'])
+    ->whereNumber('id')
+    ->name('order.invoice.restore');
+
+    // ==========================================
+// DASHBOARD KWITANSI
+// ==========================================
+
+Route::get(
+    '/order/kwitansi',
+    [KwitansiController::class, 'index']
+)->middleware('auth')->name('order.kwitansi');
+
+// ==========================================
+// FORM BUAT KWITANSI
+// ==========================================
+
+Route::get(
+    '/order/kwitansi/{invoiceId}/tambah',
+    [KwitansiController::class, 'create']
+)->middleware('auth')
+ ->whereNumber('invoiceId')
+ ->name('order.kwitansi.create');
+
+ // ==========================================
+// SIMPAN KWITANSI
+// ==========================================
+
+Route::post(
+    '/order/kwitansi/{invoiceId}',
+    [KwitansiController::class, 'store']
+)->middleware('auth')
+ ->whereNumber('invoiceId')
+ ->name('order.kwitansi.store');
+
+ // ==========================================
+// DETAIL KWITANSI
+// ==========================================
+
+Route::get(
+    '/order/kwitansi/{kwitansiId}',
+    [KwitansiController::class, 'show']
+)->middleware('auth')
+ ->whereNumber('kwitansiId')
+ ->name('order.kwitansi.show');
+
+ // ==========================================
+// PREVIEW KWITANSI
+// ==========================================
+
+Route::get(
+    '/order/kwitansi/{kwitansiId}/preview',
+    [KwitansiController::class, 'preview']
+)->middleware('auth')
+ ->whereNumber('kwitansiId')
+ ->name('order.kwitansi.preview');
+
+
+// ==========================================
+// UNDUH PDF KWITANSI
+// ==========================================
+
+Route::get(
+    '/order/kwitansi/{kwitansiId}/pdf',
+    [KwitansiController::class, 'downloadPdf']
+)->middleware('auth')
+ ->whereNumber('kwitansiId')
+ ->name('order.kwitansi.pdf');
+
+ // ==========================================
+// FORM EDIT KWITANSI
+// ==========================================
+
+Route::get(
+    '/order/kwitansi/{kwitansiId}/edit',
+    [KwitansiController::class, 'edit']
+)->middleware('auth')
+ ->whereNumber('kwitansiId')
+ ->name('order.kwitansi.edit');
+
+// ==========================================
+// UPDATE KWITANSI
+// ==========================================
+
+Route::put(
+    '/order/kwitansi/{kwitansiId}',
+    [KwitansiController::class, 'update']
+)->middleware('auth')
+ ->whereNumber('kwitansiId')
+ ->name('order.kwitansi.update');
+
+ // ==========================================
+// BATALKAN KWITANSI
+// ==========================================
+
+Route::patch(
+    '/order/kwitansi/{kwitansiId}/batalkan',
+    [KwitansiController::class, 'batalkan']
+)->middleware('auth')
+ ->whereNumber('kwitansiId')
+ ->name('order.kwitansi.batalkan');
+ /*
+|--------------------------------------------------------------------------
+| MASTER DOKUMEN
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('order/master-dokumen')
+    ->name('order.master-dokumen')
+    ->group(function () {
+
+        // DAFTAR MASTER DOKUMEN
+
+        Route::get(
+            '/',
+            [MasterDokumenController::class, 'index']
+        )->name('');
+
+
+        // FORM TAMBAH MASTER DOKUMEN
+
+        Route::get(
+            '/tambah',
+            [MasterDokumenController::class, 'create']
+        )->name('.create');
+
+
+        // SIMPAN MASTER DOKUMEN
+
+        Route::post(
+            '/',
+            [MasterDokumenController::class, 'store']
+        )->name('.store');
+
+
+        // REFERENSI MASTER DOKUMEN
+
+        Route::get(
+            '/referensi',
+            [MasterDokumenController::class, 'referensi']
+        )->name('.referensi');
+
+
+        // QUICK ADD MASTER DOKUMEN
+
+        Route::post(
+            '/quick-add',
+            [MasterDokumenController::class, 'quickStore']
+        )->name('.quick-store');
+
+
+        // FORM EDIT MASTER DOKUMEN
+
+        Route::get(
+            '/{masterDokumenId}/edit',
+            [MasterDokumenController::class, 'edit']
+        )->whereNumber('masterDokumenId')
+         ->name('.edit');
+
+
+        // UPDATE MASTER DOKUMEN
+
+        Route::put(
+            '/{masterDokumenId}',
+            [MasterDokumenController::class, 'update']
+        )->whereNumber('masterDokumenId')
+         ->name('.update');
+
+    });
+/*
+|--------------------------------------------------------------------------
+| TANDA TERIMA
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('order/tanda-terima')
+    ->name('order.tanda-terima')
+    ->group(function () {
+
+        // DASHBOARD TANDA TERIMA
+
+        Route::get(
+            '/',
+            [TandaTerimaController::class, 'index']
+        )->name('');
+
+
+        // FORM BUAT TANDA TERIMA
+
+        Route::get(
+            '/tambah',
+            [TandaTerimaController::class, 'create']
+        )->name('.create');
+
+
+        // SIMPAN TANDA TERIMA
+
+        Route::post(
+            '/',
+            [TandaTerimaController::class, 'store']
+        )->name('.store');
+
+
+        // DETAIL TANDA TERIMA
+
+        Route::get(
+            '/{tandaTerimaId}',
+            [TandaTerimaController::class, 'show']
+        )->whereNumber('tandaTerimaId')
+         ->name('.show');
+
+
+        // FORM EDIT TANDA TERIMA
+
+        Route::get(
+            '/{tandaTerimaId}/edit',
+            [TandaTerimaController::class, 'edit']
+        )->whereNumber('tandaTerimaId')
+         ->name('.edit');
+
+
+        // UPDATE TANDA TERIMA
+
+        Route::put(
+            '/{tandaTerimaId}',
+            [TandaTerimaController::class, 'update']
+        )->whereNumber('tandaTerimaId')
+         ->name('.update');
+
+
+        // HAPUS TANDA TERIMA
+
+        Route::delete(
+            '/{tandaTerimaId}',
+            [TandaTerimaController::class, 'destroy']
+        )->whereNumber('tandaTerimaId')
+         ->name('.destroy');
+
+
+        // PREVIEW TANDA TERIMA
+
+        Route::get(
+            '/{tandaTerimaId}/preview',
+            [TandaTerimaController::class, 'preview']
+        )->whereNumber('tandaTerimaId')
+         ->name('.preview');
+
+
+        // UNDUH PDF TANDA TERIMA
+
+        Route::get(
+            '/{tandaTerimaId}/pdf',
+            [TandaTerimaController::class, 'downloadPdf']
+        )->whereNumber('tandaTerimaId')
+         ->name('.pdf');
+
+    });
+/*
+|--------------------------------------------------------------------------
+| ORDER - SERAH TERIMA
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('order/serah-terima')
+    ->name('order.serah-terima')
+    ->group(function () {
+
+        // DASHBOARD SERAH TERIMA
+
+        Route::get(
+            '/',
+            [SerahTerimaController::class, 'index']
+        )->name('');
+
+
+        // FORM BUAT SERAH TERIMA
+
+        Route::get(
+            '/tambah',
+            [SerahTerimaController::class, 'create']
+        )->name('.create');
+
+
+        // SIMPAN SERAH TERIMA
+
+        Route::post(
+            '/',
+            [SerahTerimaController::class, 'store']
+        )->name('.store');
+
+
+        // DETAIL SERAH TERIMA
+
+        Route::get(
+            '/{serahTerimaId}',
+            [SerahTerimaController::class, 'show']
+        )->whereNumber('serahTerimaId')
+         ->name('.show');
+
+
+        // FORM EDIT SERAH TERIMA
+
+        Route::get(
+            '/{serahTerimaId}/edit',
+            [SerahTerimaController::class, 'edit']
+        )->whereNumber('serahTerimaId')
+         ->name('.edit');
+
+
+        // UPDATE SERAH TERIMA
+
+        Route::put(
+            '/{serahTerimaId}',
+            [SerahTerimaController::class, 'update']
+        )->whereNumber('serahTerimaId')
+         ->name('.update');
+
+
+        // HAPUS SERAH TERIMA
+
+        Route::delete(
+            '/{serahTerimaId}',
+            [SerahTerimaController::class, 'destroy']
+        )->whereNumber('serahTerimaId')
+         ->name('.destroy');
+
+
+        // PREVIEW SERAH TERIMA
+
+        Route::get(
+            '/{serahTerimaId}/preview',
+            [SerahTerimaController::class, 'preview']
+        )->whereNumber('serahTerimaId')
+         ->name('.preview');
+
+
+        // UNDUH PDF SERAH TERIMA
+
+        Route::get(
+            '/{serahTerimaId}/pdf',
+            [SerahTerimaController::class, 'downloadPdf']
+        )->whereNumber('serahTerimaId')
+         ->name('.pdf');
+
+    });
+    
+ // ==========================================
     // MENU UTAMA
     // ==========================================
 

@@ -8,41 +8,112 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('order_pekerjaan_layanan', function (Blueprint $table) {
+        Schema::create('invoice_objek', function (Blueprint $table) {
 
             $table->id();
 
 
-            // RELASI DENGAN ORDER PEKERJAAN
+            /* =========================================
+               RELASI DENGAN INVOICE
+            ========================================= */
 
-            $table->foreignId('order_pekerjaan_id')
-                ->constrained('order_pekerjaan')
+            $table->foreignId('invoice_id')
+                ->constrained('invoice')
                 ->cascadeOnDelete();
 
 
-            // DATA LAYANAN
+            /* =========================================
+               IDENTITAS OBJEK
+            ========================================= */
 
-            $table->unsignedBigInteger('layanan_id');
-
-            $table->string('layanan_utama')->nullable();
-
-            $table->text('uraian_layanan');
+            $table->string('objek_uuid', 100);
 
 
-            // URUTAN LAYANAN
+            /* =========================================
+               DATA OBJEK
+            ========================================= */
 
-            $table->unsignedInteger('urutan')->default(0);
+            $table->string('alas_hak');
+
+            $table->string('nomor');
+
+            $table->string('pemegang_hak')->nullable();
+
+            $table->decimal('luas_tanah', 15, 2)
+                ->default(0);
+
+            $table->decimal('luas_bangunan', 15, 2)
+                ->default(0);
+
+            $table->decimal('njop', 18, 2)
+                ->default(0);
+
+            $table->decimal('nilai_transaksi', 18, 2)
+                ->default(0);
 
 
-            // WAKTU PENCATATAN
+            /* =========================================
+               LOKASI OBJEK
+            ========================================= */
+
+            $table->text('lokasi')->nullable();
+
+            $table->string('provinsi_id', 30)->nullable();
+
+            $table->string('provinsi_nama')->nullable();
+
+            $table->string('kabupaten_id', 30)->nullable();
+
+            $table->string('kabupaten_nama')->nullable();
+
+            $table->string('kecamatan_id', 30)->nullable();
+
+            $table->string('kecamatan_nama')->nullable();
+
+            $table->string('kelurahan_id', 30)->nullable();
+
+            $table->string('kelurahan_nama')->nullable();
+
+
+            /* =========================================
+               URUTAN OBJEK
+            ========================================= */
+
+            $table->unsignedInteger('urutan')
+                ->default(0);
+
+
+            /* =========================================
+               WAKTU PENCATATAN
+            ========================================= */
 
             $table->timestamps();
+
+
+            /* =========================================
+               IDENTITAS UNIK OBJEK DALAM INVOICE
+            ========================================= */
+
+            $table->unique(
+                ['invoice_id', 'objek_uuid'],
+                'invoice_objek_uuid_unique'
+            );
+
+
+            /* =========================================
+               INDEX URUTAN OBJEK
+            ========================================= */
+
+            $table->index(
+                ['invoice_id', 'urutan'],
+                'invoice_objek_urutan_index'
+            );
 
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('order_pekerjaan_layanan');
+        Schema::dropIfExists('invoice_objek');
     }
 };

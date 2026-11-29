@@ -1,0 +1,376 @@
+
+/* =========================================
+   DOKUMEN PDF SERAH TERIMA
+   eNotarius
+========================================= */
+
+
+
+
+/* =========================================
+   01. UKURAN KERTAS DAN MARGIN
+========================================= */
+
+@page {
+    margin: 15mm;
+}
+
+.st-pdf-page {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #17243a;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+}
+
+
+
+/* =========================================
+   02. PENGATURAN DASAR DOKUMEN PDF
+========================================= */
+
+.st-pdf-page .st-document {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #17243a;
+}
+
+.st-pdf-page .st-document table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.st-pdf-page .st-document th,
+.st-pdf-page .st-document td {
+    vertical-align: top;
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   03. KOP KANTOR NOTARIS & PPAT
+========================================= */
+
+.st-pdf-page .st-document-header {
+    border-bottom: 2.25pt solid #17304e;
+    padding-bottom: 9pt;
+    page-break-inside: avoid;
+}
+
+.st-pdf-page .st-document-profesi {
+    font-size: 13pt;
+    letter-spacing: 1.125pt;
+}
+
+.st-pdf-page .st-document-header h1 {
+    font-size: 19pt;
+    margin: 3pt 0;
+    line-height: 1.2;
+}
+
+.st-pdf-page .st-document-header p {
+    font-size: 9pt;
+    margin: 1.5pt 0;
+}
+
+
+/* =========================================
+   04. JUDUL DAN NOMOR SERAH TERIMA
+========================================= */
+
+.st-pdf-page .st-document-heading {
+    margin: 13.5pt 0 15pt;
+    page-break-inside: avoid;
+}
+
+.st-pdf-page .st-document-title {
+    font-size: 18pt;
+    letter-spacing: 0.75pt;
+    margin: 0 0 3.75pt;
+}
+
+.st-pdf-page .st-document-number {
+    font-size: 11pt;
+    margin: 0;
+}
+
+
+/* =========================================
+   05. IDENTITAS PENYERAHAN
+========================================= */
+
+.st-pdf-page .st-document-meta {
+    table-layout: fixed;
+    margin-bottom: 12pt;
+}
+
+.st-pdf-page .st-document-meta th {
+    width: 29%;
+}
+
+.st-pdf-page .st-document-meta
+.st-document-separator {
+    width: 4%;
+}
+
+.st-pdf-page .st-document-meta th,
+.st-pdf-page .st-document-meta td {
+    padding: 2.25pt 0;
+    vertical-align: top;
+}
+
+.st-pdf-page .st-document-meta td:last-child {
+    white-space: pre-line;
+    word-wrap: break-word;
+}
+
+.st-pdf-page .st-document-meta tr {
+    page-break-inside: avoid;
+}
+
+
+/* =========================================
+   06. PERNYATAAN PENYERAHAN
+========================================= */
+
+.st-pdf-page .st-document-introduction {
+    margin: 12pt 0 9pt;
+}
+
+
+/* =========================================
+   07. JUDUL BAGIAN DOKUMEN
+========================================= */
+
+.st-pdf-page .st-document-section-title {
+    font-size: 11pt;
+    margin: 0 0 6pt;
+    page-break-after: avoid;
+}
+
+
+/* =========================================
+   08. BAGIAN RINCIAN DOKUMEN
+========================================= */
+
+.st-pdf-page .st-document-items {
+    margin-top: 12pt;
+    margin-bottom: 13.5pt;
+    page-break-inside: auto;
+}
+
+.st-pdf-page .st-document-items-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    page-break-inside: auto;
+}
+
+
+/* =========================================
+   09. LEBAR KOLOM RINCIAN DOKUMEN
+========================================= */
+
+.st-pdf-page .st-document-items-table
+thead th:nth-child(1) {
+    width: 5%;
+}
+
+.st-pdf-page .st-document-items-table
+thead th:nth-child(2) {
+    width: 30%;
+}
+
+.st-pdf-page .st-document-items-table
+thead th:nth-child(3) {
+    width: 18%;
+}
+
+.st-pdf-page .st-document-items-table
+thead th:nth-child(4) {
+    width: 12%;
+}
+
+.st-pdf-page .st-document-items-table
+thead th:nth-child(5) {
+    width: 12%;
+}
+
+.st-pdf-page .st-document-items-table
+thead th:nth-child(6) {
+    width: 23%;
+}
+
+
+/* =========================================
+   10. TAMPILAN TABEL RINCIAN DOKUMEN
+========================================= */
+
+.st-pdf-page .st-document-items-table th,
+.st-pdf-page .st-document-items-table td {
+    border: 0.75pt solid #cbd5e1;
+    padding: 5.25pt 4.5pt;
+    font-size: 9pt;
+    vertical-align: top;
+    word-wrap: break-word;
+}
+
+.st-pdf-page .st-document-items-table thead th {
+    background: #17304e;
+    color: #ffffff;
+    vertical-align: middle;
+}
+
+.st-pdf-page .st-document-items-table
+.st-document-cell-keterangan {
+    white-space: pre-line;
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   11. PENGATURAN TABEL MULTIHALAMAN
+========================================= */
+
+.st-pdf-page .st-document-items-table thead {
+    display: table-header-group;
+}
+
+.st-pdf-page .st-document-items-table tbody {
+    display: table-row-group;
+}
+
+.st-pdf-page .st-document-items-table tr {
+    page-break-inside: avoid;
+}
+
+
+/* =========================================
+   12. NAMA DAN NOMOR DOKUMEN
+========================================= */
+
+.st-pdf-page .st-document-nama-dokumen {
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.st-pdf-page .st-document-nomor-dokumen {
+    margin-top: 2.25pt;
+    font-size: 9pt;
+    line-height: 1.4;
+    color: #475569;
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   13. RINGKASAN JUMLAH ITEM
+========================================= */
+
+.st-pdf-page .st-document-summary-table {
+    margin-top: 6pt;
+    page-break-inside: avoid;
+}
+
+.st-pdf-page .st-document-summary-table th,
+.st-pdf-page .st-document-summary-table td {
+    padding: 6pt 7.5pt;
+    border: 0.75pt solid #cbd5e1;
+    background: #e3eaf3;
+    color: #17304e;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   14. KETERANGAN PENYERAHAN
+========================================= */
+
+.st-pdf-page .st-document-description {
+    margin: 13.5pt 0;
+}
+
+.st-pdf-page .st-document-description-text {
+    margin: 0;
+    padding: 7.5pt 9pt;
+    background: #f5f7fa;
+    border-left: 2.25pt solid #b69a5a;
+    white-space: pre-line;
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   15. PERNYATAAN PENUTUP
+========================================= */
+
+.st-pdf-page .st-document-closing {
+    margin: 13.5pt 0 0;
+    page-break-inside: avoid;
+}
+
+
+/* =========================================
+   16. TANDA TANGAN
+========================================= */
+
+.st-pdf-page .st-document-signature {
+    margin-top: 19.5pt;
+    page-break-inside: avoid;
+}
+
+.st-pdf-page .st-document-signature-date {
+    margin: 0 0 10.5pt;
+    text-align: right;
+}
+
+.st-pdf-page .st-document-signature-table {
+    width: 100%;
+    table-layout: fixed;
+    page-break-inside: avoid;
+}
+
+.st-pdf-page .st-document-signature-table td {
+    width: 50%;
+    padding: 0 9pt;
+    text-align: center;
+    vertical-align: top;
+}
+
+.st-pdf-page .st-document-signature-table p {
+    margin: 0;
+}
+
+.st-pdf-page .st-document-signature-space {
+    height: 22mm;
+}
+
+.st-pdf-page .st-document-signature-table strong {
+    display: block;
+    font-weight: bold;
+    text-decoration: underline;
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   17. FOOTER DOKUMEN
+========================================= */
+
+.st-pdf-page .st-document-footer {
+    margin-top: 18pt;
+    padding-top: 7.5pt;
+    border-top: 0.75pt solid #cbd5e1;
+    text-align: center;
+    font-size: 9pt;
+    font-style: italic;
+    color: #64748b;
+    page-break-inside: avoid;
+}

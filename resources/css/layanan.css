@@ -1630,3 +1630,99 @@
         grid-template-columns: 1fr;
     }
 }
+/* =========================================
+   HALAMAN ORDER
+========================================= */
+
+.order-page {
+    padding: 24px;
+}
+
+/* HEADER ORDER */
+
+.order-page .layanan-header {
+    padding: 22px 28px;
+    margin-bottom: 20px;
+}
+
+.order-page .layanan-header h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.order-page .layanan-header p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* GRID MENU ORDER */
+
+.order-page .order-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* CARD MENU ORDER */
+
+.order-page .order-card {
+    box-sizing: border-box;
+    padding: 22px;
+    min-height: 165px;
+    height: auto;
+}
+
+/* ICON MENU ORDER */
+
+.order-page .layanan-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+/* JUDUL MENU ORDER */
+
+.order-page .order-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+/* DESKRIPSI MENU ORDER */
+
+.order-page .order-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1200px) {
+    .order-page .order-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* RESPONSIVE TABLET KECIL */
+
+@media (max-width: 900px) {
+    .order-page .order-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+    .order-page {
+        padding: 16px;
+    }
+
+    .order-page .order-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-page .order-card {
+        min-height: 140px;
+    }
+}

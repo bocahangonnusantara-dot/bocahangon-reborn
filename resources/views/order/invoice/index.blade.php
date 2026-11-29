@@ -303,6 +303,18 @@
     Reset
 
         </a>
+        {{-- TOMBOL LIHAT ARSIP --}}
+
+@if ($tab === 'invoice')
+
+    <a
+        href="{{ route('order.invoice.arsip') }}"
+        class="invoice-btn-reset"
+    >
+        Lihat Arsip
+    </a>
+
+@endif
 
     </form>
 
@@ -477,25 +489,23 @@
 
         @elseif ($order->invoice_deleted_at)
 
-            <button
-                type="button"
-                class="invoice-btn-arsip"
-                data-id="{{ $order->invoice_id }}"
-                disabled
-            >
-                Lihat Arsip
-            </button>
+            @elseif ($order->invoice_deleted_at)
+
+    <a
+        href="{{ route('order.invoice.arsip') }}"
+        class="invoice-btn-arsip"
+    >
+        Lihat Arsip
+    </a>
 
         @else
 
-            <button
-                type="button"
-                class="invoice-btn-detail"
-                data-id="{{ $order->invoice_id }}"
-                disabled
-            >
-                Lihat Invoice
-            </button>
+            <a
+    href="{{ route('order.invoice.show', $order->invoice_id) }}"
+    class="invoice-btn-detail"
+>
+    Lihat Invoice
+</a>
 
         @endif
 
@@ -624,29 +634,64 @@
 
                             <div class="invoice-aksi">
 
-                                <button
-                                    type="button"
-                                    class="invoice-btn-detail"
-                                    disabled
-                                >
-                                    Detail
-                                </button>
+                                <a
+    href="{{ route('order.invoice.show', $invoice->id) }}"
+    class="invoice-btn-detail"
+>
+    Detail
+</a>
 
-                                <button
-                                    type="button"
-                                    class="invoice-btn-edit"
-                                    disabled
-                                >
-                                    Edit
-                                </button>
+                                @if (
+    $invoice->status === 'belum_dibayar' &&
+    (float) $invoice->total_dibayar === 0.0
+)
 
-                                <button
-                                    type="button"
-                                    class="invoice-btn-hapus"
-                                    disabled
-                                >
-                                    Hapus
-                                </button>
+    <a
+        href="{{ route('order.invoice.edit', $invoice->id) }}"
+        class="invoice-btn-edit"
+    >
+        Edit
+    </a>
+
+@else
+
+    <button
+        type="button"
+        class="invoice-btn-edit"
+        title="Invoice yang sudah menerima pembayaran tidak dapat diedit"
+        disabled
+    >
+        Edit
+    </button>
+
+@endif
+                                @if (
+    $invoice->status === 'belum_dibayar' &&
+    (float) $invoice->total_dibayar === 0.0
+)
+
+    <button
+        type="button"
+        class="invoice-btn-hapus"
+        data-url="{{ route('order.invoice.destroy', $invoice->id) }}"
+        data-nomor="{{ $invoice->nomor_invoice }}"
+        data-klien="{{ $invoice->nama_klien }}"
+    >
+        Hapus
+    </button>
+
+@else
+
+    <button
+        type="button"
+        class="invoice-btn-hapus"
+        title="Invoice yang sudah menerima pembayaran tidak dapat dihapus"
+        disabled
+    >
+        Hapus
+    </button>
+
+@endif
 
                             </div>
 

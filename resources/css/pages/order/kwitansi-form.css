@@ -1,0 +1,555 @@
+
+/* =========================================
+   FORMULIR BUAT KWITANSI
+========================================= */
+
+.kwitansi-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================
+   SECTION FORMULIR
+========================================= */
+
+.kwitansi-form-section {
+    background: #ffffff;
+    border: 1px solid #e2e7ef;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.kwitansi-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #202b49;
+    background: #ffffff;
+    cursor: pointer;
+    list-style: none;
+}
+
+.kwitansi-section-title::-webkit-details-marker {
+    display: none;
+}
+
+.kwitansi-section-title:hover {
+    background: #f8fafc;
+}
+
+.kwitansi-section-chevron {
+    font-size: 14px;
+    color: #64748b;
+    transition: transform 0.2s ease;
+}
+
+.kwitansi-form-section[open]
+.kwitansi-section-chevron {
+    transform: rotate(180deg);
+}
+
+.kwitansi-form-section[open]
+.kwitansi-section-title {
+    border-bottom: 1px solid #e2e7ef;
+}
+
+.kwitansi-section-content {
+    padding: 24px;
+}
+
+
+/* =========================================
+   GRID FORMULIR
+========================================= */
+
+.kwitansi-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.kwitansi-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.kwitansi-form-group-full {
+    grid-column: 1 / -1;
+}
+
+.kwitansi-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+
+/* =========================================
+   INPUT FORMULIR
+========================================= */
+
+.kwitansi-form-group input:not([type="hidden"]),
+.kwitansi-form-group select,
+.kwitansi-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid #d5ddea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #202b49;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.kwitansi-form-group input:not([type="hidden"]),
+.kwitansi-form-group select {
+    height: 44px;
+}
+
+.kwitansi-form-group input[readonly] {
+    background: #f1f5f9;
+    color: #475569;
+    cursor: default;
+}
+
+.kwitansi-form-group input:focus,
+.kwitansi-form-group select:focus,
+.kwitansi-form-group textarea:focus {
+    outline: none;
+    border-color: #303658;
+    box-shadow: 0 0 0 3px rgba(48, 54, 88, 0.08);
+}
+
+.kwitansi-form-group input::placeholder,
+.kwitansi-form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+.kwitansi-form-group select {
+    cursor: pointer;
+    appearance: auto;
+}
+
+.kwitansi-form-group textarea {
+    min-height: 100px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+#kwitansiJumlahPembayaran {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   CATATAN FORMULIR
+========================================= */
+
+.kwitansi-form-note {
+    margin-top: 20px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e7ef;
+    border-radius: 8px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   BAGIAN 3 - RINGKASAN TAGIHAN
+========================================= */
+
+.kwitansi-tagihan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.kwitansi-tagihan-card {
+    min-width: 0;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e7ef;
+    border-radius: 12px;
+}
+
+.kwitansi-tagihan-label {
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.kwitansi-tagihan-nominal {
+    font-size: 26px;
+    font-weight: 700;
+    color: #202b49;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.kwitansi-nominal-dibayar {
+    color: #15803d;
+}
+
+.kwitansi-nominal-sisa {
+    color: #dc2626;
+}
+
+
+/* =========================================
+   BAGIAN 4 - VALIDASI PEMBAYARAN
+========================================= */
+
+.kwitansi-pesan-validasi {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #dc2626;
+}
+
+.kwitansi-pesan-validasi:empty {
+    display: none;
+}
+
+.kwitansi-form-group input.kwitansi-input-error,
+.kwitansi-form-group input[aria-invalid="true"] {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+
+.kwitansi-form-group input.kwitansi-input-error:focus,
+.kwitansi-form-group input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+
+/* =========================================
+   BAGIAN 5 - RINGKASAN PEMBAYARAN
+========================================= */
+
+.kwitansi-ringkasan {
+    padding: 24px;
+    background: #f6f7fa;
+    border: 1px solid #e2e7ef;
+    border-radius: 12px;
+}
+
+.kwitansi-ringkasan-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+.kwitansi-ringkasan-row:first-child {
+    padding-top: 0;
+}
+
+.kwitansi-ringkasan-row:last-child {
+    padding-bottom: 0;
+}
+
+.kwitansi-ringkasan-row span {
+    color: #64748b;
+}
+
+.kwitansi-ringkasan-row strong {
+    min-width: 0;
+    color: #202b49;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+#kwitansiRingkasanPembayaran,
+#kwitansiRingkasanTotalDibayar {
+    color: #15803d;
+}
+
+.kwitansi-ringkasan-sisa {
+    margin-top: 8px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-top: 1px solid #d5ddea;
+    border-bottom: 1px solid #d5ddea;
+}
+
+.kwitansi-ringkasan-sisa span {
+    font-weight: 600;
+    color: #334155;
+}
+
+.kwitansi-ringkasan-sisa strong {
+    font-size: 26px;
+    font-weight: 700;
+    color: #dc2626;
+}
+
+.kwitansi-ringkasan-sisa strong.kwitansi-sisa-lunas {
+    color: #15803d;
+}
+
+
+/* =========================================
+   STATUS INVOICE
+========================================= */
+
+.kwitansi-ringkasan-row
+.kwitansi-ringkasan-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.kwitansi-ringkasan-status[data-status="belum_dibayar"] {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.kwitansi-ringkasan-status[data-status="dibayar_sebagian"] {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.kwitansi-ringkasan-status[data-status="lunas"] {
+    background: #dcfce7;
+    color: #166534;
+}
+
+
+/* =========================================
+   TOMBOL PENYELESAIAN KWITANSI
+========================================= */
+
+.kwitansi-penyelesaian-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e7ef;
+}
+
+.kwitansi-btn-batal-simpan,
+.kwitansi-btn-simpan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.kwitansi-btn-batal-simpan {
+    background: #ffffff;
+    border: 1px solid #d5ddea;
+    color: #475569;
+}
+
+.kwitansi-btn-batal-simpan:hover {
+    background: #f1f5f9;
+}
+
+.kwitansi-btn-simpan {
+    background: #303658;
+    border: 1px solid #303658;
+    color: #ffffff;
+}
+
+.kwitansi-btn-simpan:hover:not(:disabled) {
+    background: #242944;
+}
+
+.kwitansi-btn-simpan:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.kwitansi-btn-batal-simpan svg,
+.kwitansi-btn-simpan svg {
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE FORM KWITANSI
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .kwitansi-tagihan-grid {
+        gap: 12px;
+    }
+
+    .kwitansi-tagihan-card {
+        padding: 16px;
+    }
+
+    .kwitansi-tagihan-nominal {
+        font-size: 22px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .kwitansi-form-grid,
+    .kwitansi-tagihan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kwitansi-section-title {
+        padding: 16px;
+    }
+
+    .kwitansi-section-content {
+        padding: 16px;
+    }
+
+    .kwitansi-ringkasan {
+        padding: 16px;
+    }
+
+    .kwitansi-ringkasan-row {
+        gap: 12px;
+    }
+
+    .kwitansi-ringkasan-sisa strong {
+        font-size: 20px;
+    }
+
+    .kwitansi-penyelesaian-actions {
+        flex-wrap: wrap;
+    }
+
+    .kwitansi-btn-batal-simpan,
+    .kwitansi-btn-simpan {
+        flex: 1;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .kwitansi-ringkasan-row {
+        flex-wrap: wrap;
+    }
+
+    .kwitansi-ringkasan-row strong {
+        margin-left: auto;
+    }
+
+    .kwitansi-penyelesaian-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+/* =========================================
+   STATUS PEMBAYARAN TIDAK VALID
+========================================= */
+
+.kwitansi-ringkasan-status[data-status="tidak_valid"] {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+/* =========================================
+   VALIDASI KELENGKAPAN FORM KWITANSI
+========================================= */
+
+.kwitansi-validasi-form {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border: 1px solid #e2e7ef;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.kwitansi-validasi-form[data-status="belum_lengkap"] {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.kwitansi-validasi-form[data-status="lengkap"] {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+/* =========================================
+   FORMULIR EDIT KWITANSI
+========================================= */
+
+/* JARAK RINGKASAN PEMBAYARAN */
+
+#formEditKwitansi .kwitansi-edit-ringkasan {
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   VALIDASI INPUT EDIT KWITANSI
+========================================= */
+
+#formEditKwitansi input[aria-invalid="true"],
+#formEditKwitansi select[aria-invalid="true"],
+#formEditKwitansi textarea[aria-invalid="true"] {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+
+#formEditKwitansi input[aria-invalid="true"]:focus,
+#formEditKwitansi select[aria-invalid="true"]:focus,
+#formEditKwitansi textarea[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+
+/* =========================================
+   RESPONSIVE EDIT KWITANSI
+========================================= */
+
+@media (max-width: 768px) {
+
+    #formEditKwitansi .kwitansi-edit-ringkasan {
+        margin-top: 16px;
+    }
+
+}

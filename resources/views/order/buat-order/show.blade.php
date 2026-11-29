@@ -245,8 +245,8 @@
                     <th>Pemegang Hak</th>
                     <th>Luas Tanah</th>
                     <th>Luas Bangunan</th>
-                    <th>NJOP</th>
-                    <th>Nilai Transaksi</th>
+                    <th style="text-align: right;">NJOP (Rp)</th>
+                    <th style="text-align: right;">Nilai Transaksi (Rp)</th>
                     <th>Lokasi</th>
                 </tr>
             </thead>
@@ -277,14 +277,14 @@
                             ) }} m&sup2;
                         </td>
 
-                        <td>
-                            Rp {{ number_format(
+                        <td style="text-align: right; white-space: nowrap;">
+                            {{ number_format(
                                 $item->njop, 0, ',', '.'
                             ) }}
                         </td>
 
-                        <td>
-                            Rp {{ number_format(
+                        <td style="text-align: right; white-space: nowrap;">
+                            {{ number_format(
                                 $item->nilai_transaksi, 0, ',', '.'
                             ) }}
                         </td>
@@ -336,7 +336,7 @@
                     <th>Uraian Pekerjaan</th>
                     <th>Dasar Perhitungan</th>
                     <th>Rumus</th>
-                    <th>Jumlah</th>
+                    <th style="text-align: right;">Jumlah (Rp)</th>
                 </tr>
             </thead>
 
@@ -398,10 +398,10 @@
 
                         </td>
 
-                        <td>{{ $item->rumus ?: '-' }}</td>
+                        <td>{{ preg_replace('/\bRp\.?\s*(?=\d)/iu', '', $item->rumus ?: '-') }}</td>
 
-                        <td>
-                            Rp {{ number_format(
+                        <td style="text-align: right; white-space: nowrap;">
+                            {{ number_format(
                                 $item->jumlah, 0, ',', '.'
                             ) }}
                         </td>
@@ -440,10 +440,10 @@
                     <th>No</th>
                     <th>Jenis Pajak</th>
                     <th>Objek</th>
-                    <th>Dasar Pengenaan</th>
+                    <th style="text-align: right;">Dasar Pengenaan (Rp)</th>
                     <th>Tarif</th>
-                    <th>NPOPTKP</th>
-                    <th>Jumlah</th>
+                    <th style="text-align: right;">NPOPTKP (Rp)</th>
+                    <th style="text-align: right;">Jumlah (Rp)</th>
                 </tr>
             </thead>
 
@@ -500,8 +500,8 @@
 
                         </td>
 
-                        <td>
-                            Rp {{ number_format(
+                        <td style="text-align: right; white-space: nowrap;">
+                            {{ number_format(
                                 $item->dasar_pengenaan, 0, ',', '.'
                             ) }}
                         </td>
@@ -513,14 +513,14 @@
                             ), '0'), ',') }} %
                         </td>
 
-                        <td>
-                            Rp {{ number_format(
+                        <td style="text-align: right; white-space: nowrap;">
+                            {{ number_format(
                                 $item->npoptkp, 0, ',', '.'
                             ) }}
                         </td>
 
-                        <td>
-                            Rp {{ number_format(
+                        <td style="text-align: right; white-space: nowrap;">
+                            {{ number_format(
                                 $item->jumlah, 0, ',', '.'
                             ) }}
                         </td>
@@ -552,14 +552,94 @@
 
         <h3>Ringkasan Biaya Order</h3>
 
+        @php
+            $barisRingkasan = collect();
+            foreach ($daftarRincian as $rincian) {
+                $barisRingkasan->push([
+                    'objek' => (string) $rincian->objek_uuid,
+                    'uraian' => $rincian->uraian_layanan,
+                    'jenis' => 'Layanan',
+                    'jumlah' => $rincian->jumlah,
+                ]);
+            }
+            foreach ($daftarPajak as $pajak) {
+                $barisRingkasan->push([
+                    'objek' => (string) $pajak->objek_uuid,
+                    'uraian' => $pajak->jenis_pajak === 'pph' ? 'PPh' : strtoupper($pajak->jenis_pajak),
+                    'jenis' => strtoupper($pajak->jenis_pajak),
+                    'jumlah' => $pajak->jumlah,
+                ]);
+            }
+            $kelompokRingkasan = collect();
+            if (count($daftarObjek) > 1) {
+                $indeksObjek = 0;
+                foreach ($daftarObjek as $objek) {
+                    $hurufObjek = '';
+                    for ($n = ++$indeksObjek; $n > 0; $n = intdiv($n - 1, 26)) {
+                        $hurufObjek = chr(65 + ($n - 1) % 26) . $hurufObjek;
+                    }
+                    $kelompokRingkasan->push([
+                        'judul' => $hurufObjek . '. ' . $objek->alas_hak . ' No. ' . $objek->nomor,
+                        'subtotal' => 'Subtotal Objek ' . $hurufObjek,
+                        'rincian' => $barisRingkasan->filter(fn ($r) => $r['objek'] === (string) $objek->objek_uuid),
+                    ]);
+                }
+                $kelompokRingkasan->push([
+                    'judul' => 'Pekerjaan Umum',
+                    'subtotal' => 'Subtotal Pekerjaan Umum',
+                    'rincian' => $barisRingkasan->filter(fn ($r) => $r['objek'] === ''),
+                ]);
+                $kelompokRingkasan->push([
+                    'judul' => 'Objek Tidak Ditemukan - Periksa Rincian',
+                    'subtotal' => 'Subtotal Rincian Belum Terhubung',
+                    'rincian' => $barisRingkasan->filter(fn ($r) => $r['objek'] !== '' && !$objekMap->has($r['objek'])),
+                ]);
+            }
+            $nomorRingkasan = 1;
+        @endphp
+
+        @if (count($daftarObjek) > 1 && $barisRingkasan->isNotEmpty())
+            <table class="estimasi-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Uraian Pekerjaan</th>
+                        <th>Jenis</th>
+                        <th style="text-align: right;">Jumlah (Rp)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($kelompokRingkasan as $kelompok)
+                        @if ($kelompok['rincian']->isNotEmpty())
+                            <tr style="background-color: #e9eef5;">
+                                <td colspan="4" style="text-align: left; font-weight: bold;">{{ $kelompok['judul'] }}</td>
+                            </tr>
+                            @foreach ($kelompok['rincian'] as $rincian)
+                                <tr>
+                                    <td>{{ $nomorRingkasan++ }}</td>
+                                    <td>{{ $rincian['uraian'] }}</td>
+                                    <td>{{ $rincian['jenis'] }}</td>
+                                    <td style="text-align: right; white-space: nowrap;">{{ number_format($rincian['jumlah'], 0, ',', '.') }}</td>
+                                </tr>
+                            @endforeach
+                            <tr style="background-color: #e9eef5;">
+                                <td colspan="3" style="text-align: left; font-weight: bold;">{{ $kelompok['subtotal'] }}</td>
+                                <td style="text-align: right; font-weight: bold; white-space: nowrap;">{{ number_format($kelompok['rincian']->sum('jumlah'), 0, ',', '.') }}</td>
+                            </tr>
+                        @endif
+                    @endforeach
+                </tbody>
+            </table>
+        @endif
+
         <div class="estimasi-ringkasan-content">
 
             <div class="estimasi-ringkasan-row">
 
-                <span>Subtotal Layanan</span>
+                <span>Subtotal Layanan (Rp)</span>
 
                 <strong>
-                    Rp {{ number_format(
+                    {{ number_format(
                         $order->subtotal_layanan, 0, ',', '.'
                     ) }}
                 </strong>
@@ -568,10 +648,10 @@
 
             <div class="estimasi-ringkasan-row">
 
-                <span>Subtotal PPh</span>
+                <span>Subtotal PPh (Rp)</span>
 
                 <strong>
-                    Rp {{ number_format(
+                    {{ number_format(
                         $order->subtotal_pph, 0, ',', '.'
                     ) }}
                 </strong>
@@ -580,10 +660,10 @@
 
             <div class="estimasi-ringkasan-row">
 
-                <span>Subtotal BPHTB</span>
+                <span>Subtotal BPHTB (Rp)</span>
 
                 <strong>
-                    Rp {{ number_format(
+                    {{ number_format(
                         $order->subtotal_bphtb, 0, ',', '.'
                     ) }}
                 </strong>
@@ -592,10 +672,10 @@
 
             <div class="estimasi-ringkasan-total">
 
-                <span>TOTAL BIAYA ORDER</span>
+                <span>TOTAL BIAYA ORDER (Rp)</span>
 
                 <strong>
-                    Rp {{ number_format(
+                    {{ number_format(
                         $order->total_biaya, 0, ',', '.'
                     ) }}
                 </strong>

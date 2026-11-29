@@ -1,0 +1,313 @@
+/* =========================================
+   DOKUMEN PDF KWITANSI
+   eNotarius
+========================================= */
+
+
+/* =========================================
+   01. UKURAN KERTAS DAN MARGIN
+========================================= */
+
+@page {
+    size: A4 portrait;
+    margin: 15mm;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #17243a;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.35;
+}
+
+
+/* =========================================
+   02. PENGATURAN DASAR DOKUMEN
+========================================= */
+
+.kwitansi-preview-paper {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+}
+
+.kwitansi-document {
+    width: 100%;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.35;
+    color: #17243a;
+}
+
+.kwitansi-document table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+}
+
+
+/* =========================================
+   03. KOP KANTOR
+========================================= */
+
+.kwitansi-document-header {
+    text-align: center;
+    border-bottom: 2pt solid #17304e;
+    padding-bottom: 9pt;
+}
+
+.kwitansi-document-profesi {
+    font-size: 13pt;
+    font-weight: bold;
+    letter-spacing: 1pt;
+}
+
+.kwitansi-document-header h1 {
+    font-size: 19pt;
+    font-weight: bold;
+    margin: 3pt 0;
+    line-height: 1.2;
+}
+
+.kwitansi-document-header p {
+    font-size: 9pt;
+    margin: 2pt 0;
+}
+
+
+/* =========================================
+   04. JUDUL KWITANSI
+========================================= */
+
+.kwitansi-document-title {
+    text-align: center;
+    font-size: 18pt;
+    font-weight: bold;
+    letter-spacing: 1.5pt;
+    margin: 12pt 0 9pt;
+}
+
+
+/* =========================================
+   05. IDENTITAS KWITANSI
+========================================= */
+
+.kwitansi-document-meta {
+    width: 100%;
+    table-layout: fixed;
+    margin-bottom: 10pt;
+}
+
+.kwitansi-document-meta th {
+    width: 32%;
+    text-align: left;
+    font-weight: normal;
+}
+
+.kwitansi-document-meta th,
+.kwitansi-document-meta td {
+    padding: 2pt 0;
+    vertical-align: top;
+}
+
+.kwitansi-document-meta td {
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   06. NOMINAL PEMBAYARAN
+========================================= */
+
+.kwitansi-document-payment {
+    margin: 10pt 0 8pt;
+    padding: 10pt 12pt;
+    border: 1pt solid #17304e;
+    background: #f5f7fa;
+    text-align: center;
+    page-break-inside: avoid;
+}
+
+.kwitansi-document-payment-label {
+    font-size: 10pt;
+    font-weight: bold;
+    letter-spacing: 0.75pt;
+    color: #17304e;
+}
+
+.kwitansi-document-payment-amount {
+    margin-top: 4pt;
+    font-size: 26pt;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #17304e;
+}
+
+
+/* =========================================
+   07. TERBILANG
+========================================= */
+
+.kwitansi-document-terbilang {
+    margin: 8pt 0 12pt;
+    padding: 8pt 10pt;
+    background: #f5f7fa;
+    border-left: 2pt solid #b69a5a;
+    font-style: italic;
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   08. URAIAN PEMBAYARAN
+========================================= */
+
+.kwitansi-document-description {
+    margin-bottom: 12pt;
+}
+
+.kwitansi-document-description
+.kwitansi-document-meta {
+    margin-bottom: 0;
+}
+
+.kwitansi-document-description td {
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+
+/* =========================================
+   09. RINCIAN PEMBAYARAN
+========================================= */
+
+.kwitansi-document-summary {
+    margin-top: 10pt;
+    page-break-inside: avoid;
+}
+
+.kwitansi-document-summary h3 {
+    margin: 0 0 6pt;
+    font-size: 11pt;
+    font-weight: bold;
+    color: #17304e;
+}
+
+.kwitansi-document-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.kwitansi-document-summary-table th,
+.kwitansi-document-summary-table td {
+    border: 0.75pt solid #cbd5e1;
+    padding: 5pt 8pt;
+    vertical-align: top;
+}
+
+.kwitansi-document-summary-table thead {
+    display: table-header-group;
+}
+
+.kwitansi-document-summary-table thead th {
+    background: #17304e;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+}
+
+.kwitansi-document-summary-table thead th:last-child {
+    width: 35%;
+    text-align: right;
+}
+
+.kwitansi-document-summary-table
+tbody tr:nth-child(even) {
+    background: #f3f6fa;
+}
+
+.kwitansi-document-summary-table tr {
+    page-break-inside: avoid;
+}
+
+.kwitansi-document-amount {
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   10. SISA TAGIHAN
+========================================= */
+
+.kwitansi-document-total th,
+.kwitansi-document-total td {
+    background: #e3eaf3;
+    font-weight: bold;
+    color: #17304e;
+}
+
+.kwitansi-document-total th {
+    text-align: left;
+}
+
+.kwitansi-document-total td {
+    text-align: right;
+}
+
+
+/* =========================================
+   11. STATUS INVOICE
+========================================= */
+
+.kwitansi-document-status {
+    margin: 8pt 0 0;
+    font-size: 10pt;
+}
+
+
+/* =========================================
+   12. TANDA TANGAN
+========================================= */
+
+.kwitansi-document-signature {
+    width: 48%;
+    margin: 18pt 0 0 auto;
+    text-align: center;
+    page-break-inside: avoid;
+}
+
+.kwitansi-document-signature p {
+    margin: 0;
+}
+
+.kwitansi-document-signature-space {
+    height: 22mm;
+}
+
+.kwitansi-document-signature strong {
+    display: block;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   13. PENUTUP DOKUMEN
+========================================= */
+
+.kwitansi-document-footer {
+    margin-top: 16pt;
+    padding-top: 8pt;
+    border-top: 0.75pt solid #cbd5e1;
+    text-align: center;
+    font-size: 9pt;
+    font-style: italic;
+    color: #64748b;
+}

@@ -22,3 +22,10 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# =========================================
+# FILE CADANGAN PENGEMBANGAN
+# =========================================
+
+*.bak
+*.bak-*
+/kwitansi-index-check.txt

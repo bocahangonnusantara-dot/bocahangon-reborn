@@ -95,4 +95,14 @@ class OrderPekerjaan extends Model
             'order_pekerjaan_id'
         );
     }
+    // RELASI DENGAN TANDA TERIMA
+
+public function tandaTerima(): HasMany
+{
+    return $this->hasMany(
+        TandaTerima::class,
+        'order_pekerjaan_id'
+    )->orderByDesc('tanggal_tanda_terima')
+     ->orderByDesc('id');
+}
 }

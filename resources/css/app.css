@@ -26,4 +26,17 @@
 @import './pages/order/buat-order.css';
 @import './pages/order/invoice.css';
 @import './pages/order/invoice-form.css';
-
+@import './pages/order/invoice-preview.css';
+@import './pages/order/kwitansi.css';
+@import './pages/order/kwitansi-form.css';
+@import './pages/order/kwitansi-preview.css';
+@import './pages/order/tanda-terima.css';
+@import './pages/order/tanda-terima-form.css';
+@import './pages/order/tanda-terima-detail.css';
+@import './pages/order/master-dokumen.css';
+@import './pages/order/master-dokumen-form.css';
+@import './pages/order/tanda-terima-preview.css';
+@import './pages/order/serah-terima.css';
+@import './pages/order/serah-terima-form.css';
+@import './pages/order/serah-terima-detail.css';
+@import './pages/order/serah-terima-preview.css';

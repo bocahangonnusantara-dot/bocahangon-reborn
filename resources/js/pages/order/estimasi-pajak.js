@@ -1,4 +1,3 @@
-
 import Swal from 'sweetalert2';
 /* =========================================
    ESTIMASI BIAYA - BAGIAN 5
@@ -8,6 +7,7 @@ import Swal from 'sweetalert2';
 document.addEventListener('DOMContentLoaded', function () {
 
     const el = id => document.getElementById(id);
+    const modeOrder = Boolean(el('formBuatOrder'));
 
     const panel = el('estimasiPajakPanel');
     const pesanKosong = el('estimasiPajakKosong');
@@ -154,7 +154,7 @@ const referensiNPOPTKP = {
 };
 
     function formatRupiah(nilai) {
-        return 'Rp ' + Number(nilai || 0)
+        return (modeOrder ? '' : 'Rp ') + Number(nilai || 0)
             .toLocaleString('id-ID', {
                 maximumFractionDigits: 0
             });
@@ -276,7 +276,7 @@ function isiDropdownNPOPTKP(objek) {
 
         inputNPOPTKP.add(
             new Option(
-                item.label,
+                modeOrder ? item.label.replace(/^Rp\s+/, '') : item.label,
                 String(item.nilai)
             )
         );
@@ -407,8 +407,8 @@ function isiDropdownNPOPTKP(objek) {
         tombolSimpan.disabled = true;
 
         if (!objek) {
-            jumlahPPH.textContent = 'Rp 0';
-            jumlahBPHTB.textContent = 'Rp 0';
+            jumlahPPH.textContent = formatRupiah(0);
+            jumlahBPHTB.textContent = formatRupiah(0);
             return;
         }
 
@@ -427,7 +427,7 @@ function isiDropdownNPOPTKP(objek) {
         sisaAhliWaris.value = jumlahAhliWaris.value !== '' &&
             jumlahPenerima.value !== '' && sisa >= 0 ? String(sisa) : '';
         inputBPHTBDasar.value = aphb
-            ? (sisa > 0 ? formatRupiah(njop / sisa * totalAhli) : 'Rp 0')
+            ? (sisa > 0 ? formatRupiah(njop / sisa * totalAhli) : formatRupiah(0))
             : formatRupiah(Math.max(njop, transaksi));
 
         const ketentuan = inputNPOPTKP.value === ''
@@ -438,11 +438,11 @@ function isiDropdownNPOPTKP(objek) {
         const bphtb = hitungBPHTB(objek);
         jumlahPPH.textContent = pph
             ? formatRupiah(pph.jumlah)
-            : 'Rp 0';
+            : formatRupiah(0);
 
         jumlahBPHTB.textContent = bphtb
             ? formatRupiah(bphtb.jumlah)
-            : 'Rp 0';
+            : formatRupiah(0);
 
         if (pph) {
             hasilPPH.textContent =
@@ -573,8 +573,8 @@ function isiDropdownNPOPTKP(objek) {
 
         } else {
             tombolSimpan.disabled = true;
-            jumlahPPH.textContent = 'Rp 0';
-            jumlahBPHTB.textContent = 'Rp 0';
+            jumlahPPH.textContent = formatRupiah(0);
+            jumlahBPHTB.textContent = formatRupiah(0);
             hasilPPH.textContent = '';
             hasilBPHTB.textContent = '';
             hasilTotal.textContent = '';
@@ -755,7 +755,7 @@ tombolSimpan.addEventListener('click', function () {
 
             // Hasil lama tidak boleh dipakai setelah
             // data objek berubah.
-            
+
     // Hapus pajak hanya untuk objek yang sudah
     // tidak ada dalam daftar objek.
 

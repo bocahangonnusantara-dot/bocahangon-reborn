@@ -46,6 +46,12 @@
                 'slug' => 'kwitansi'
             ],
             [
+    'nama' => 'Master Dokumen',
+    'icon' => '📂',
+    'deskripsi' => 'Pengelolaan referensi dokumen.',
+    'slug' => 'master-dokumen'
+],
+            [
                 'nama' => 'Tanda Terima',
                 'icon' => '📥',
                 'deskripsi' => 'Pencatatan penerimaan dokumen.',

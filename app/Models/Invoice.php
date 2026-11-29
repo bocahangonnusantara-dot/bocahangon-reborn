@@ -112,7 +112,7 @@ class Invoice extends Model
         );
     }
 
-    /* =========================================
+        /* =========================================
        RELASI REKENING PEMBAYARAN
     ========================================= */
 
@@ -123,4 +123,52 @@ class Invoice extends Model
             'invoice_id'
         )->orderBy('urutan');
     }
+
+
+        /* =========================================
+       RELASI DATA OBJEK INVOICE
+    ========================================= */
+
+    public function objek()
+    {
+        return $this->hasMany(
+            InvoiceObjek::class,
+            'invoice_id'
+        )->orderBy('urutan');
+    }
+
+
+    /* =========================================
+       RELASI KWITANSI PEMBAYARAN
+    ========================================= */
+
+    public function kwitansi()
+    {
+        return $this->hasMany(
+            Kwitansi::class,
+            'invoice_id'
+        )->orderBy('tanggal_kwitansi')
+         ->orderBy('id');
+    }
+
+/* =========================================
+   RELASI KWITANSI AKTIF
+========================================= */
+
+public function kwitansiAktif()
+{
+    return $this->kwitansi()
+        ->where('status', 'aktif');
+}
+
+
+/* =========================================
+   RELASI KWITANSI DIBATALKAN
+========================================= */
+
+public function kwitansiDibatalkan()
+{
+    return $this->kwitansi()
+        ->where('status', 'dibatalkan');
+}
 }
