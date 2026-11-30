@@ -1,0 +1,682 @@
+/* =========================================
+   FORM TAMBAH DAN EDIT AKUN MODAL
+========================================= */
+
+.pembukuan-modal-form-page {
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    color: #1e2945;
+}
+
+
+/* =========================================
+   PANEL FORMULIR
+========================================= */
+
+.modal-form-panel {
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.modal-form-panel h2 {
+    margin: 22px 0 16px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.modal-form-panel h2:first-child {
+    margin-top: 0;
+}
+
+
+/* =========================================
+   GRID FORMULIR
+========================================= */
+
+.modal-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px 20px;
+}
+
+.modal-form-full {
+    grid-column: 1 / -1;
+}
+
+.modal-form-field {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 7px;
+}
+
+.modal-form-field > label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+
+/* =========================================
+   INPUT FORMULIR
+========================================= */
+
+.modal-form-field input:not([type="radio"]),
+.modal-form-field select,
+.modal-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: #334155;
+
+    box-sizing: border-box;
+    outline: none;
+}
+
+.modal-form-field input:focus,
+.modal-form-field select:focus,
+.modal-form-field textarea:focus {
+    border-color: #405887;
+
+    box-shadow:
+        0 0 0 3px rgba(64, 88, 135, 0.08);
+}
+
+.modal-form-field input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.modal-form-field textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+
+/* =========================================
+   RADIO BUTTON
+========================================= */
+
+.modal-form-radio {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 24px;
+    min-height: 32px;
+}
+
+.modal-form-radio label {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.modal-form-radio input {
+    accent-color: #405887;
+}
+
+
+/* =========================================
+   PESAN VALIDASI
+========================================= */
+
+.modal-form-error {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #b91c1c;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   PANDUAN JENIS AKUN
+========================================= */
+
+.modal-form-panduan {
+    margin-top: 18px;
+    padding: 12px 14px;
+
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+
+    font-size: 12px;
+    color: #31588d;
+
+    line-height: 1.7;
+}
+
+.modal-form-panduan p {
+    margin: 0;
+}
+
+.modal-form-panduan p + p {
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   CATATAN
+========================================= */
+
+.modal-form-catatan {
+    margin-top: 12px;
+    padding: 12px 14px;
+
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    font-size: 12px;
+    color: #64748b;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FOOTER FORMULIR
+========================================= */
+
+.modal-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 18px;
+    padding-top: 16px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.modal-form-footer button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   NOTIFIKASI BERHASIL
+========================================= */
+
+.pembukuan-modal-notifikasi-sukses {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+    color: #166534;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 640px) {
+
+    .pembukuan-modal-form-page {
+        padding: 10px;
+    }
+
+    .modal-form-panel {
+        padding: 16px;
+    }
+
+    .modal-form-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .modal-form-footer {
+        flex-wrap: wrap;
+    }
+
+}
+/* =========================================
+   FORM EDIT AKUN MODAL
+========================================= */
+
+.modal-form-peringatan {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    font-size: 13px;
+    color: #b91c1c;
+    line-height: 1.6;
+}
+
+.modal-form-peringatan p {
+    margin: 0;
+}
+
+.modal-form-peringatan p + p {
+    margin-top: 5px;
+}
+
+.modal-form-keterangan {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.modal-form-radio input:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   PANEL RIWAYAT AKTIVITAS
+========================================= */
+
+.modal-riwayat-panel {
+    margin-top: 20px;
+}
+
+.modal-riwayat-item {
+    padding: 14px;
+    margin-bottom: 12px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.modal-riwayat-item:last-child {
+    margin-bottom: 0;
+}
+
+.modal-riwayat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    font-size: 13px;
+    color: #1e2945;
+}
+
+.modal-riwayat-header span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.modal-riwayat-pengguna {
+    margin-top: 6px;
+
+    font-size: 12px;
+    color: #64748b;
+}
+
+.modal-riwayat-alasan {
+    margin-top: 10px;
+
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.modal-riwayat-kosong {
+    padding: 22px;
+
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+}
+
+
+/* =========================================
+   RINCIAN PERUBAHAN
+========================================= */
+
+.modal-riwayat-detail {
+    margin-top: 12px;
+}
+
+.modal-riwayat-detail summary {
+    font-size: 12px;
+    font-weight: 600;
+    color: #405887;
+
+    cursor: pointer;
+}
+
+.modal-riwayat-table-wrapper {
+    margin-top: 12px;
+    overflow-x: auto;
+}
+
+.modal-riwayat-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    font-size: 12px;
+}
+
+.modal-riwayat-table th {
+    padding: 10px 12px;
+
+    background: #e2e8f0;
+
+    color: #334155;
+    font-weight: 600;
+    text-align: left;
+}
+
+.modal-riwayat-table td {
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #334155;
+    vertical-align: top;
+
+    overflow-wrap: anywhere;
+}
+
+.modal-riwayat-table td:nth-child(2) {
+    color: #991b1b;
+}
+
+.modal-riwayat-table td:nth-child(3) {
+    color: #166534;
+}
+
+/* =========================================
+   LAYOUT RINGKAS EDIT AKUN MODAL
+========================================= */
+
+.modal-edit-page {
+    padding: 8px;
+}
+
+
+/* HEADER */
+
+.modal-edit-page .pembukuan-modal-header {
+    padding: 16px 20px;
+    margin-bottom: 14px;
+}
+
+.modal-edit-page .pembukuan-modal-header-info h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+}
+
+.modal-edit-page .pembukuan-modal-header-info p {
+    margin: 0;
+}
+
+
+/* LAYOUT DUA KOLOM */
+
+.modal-edit-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 3fr)
+        minmax(0, 2fr);
+
+    gap: 16px;
+    align-items: start;
+}
+
+.modal-edit-layout > form {
+    min-width: 0;
+    margin: 0;
+}
+
+
+/* PANEL FORMULIR */
+
+.modal-edit-page .modal-form-panel {
+    padding: 16px;
+    min-width: 0;
+}
+
+.modal-edit-page .modal-form-panel h2 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+}
+
+
+/* JARAK ANTARFIELD */
+
+.modal-edit-page .modal-form-grid {
+    gap: 10px 14px;
+}
+
+.modal-edit-page .modal-form-field {
+    gap: 5px;
+}
+
+
+/* INPUT FORMULIR */
+
+.modal-edit-page .modal-form-field input:not([type="radio"]),
+.modal-edit-page .modal-form-field select {
+    min-height: 36px;
+    padding: 7px 10px;
+}
+
+.modal-edit-page .modal-form-field textarea {
+    height: 58px;
+    min-height: 58px;
+    padding: 8px 10px;
+    resize: vertical;
+}
+
+
+/* RADIO BUTTON */
+
+.modal-edit-page .modal-form-radio {
+    gap: 14px;
+    min-height: 28px;
+}
+
+
+/* CATATAN */
+
+.modal-edit-page .modal-form-catatan {
+    margin-top: 10px;
+    padding: 8px 10px;
+    line-height: 1.5;
+}
+
+
+/* TOMBOL FORMULIR */
+
+.modal-edit-page .modal-form-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+}
+
+
+/* PANEL RIWAYAT AKTIVITAS */
+
+.modal-edit-page .modal-riwayat-panel {
+    margin-top: 0;
+    max-height: 520px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.modal-edit-page .modal-riwayat-item {
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.modal-edit-page .modal-riwayat-header {
+    gap: 6px;
+}
+
+.modal-edit-page .modal-riwayat-table th,
+.modal-edit-page .modal-riwayat-table td {
+    padding: 8px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .modal-edit-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modal-edit-page .modal-riwayat-panel {
+        max-height: 400px;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .modal-edit-page .modal-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modal-edit-page .pembukuan-modal-header {
+        padding: 14px;
+    }
+
+    .modal-edit-page .modal-form-panel {
+        padding: 14px;
+    }
+
+}
+
+/* =========================================
+   PENYEMPURNAAN LAYOUT EDIT AKUN MODAL
+========================================= */
+
+.modal-edit-layout {
+    align-items: stretch;
+}
+
+
+/* KOLOM KANAN */
+
+.modal-edit-kanan {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 12px;
+}
+
+
+/* IDENTITAS AKUN */
+
+.modal-edit-layout > .modal-form-panel {
+    min-width: 0;
+}
+
+
+/* KETERANGAN AKUN */
+
+.modal-edit-page #modalEditKeterangan {
+    height: 90px;
+    min-height: 90px;
+}
+
+
+/* ALASAN PERUBAHAN */
+
+.modal-edit-page #modalEditAlasan {
+    height: 70px;
+    min-height: 70px;
+}
+
+
+/* RIWAYAT AKTIVITAS */
+
+.modal-edit-kanan .modal-riwayat-panel {
+    flex: 1;
+
+    margin: 0;
+    min-height: 120px;
+    max-height: 220px;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.modal-edit-kanan .modal-riwayat-kosong {
+    padding: 16px;
+}
+
+
+/* TOMBOL BATAL DAN SIMPAN */
+
+.modal-edit-kanan .modal-form-footer {
+    margin-top: auto;
+    padding: 0;
+
+    border-top: none;
+}
+
+.modal-edit-kanan .modal-form-footer a,
+.modal-edit-kanan .modal-form-footer button {
+    min-height: 38px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .modal-edit-kanan .modal-riwayat-panel {
+        max-height: 350px;
+    }
+
+}

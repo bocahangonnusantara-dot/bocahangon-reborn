@@ -1,0 +1,1193 @@
+
+/* =========================================
+   DASHBOARD PEMBUKUAN
+========================================= */
+
+.pembukuan-page {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.pembukuan-page *,
+.pembukuan-page *::before,
+.pembukuan-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.pembukuan-header {
+    padding: 24px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.pembukuan-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.pembukuan-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FILTER PERIODE
+========================================= */
+
+.pembukuan-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.pembukuan-filter-info h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.pembukuan-filter-info p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.pembukuan-filter-controls {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pembukuan-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pembukuan-filter-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.pembukuan-filter-field select {
+    min-width: 120px;
+    height: 38px;
+    padding: 0 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 13px;
+    color: #334155;
+    outline: none;
+}
+
+.pembukuan-filter-field select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.pembukuan-btn-reset {
+    height: 38px;
+    padding: 0 18px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.pembukuan-btn-reset:hover {
+    background: #e2e8f0;
+}
+
+
+/* =========================================
+   STATISTIK KEUANGAN
+========================================= */
+
+.pembukuan-statistik-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.pembukuan-statistik-card {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
+}
+
+.pembukuan-statistik-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.pembukuan-statistik-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.pembukuan-statistik-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.pembukuan-icon-biru {
+    background: #eff6ff;
+}
+
+.pembukuan-icon-hijau {
+    background: #ecfdf5;
+}
+
+.pembukuan-icon-merah {
+    background: #fef2f2;
+}
+
+.pembukuan-icon-oranye {
+    background: #fff7ed;
+}
+
+.pembukuan-icon-ungu {
+    background: #f5f3ff;
+}
+
+.pembukuan-statistik-nilai {
+    margin-bottom: 8px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.pembukuan-statistik-keterangan {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+
+/* =========================================
+   PANEL DASHBOARD
+========================================= */
+
+.pembukuan-panel {
+    min-width: 0;
+    padding: 22px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.pembukuan-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.pembukuan-panel-header h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.pembukuan-panel-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   GRAFIK KEUANGAN
+========================================= */
+
+.pembukuan-grafik-legenda {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.pembukuan-grafik-legenda span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #475569;
+}
+
+.pembukuan-grafik-legenda i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+}
+
+.pembukuan-legenda-pemasukan {
+    background: #16a34a;
+}
+
+.pembukuan-legenda-pengeluaran {
+    background: #dc2626;
+}
+
+.pembukuan-grafik {
+    width: 100%;
+}
+
+.pembukuan-grafik-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+    border-left: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 45px,
+        #e2e8f0 45px,
+        #e2e8f0 46px
+    );
+}
+
+.pembukuan-grafik-kosong {
+    max-width: 90%;
+    padding: 20px 25px;
+    background: #ffffff;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.pembukuan-empty-icon {
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+.pembukuan-grafik-kosong strong,
+.pembukuan-table-empty strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.pembukuan-grafik-kosong p,
+.pembukuan-table-empty p {
+    margin: 7px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.pembukuan-grafik-bulan {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-top: 12px;
+}
+
+.pembukuan-grafik-bulan span {
+    font-size: 11px;
+    text-align: center;
+    color: #64748b;
+}
+
+
+/* =========================================
+   TABEL TRANSAKSI
+========================================= */
+
+.pembukuan-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.pembukuan-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pembukuan-table thead {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.pembukuan-table th {
+    padding: 13px 14px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pembukuan-table td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.pembukuan-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pembukuan-table .pembukuan-text-right {
+    text-align: right;
+}
+
+.pembukuan-table-empty {
+    padding: 25px 15px;
+    text-align: center;
+}
+
+
+/* =========================================
+   MENU PEMBUKUAN
+========================================= */
+
+.pembukuan-menu-section {
+    margin-top: 25px;
+}
+
+.pembukuan-menu-header {
+    margin-bottom: 16px;
+}
+
+.pembukuan-menu-header h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.pembukuan-menu-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.pembukuan-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pembukuan-menu-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.pembukuan-menu-icon {
+    margin-bottom: 12px;
+    font-size: 32px;
+}
+
+.pembukuan-menu-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.pembukuan-menu-card p {
+    flex: 1;
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.pembukuan-menu-status {
+    display: inline-flex;
+    padding: 5px 9px;
+    background: #f1f5f9;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .pembukuan-statistik-grid,
+    .pembukuan-menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .pembukuan-page {
+        padding: 14px;
+    }
+
+    .pembukuan-header,
+    .pembukuan-filter,
+    .pembukuan-panel {
+        padding: 16px;
+    }
+
+    .pembukuan-statistik-grid,
+    .pembukuan-menu-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pembukuan-filter-controls {
+        width: 100%;
+    }
+
+    .pembukuan-filter-field {
+        flex: 1;
+        min-width: 100px;
+    }
+
+    .pembukuan-filter-field select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .pembukuan-grafik-bulan span {
+        font-size: 9px;
+    }
+
+    .pembukuan-grafik-area {
+        min-height: 200px;
+    }
+
+    .pembukuan-statistik-nilai {
+        font-size: 23px;
+    }
+
+}
+/* =========================================
+   COMPACT DASHBOARD PEMBUKUAN
+========================================= */
+
+.pembukuan-page {
+    padding: 16px;
+}
+
+
+/* HEADER DAN FILTER */
+
+.pembukuan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+}
+
+.pembukuan-header-info {
+    flex: 1;
+    min-width: 220px;
+}
+
+.pembukuan-header h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.pembukuan-header p {
+    font-size: 13px;
+}
+
+.pembukuan-filter {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    gap: 10px;
+}
+
+.pembukuan-periode-label {
+    display: none;
+}
+
+.pembukuan-filter-controls {
+    gap: 8px;
+}
+
+.pembukuan-filter-field select {
+    min-width: 100px;
+    height: 34px;
+}
+
+.pembukuan-btn-reset {
+    height: 34px;
+    padding: 0 14px;
+}
+
+
+/* STATISTIK */
+
+.pembukuan-statistik-grid {
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.pembukuan-statistik-card {
+    padding: 14px 16px;
+}
+
+.pembukuan-statistik-top {
+    margin-bottom: 6px;
+}
+
+.pembukuan-statistik-label {
+    font-size: 13px;
+}
+
+.pembukuan-statistik-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 19px;
+    border-radius: 8px;
+}
+
+.pembukuan-statistik-nilai {
+    font-size: 23px;
+    margin-bottom: 4px;
+}
+
+.pembukuan-statistik-keterangan {
+    font-size: 11px;
+}
+
+
+/* GRAFIK DAN TRANSAKSI TERAKHIR */
+
+.pembukuan-ringkasan-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.pembukuan-ringkasan-grid .pembukuan-panel {
+    margin-bottom: 0;
+    padding: 16px;
+}
+
+.pembukuan-panel-header {
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.pembukuan-panel-header h2 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.pembukuan-panel-header p {
+    font-size: 11px;
+}
+
+
+/* GRAFIK */
+
+.pembukuan-grafik-area {
+    min-height: 155px;
+
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 30px,
+        #e2e8f0 30px,
+        #e2e8f0 31px
+    );
+}
+
+.pembukuan-grafik-kosong {
+    padding: 12px;
+}
+
+.pembukuan-empty-icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.pembukuan-grafik-kosong strong,
+.pembukuan-table-empty strong {
+    font-size: 12px;
+}
+
+.pembukuan-grafik-kosong p,
+.pembukuan-table-empty p {
+    font-size: 11px;
+}
+
+.pembukuan-grafik-bulan {
+    padding-top: 8px;
+}
+
+.pembukuan-grafik-bulan span {
+    font-size: 10px;
+}
+
+
+/* TRANSAKSI TERAKHIR */
+
+.pembukuan-table {
+    min-width: 0;
+    font-size: 12px;
+}
+
+.pembukuan-table th {
+    padding: 10px 8px;
+    white-space: normal;
+}
+
+.pembukuan-table td {
+    padding: 10px 8px;
+}
+
+/* Ringkasan dashboard hanya menampilkan
+   tanggal, uraian dan nominal. */
+
+.pembukuan-table-empty {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+
+/* MENU PEMBUKUAN */
+
+.pembukuan-menu-section {
+    margin-top: 0;
+}
+
+.pembukuan-menu-header {
+    margin-bottom: 10px;
+}
+
+.pembukuan-menu-header h2 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.pembukuan-menu-header p {
+    font-size: 12px;
+}
+
+.pembukuan-menu-grid {
+    gap: 12px;
+}
+
+.pembukuan-menu-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+}
+
+.pembukuan-menu-icon {
+    flex-shrink: 0;
+    font-size: 28px;
+    margin-bottom: 0;
+}
+
+.pembukuan-menu-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pembukuan-menu-card h3 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.pembukuan-menu-card p {
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* RESPONSIVE COMPACT DASHBOARD */
+
+@media (max-width: 1200px) {
+
+    .pembukuan-ringkasan-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .pembukuan-page {
+        padding: 10px;
+    }
+
+    .pembukuan-header {
+        padding: 14px;
+    }
+
+    .pembukuan-filter {
+        width: 100%;
+    }
+
+    .pembukuan-filter-controls {
+        width: 100%;
+    }
+
+    .pembukuan-filter-field {
+        min-width: 0;
+    }
+
+    .pembukuan-filter-field select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .pembukuan-statistik-grid,
+    .pembukuan-menu-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* =========================================
+   SINGLE SCREEN DASHBOARD PEMBUKUAN
+========================================= */
+
+.pembukuan-page {
+    padding: 10px;
+}
+
+
+/* =========================================
+   HEADER DAN FILTER PERIODE
+========================================= */
+
+.pembukuan-header {
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+}
+
+.pembukuan-header h1 {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.pembukuan-header p {
+    font-size: 12px;
+}
+
+.pembukuan-filter-field {
+    gap: 4px;
+}
+
+.pembukuan-filter-field label {
+    font-size: 11px;
+}
+
+.pembukuan-filter-field select {
+    height: 32px;
+    font-size: 12px;
+}
+
+.pembukuan-btn-reset {
+    height: 32px;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   STATISTIK - ENAM KOLOM
+========================================= */
+
+.pembukuan-statistik-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.pembukuan-statistik-card {
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.pembukuan-statistik-top {
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.pembukuan-statistik-label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pembukuan-statistik-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+.pembukuan-statistik-nilai {
+    font-size: 21px;
+    margin-bottom: 0;
+    line-height: 1.3;
+}
+
+.pembukuan-statistik-keterangan {
+    display: none;
+}
+
+
+/* =========================================
+   PANEL RINGKASAN KEUANGAN
+========================================= */
+
+.pembukuan-ringkasan-grid {
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
+
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.pembukuan-ringkasan-grid .pembukuan-panel {
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.pembukuan-panel-header {
+    margin-bottom: 10px;
+    gap: 8px;
+}
+
+.pembukuan-panel-header h2 {
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.pembukuan-panel-header p {
+    font-size: 11px;
+}
+
+
+/* =========================================
+   GRAFIK KEUANGAN
+========================================= */
+
+.pembukuan-grafik-area {
+    min-height: 140px;
+
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        #e2e8f0 27px,
+        #e2e8f0 28px
+    );
+}
+
+.pembukuan-grafik-legenda {
+    gap: 10px;
+}
+
+.pembukuan-grafik-legenda span {
+    font-size: 10px;
+}
+
+.pembukuan-grafik-legenda i {
+    width: 9px;
+    height: 9px;
+}
+
+.pembukuan-grafik-kosong {
+    padding: 10px;
+}
+
+.pembukuan-empty-icon {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.pembukuan-grafik-kosong strong,
+.pembukuan-table-empty strong {
+    font-size: 12px;
+}
+
+.pembukuan-grafik-kosong p,
+.pembukuan-table-empty p {
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.pembukuan-grafik-bulan {
+    padding-top: 7px;
+}
+
+.pembukuan-grafik-bulan span {
+    font-size: 10px;
+}
+
+
+/* =========================================
+   TRANSAKSI TERAKHIR
+========================================= */
+
+.pembukuan-table {
+    min-width: 0;
+    font-size: 11px;
+    table-layout: fixed;
+}
+
+.pembukuan-table th {
+    padding: 9px 10px;
+}
+
+.pembukuan-table td {
+    padding: 8px 10px;
+    overflow-wrap: anywhere;
+}
+
+.pembukuan-table th:nth-child(1) {
+    width: 25%;
+}
+
+.pembukuan-table th:nth-child(2) {
+    width: 45%;
+}
+
+.pembukuan-table th:nth-child(3) {
+    width: 30%;
+}
+
+.pembukuan-table-empty {
+    min-height: 125px;
+    padding: 10px;
+}
+
+
+/* =========================================
+   MENU PEMBUKUAN - ENAM KOLOM
+========================================= */
+
+.pembukuan-menu-section {
+    margin-top: 0;
+}
+
+.pembukuan-menu-header {
+    margin-bottom: 8px;
+}
+
+.pembukuan-menu-header h2 {
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+.pembukuan-menu-header p {
+    display: none;
+}
+
+.pembukuan-menu-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.pembukuan-menu-card {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+    min-height: 78px;
+    padding: 10px 8px;
+
+    border-radius: 10px;
+    text-align: center;
+}
+
+.pembukuan-menu-icon {
+    font-size: 26px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.pembukuan-menu-info {
+    flex: none;
+    width: 100%;
+}
+
+.pembukuan-menu-card h3 {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.pembukuan-menu-card p {
+    display: none;
+}
+
+
+/* =========================================
+   RESPONSIVE - LAPTOP
+========================================= */
+
+@media (max-width: 1350px) {
+
+    .pembukuan-statistik-grid,
+    .pembukuan-menu-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .pembukuan-ringkasan-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET DAN PONSEL
+========================================= */
+
+@media (max-width: 768px) {
+
+    .pembukuan-statistik-grid,
+    .pembukuan-menu-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .pembukuan-header-info {
+        min-width: 0;
+    }
+
+    .pembukuan-filter {
+        width: 100%;
+    }
+
+    .pembukuan-filter-controls {
+        width: 100%;
+    }
+
+    .pembukuan-filter-field {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .pembukuan-filter-field select {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .pembukuan-statistik-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+/* =========================================
+   NAVIGASI MENU PEMBUKUAN AKTIF
+========================================= */
+
+.pembukuan-menu-card-aktif {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.pembukuan-menu-card-aktif:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    box-shadow: 0 3px 10px rgba(30, 41, 69, 0.08);
+}
+
+.pembukuan-menu-card-aktif:focus-visible {
+    outline: 2px solid #405887;
+    outline-offset: 2px;
+}

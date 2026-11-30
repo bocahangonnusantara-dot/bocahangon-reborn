@@ -53,6 +53,17 @@ import './pages/order/serah-terima-form.js';
 import './pages/order/serah-terima-edit.js';
 import './pages/order/serah-terima-hapus.js';
 
+/* =========================================
+   PEMBUKUAN
+========================================= */
+
+import './pages/pembukuan/dashboard.js';
+import './pages/pembukuan/aset-form.js';
+import './pages/pembukuan/aset-hapus.js';
+import './pages/pembukuan/aset-pelepasan.js';
+import './pages/pembukuan/modal-form.js';
+import './pages/pembukuan/modal-status.js';
+
 
 
 

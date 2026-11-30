@@ -18,6 +18,8 @@ use App\Http\Controllers\KwitansiController;
 use App\Http\Controllers\TandaTerimaController;
 use App\Http\Controllers\SerahTerimaController;
 use App\Http\Controllers\MasterDokumenController;
+use App\Http\Controllers\PembukuanAsetController;
+use App\Http\Controllers\PembukuanAkunModalController;
 
 // AUTENTIKASI
 
@@ -1440,28 +1442,176 @@ Route::prefix('order/serah-terima')
          ->name('.pdf');
 
     });
-    
+
  // ==========================================
-    // MENU UTAMA
-    // ==========================================
+// PEMBUKUAN
+// ==========================================
 
-    $modul = [
-        'proses' => 'Proses',
-        'pendaftaran' => 'Pendaftaran',
-        'monitoring' => 'Monitoring',
-        'surat-surat' => 'Surat-Surat',
-        'pembukuan' => 'Pembukuan',
-        'laporan-bulanan' => 'Laporan Bulanan',
-        'peraturan' => 'Peraturan',
-        'link' => 'Link',
-        'kbli' => 'KBLI',
-    ];
+Route::get('/pembukuan', function () {
+    return view('pembukuan.index');
+})->name('pembukuan');
 
-    foreach ($modul as $slug => $judul) {
-        Route::get('/' . $slug, function () use ($judul) {
-            return view('modul', compact('judul'));
-        })->name($slug);
-    }
+// ==========================================
+// PEMBUKUAN - AKUN
+// ==========================================
+
+Route::get('/pembukuan/akun', function () {
+
+    return view('pembukuan.akun.index');
+
+})->name('pembukuan.akun');
+
+
+Route::prefix('pembukuan/akun/aset')
+    ->name('pembukuan.akun.aset')
+    ->group(function () {
+
+        // DAFTAR ASET
+        Route::get(
+            '/',
+            [PembukuanAsetController::class, 'index']
+        )->name('');
+
+
+        // FORM TAMBAH ASET
+        Route::get(
+            '/tambah',
+            [PembukuanAsetController::class, 'create']
+        )->name('.create');
+
+
+        // SIMPAN ASET
+        Route::post(
+            '/',
+            [PembukuanAsetController::class, 'store']
+        )->name('.store');
+
+
+        // DETAIL ASET
+        Route::get(
+            '/{asetId}',
+            [PembukuanAsetController::class, 'show']
+        )->whereNumber('asetId')
+         ->name('.show');
+
+
+        // EDIT ASET
+        Route::get(
+            '/{asetId}/edit',
+            [PembukuanAsetController::class, 'edit']
+        )->whereNumber('asetId')
+         ->name('.edit');
+
+
+        // UPDATE ASET
+        Route::put(
+            '/{asetId}',
+            [PembukuanAsetController::class, 'update']
+        )->whereNumber('asetId')
+         ->name('.update');
+
+   
+
+    // HAPUS ASET
+
+Route::delete(
+    '/{asetId}',
+    [PembukuanAsetController::class, 'destroy']
+)->whereNumber('asetId')
+ ->name('.destroy');
+
+ // PELEPASAN ASET
+
+Route::post(
+    '/{asetId}/pelepasan',
+    [PembukuanAsetController::class, 'pelepasan']
+)->whereNumber('asetId')
+ ->name('.pelepasan');
+
+  });
+
+// ==========================================
+// MENU UTAMA
+// ==========================================
+
+$modul = [
+    'proses' => 'Proses',
+    'pendaftaran' => 'Pendaftaran',
+    'monitoring' => 'Monitoring',
+    'surat-surat' => 'Surat-Surat',
+    'laporan-bulanan' => 'Laporan Bulanan',
+    'peraturan' => 'Peraturan',
+    'link' => 'Link',
+    'kbli' => 'KBLI',
+];
+
+foreach ($modul as $slug => $judul) {
+    Route::get('/' . $slug, function () use ($judul) {
+        return view('modul', compact('judul'));
+    })->name($slug);
+}
+
+// ==========================================
+// PEMBUKUAN - AKUN MODAL
+// ==========================================
+
+Route::prefix('pembukuan/akun/modal')
+    ->name('pembukuan.akun.modal')
+    ->group(function () {
+
+        // DAFTAR AKUN MODAL
+
+        Route::get(
+            '/',
+            [PembukuanAkunModalController::class, 'index']
+        )->name('');
+
+
+        // FORM TAMBAH AKUN MODAL
+
+        Route::get(
+            '/tambah',
+            [PembukuanAkunModalController::class, 'create']
+        )->name('.create');
+
+
+        // SIMPAN AKUN MODAL
+
+        Route::post(
+            '/',
+            [PembukuanAkunModalController::class, 'store']
+        )->name('.store');
+
+    // EDIT AKUN MODAL
+
+Route::get(
+    '/{akunId}/edit',
+    [PembukuanAkunModalController::class, 'edit']
+)->whereNumber('akunId')
+ ->name('.edit');
+
+
+// UPDATE AKUN MODAL
+
+Route::put(
+    '/{akunId}',
+    [PembukuanAkunModalController::class, 'update']
+)->whereNumber('akunId')
+ ->name('.update');
+ 
+ /* =========================================
+   PERUBAHAN STATUS AKUN MODAL
+========================================= */
+
+Route::patch(
+    '/{akunId}/status',
+    [PembukuanAkunModalController::class, 'ubahStatus']
+)
+    ->whereNumber('akunId')
+    ->name('.status');
+
+    
+});
 
 
 

@@ -1,0 +1,190 @@
+
+/* =========================================
+   HALAMAN UTAMA AKUN PEMBUKUAN
+========================================= */
+
+.pembukuan-akun-page {
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.pembukuan-akun-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding: 24px;
+    margin-bottom: 20px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.pembukuan-akun-header-info {
+    flex: 1;
+    min-width: 220px;
+}
+
+.pembukuan-akun-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e2945;
+}
+
+.pembukuan-akun-header p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+
+/* =========================================
+   TOMBOL KEMBALI
+========================================= */
+
+.pembukuan-akun-btn-kembali {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+.pembukuan-akun-btn-kembali:hover {
+    background: #e2e8f0;
+}
+
+
+/* =========================================
+   GRID MENU AKUN
+========================================= */
+
+.pembukuan-akun-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* =========================================
+   KARTU MENU AKUN
+========================================= */
+
+.pembukuan-akun-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-height: 150px;
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+.pembukuan-akun-icon {
+    font-size: 30px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.pembukuan-akun-card h3 {
+    margin: 0 0 8px;
+
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e2945;
+}
+
+.pembukuan-akun-card p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .pembukuan-akun-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .pembukuan-akun-page {
+        padding: 10px;
+    }
+
+    .pembukuan-akun-header {
+        padding: 16px;
+    }
+
+    .pembukuan-akun-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .pembukuan-akun-card {
+        min-height: 130px;
+        padding: 18px;
+    }
+
+}
+/* =========================================
+   NAVIGASI KARTU AKUN AKTIF
+========================================= */
+
+.pembukuan-akun-card-aktif {
+    cursor: pointer;
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.pembukuan-akun-card-aktif:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    box-shadow: 0 3px 10px rgba(30, 41, 69, 0.08);
+}
+
+.pembukuan-akun-card-aktif:focus-visible {
+    outline: 2px solid #405887;
+    outline-offset: 2px;
+}

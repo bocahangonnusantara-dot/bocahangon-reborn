@@ -1,0 +1,793 @@
+/* =========================================
+   DASHBOARD AKUN MODAL
+========================================= */
+
+.pembukuan-modal-page {
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    color: #1e2945;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.pembukuan-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding: 22px;
+    margin-bottom: 16px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.pembukuan-modal-header-info {
+    flex: 1;
+    min-width: 220px;
+}
+
+.pembukuan-modal-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.pembukuan-modal-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.pembukuan-modal-header-aksi {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* =========================================
+   TOMBOL UTAMA
+========================================= */
+
+.pembukuan-modal-btn-kembali,
+.pembukuan-modal-btn-tambah,
+.pembukuan-modal-btn-cari,
+.pembukuan-modal-btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.pembukuan-modal-btn-kembali,
+.pembukuan-modal-btn-reset {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+.pembukuan-modal-btn-kembali:hover,
+.pembukuan-modal-btn-reset:hover {
+    background: #e2e8f0;
+}
+
+.pembukuan-modal-btn-tambah,
+.pembukuan-modal-btn-cari {
+    background: #405887;
+    border: 1px solid #405887;
+    color: #ffffff;
+}
+
+.pembukuan-modal-btn-tambah:not(:disabled):hover,
+.pembukuan-modal-btn-cari:not(:disabled):hover {
+    background: #30466f;
+}
+
+.pembukuan-modal-page button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   STATISTIK AKUN MODAL
+========================================= */
+
+.pembukuan-modal-statistik {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.pembukuan-modal-stat-card {
+    min-width: 0;
+    padding: 16px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 6px rgba(30, 41, 69, 0.03);
+}
+
+.pembukuan-modal-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.pembukuan-modal-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    background: #eff4fa;
+    border-radius: 8px;
+
+    font-size: 18px;
+}
+
+.pembukuan-modal-stat-nilai {
+    font-size: 23px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   PANEL DAFTAR AKUN MODAL
+========================================= */
+
+.pembukuan-modal-panel {
+    padding: 18px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.pembukuan-modal-panel-header {
+    margin-bottom: 16px;
+}
+
+.pembukuan-modal-panel-header h2 {
+    margin: 0 0 6px;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.pembukuan-modal-panel-header p {
+    margin: 0;
+
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FILTER AKUN MODAL
+========================================= */
+
+.pembukuan-modal-filter {
+    display: grid;
+
+    grid-template-columns:
+        minmax(180px, 2fr)
+        minmax(140px, 1fr)
+        minmax(140px, 1fr)
+        auto;
+
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.pembukuan-modal-filter input,
+.pembukuan-modal-filter select {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 9px 12px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+.pembukuan-modal-filter select {
+    cursor: pointer;
+}
+
+.pembukuan-modal-filter input:focus,
+.pembukuan-modal-filter select:focus {
+    outline: none;
+    border-color: #94a9c6;
+
+    box-shadow: 0 0 0 3px rgba(64, 88, 135, 0.08);
+}
+
+.pembukuan-modal-filter-aksi {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.pembukuan-modal-informasi-data {
+    margin-bottom: 12px;
+
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   TABEL AKUN MODAL
+========================================= */
+
+.pembukuan-modal-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.pembukuan-modal-table {
+    width: 100%;
+    min-width: 850px;
+
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pembukuan-modal-table thead {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.pembukuan-modal-table th {
+    padding: 12px 14px;
+
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pembukuan-modal-table tbody td {
+    padding: 14px 12px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #334155;
+    font-size: 13px;
+
+    vertical-align: middle;
+}
+
+.pembukuan-modal-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.pembukuan-modal-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+
+/* PERATAAN KOLOM */
+
+.pembukuan-modal-table th:first-child,
+.pembukuan-modal-table th:nth-child(5),
+.pembukuan-modal-table th:nth-child(6),
+.pembukuan-modal-table th:nth-child(7),
+.pembukuan-modal-table th:last-child,
+.pembukuan-modal-table td:first-child,
+.pembukuan-modal-table td:last-child,
+.pembukuan-modal-table td.pembukuan-modal-center {
+    text-align: center;
+}
+
+.pembukuan-modal-kode {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   HIERARKI AKUN INDUK DAN SUBAKUN
+========================================= */
+
+.pembukuan-modal-table tbody
+.pembukuan-modal-row-induk {
+    background: #f1f5f9;
+}
+
+.pembukuan-modal-row-induk
+.pembukuan-modal-kode,
+
+.pembukuan-modal-row-induk
+.pembukuan-modal-nama {
+    color: #1e2945;
+    font-weight: 700;
+}
+
+.pembukuan-modal-nama {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    min-width: 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.pembukuan-modal-subakun {
+    flex-shrink: 0;
+
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   JENIS AKUN POSTING DAN NONPOSTING
+========================================= */
+
+.pembukuan-modal-jenis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pembukuan-modal-jenis.jenis-posting {
+    background: #eaf1fb;
+    color: #31588d;
+}
+
+.pembukuan-modal-jenis.jenis-nonposting {
+    background: #f1ecfa;
+    color: #70539b;
+}
+
+
+/* =========================================
+   STATUS AKUN
+========================================= */
+
+.pembukuan-modal-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    padding: 4px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pembukuan-modal-status::before {
+    content: '';
+
+    width: 6px;
+    height: 6px;
+
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.pembukuan-modal-status.status-aktif {
+    background: #ecfdf3;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+.pembukuan-modal-status.status-nonaktif {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #64748b;
+}
+
+
+/* =========================================
+   TOMBOL AKSI AKUN MODAL
+========================================= */
+
+.pembukuan-modal-aksi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: nowrap;
+    gap: 5px;
+}
+
+.pembukuan-modal-btn-edit,
+.pembukuan-modal-btn-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* EDIT */
+
+.pembukuan-modal-btn-edit {
+    background: #fff4dd;
+    border-color: #f0dfb7;
+    color: #946200;
+}
+
+.pembukuan-modal-btn-edit:not(:disabled):hover {
+    background: #ffebbd;
+}
+
+
+
+/* AKTIFKAN / NONAKTIFKAN */
+
+.pembukuan-modal-btn-status {
+    min-width: 90px;
+    cursor: pointer;
+}
+
+
+/* NONAKTIFKAN */
+
+.pembukuan-modal-btn-status.modal-btn-nonaktifkan {
+    background: #fee2e2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.pembukuan-modal-btn-status.modal-btn-nonaktifkan:not(:disabled):hover {
+    background: #fecaca;
+}
+
+
+/* AKTIFKAN */
+
+.pembukuan-modal-btn-status.modal-btn-aktifkan {
+    background: #dcfce7;
+    border-color: #bbf7d0;
+    color: #15803d;
+}
+
+.pembukuan-modal-btn-status.modal-btn-aktifkan:not(:disabled):hover {
+    background: #bbf7d0;
+}
+
+
+/* TOMBOL STATUS TERKUNCI */
+
+.pembukuan-modal-btn-status:disabled {
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+
+
+/* =========================================
+   DATA KOSONG
+========================================= */
+
+.pembukuan-modal-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 180px;
+    padding: 20px;
+
+    text-align: center;
+}
+
+.pembukuan-modal-empty-icon {
+    margin-bottom: 12px;
+    font-size: 32px;
+}
+
+.pembukuan-modal-empty h3 {
+    margin: 0 0 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pembukuan-modal-empty p {
+    margin: 0;
+
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.pembukuan-modal-pagination {
+    margin-top: 16px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .pembukuan-modal-filter {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .pembukuan-modal-statistik {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .pembukuan-modal-page {
+        padding: 10px;
+    }
+
+    .pembukuan-modal-header {
+        padding: 16px;
+    }
+
+    .pembukuan-modal-statistik {
+        gap: 10px;
+    }
+
+    .pembukuan-modal-stat-card {
+        padding: 12px;
+    }
+
+    .pembukuan-modal-stat-nilai {
+        font-size: 19px;
+    }
+
+    .pembukuan-modal-filter {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pembukuan-modal-panel {
+        padding: 12px;
+    }
+
+}
+
+/* =========================================
+   POPUP PERUBAHAN STATUS AKUN MODAL
+========================================= */
+
+.pembukuan-modal-popup-status {
+    width: 540px;
+    max-width: calc(100vw - 24px);
+
+    max-height: calc(100vh - 32px);
+
+    padding: 18px 22px;
+    overflow-y: auto;
+
+    border-radius: 12px;
+}
+
+.pembukuan-modal-popup-status .swal2-title {
+    font-size: 23px;
+}
+
+.pembukuan-modal-popup-status .swal2-icon {
+    margin: 12px auto 6px;
+}
+
+.pembukuan-modal-popup-status .swal2-html-container {
+    margin: 14px 0 0;
+    padding: 0;
+
+    font-size: 13px;
+    text-align: left;
+}
+
+
+/* IDENTITAS AKUN */
+
+.modal-status-identitas {
+    display: grid;
+
+    grid-template-columns:
+        minmax(100px, 1fr)
+        minmax(0, 1.6fr);
+
+    gap: 10px 14px;
+
+    padding: 14px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.modal-status-identitas span {
+    color: #64748b;
+}
+
+.modal-status-identitas strong {
+    color: #1e293b;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* INFORMASI PERUBAHAN STATUS */
+
+.modal-status-informasi {
+    margin-top: 12px;
+    padding: 10px 12px;
+
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 6px;
+
+    color: #9a3412;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ALASAN PERUBAHAN */
+
+.modal-status-alasan {
+    margin-top: 14px;
+}
+
+.modal-status-alasan label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.modal-status-alasan label span {
+    color: #dc2626;
+}
+
+.modal-status-alasan textarea {
+    display: block;
+
+    width: 100%;
+    min-height: 80px;
+
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    background: #ffffff;
+    color: #1e293b;
+
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+
+    resize: vertical;
+}
+
+.modal-status-alasan textarea:focus {
+    outline: none;
+
+    border-color: #465780;
+
+    box-shadow:
+        0 0 0 3px rgba(70, 87, 128, 0.12);
+}
+
+
+/* TOMBOL POPUP */
+
+.pembukuan-modal-popup-status .swal2-actions {
+    margin-top: 16px;
+}
+
+.pembukuan-modal-popup-status .swal2-confirm,
+.pembukuan-modal-popup-status .swal2-cancel {
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+}

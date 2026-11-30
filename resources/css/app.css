@@ -40,3 +40,14 @@
 @import './pages/order/serah-terima-form.css';
 @import './pages/order/serah-terima-detail.css';
 @import './pages/order/serah-terima-preview.css';
+
+/* =========================================
+   PEMBUKUAN
+========================================= */
+
+@import './pages/pembukuan/dashboard.css';
+@import './pages/pembukuan/akun.css';
+@import './pages/pembukuan/aset.css';
+@import './pages/pembukuan/aset-form.css';
+@import './pages/pembukuan/modal.css';
+@import './pages/pembukuan/modal-form.css';

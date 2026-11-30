@@ -1,0 +1,1844 @@
+
+/* =========================================
+   DASHBOARD ASET PEMBUKUAN
+========================================= */
+
+.pembukuan-aset-page {
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    color: #1e2945;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.pembukuan-aset-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding: 22px;
+    margin-bottom: 16px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.pembukuan-aset-header-info {
+    flex: 1;
+    min-width: 220px;
+}
+
+.pembukuan-aset-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.pembukuan-aset-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.pembukuan-aset-header-aksi {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* =========================================
+   TOMBOL
+========================================= */
+
+.pembukuan-aset-btn-kembali,
+.pembukuan-aset-btn-tambah,
+.pembukuan-aset-btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+    padding: 10px 16px;
+
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.pembukuan-aset-btn-kembali,
+.pembukuan-aset-btn-reset {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+.pembukuan-aset-btn-kembali:hover {
+    background: #e2e8f0;
+}
+
+.pembukuan-aset-btn-tambah {
+    background: #405887;
+    border: 1px solid #405887;
+    color: #ffffff;
+}
+
+.pembukuan-aset-page button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   STATISTIK ASET
+========================================= */
+
+.pembukuan-aset-statistik {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.pembukuan-aset-stat-card {
+    min-width: 0;
+    padding: 16px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 6px rgba(30, 41, 69, 0.03);
+}
+
+.pembukuan-aset-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.pembukuan-aset-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    background: #eff4fa;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.pembukuan-aset-stat-nilai {
+    font-size: 23px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   PANEL DAFTAR ASET
+========================================= */
+
+.pembukuan-aset-panel {
+    padding: 18px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.pembukuan-aset-panel-header {
+    margin-bottom: 16px;
+}
+
+.pembukuan-aset-panel-header h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.pembukuan-aset-panel-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   FILTER
+========================================= */
+
+.pembukuan-aset-filter {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 2fr)
+        minmax(140px, 1fr)
+        minmax(140px, 1fr)
+        minmax(110px, 0.8fr)
+        auto;
+
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.pembukuan-aset-filter input,
+.pembukuan-aset-filter select {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 9px 12px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    color: #334155;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.pembukuan-aset-filter input:disabled,
+.pembukuan-aset-filter select:disabled {
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   TABEL ASET
+========================================= */
+
+.pembukuan-aset-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.pembukuan-aset-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pembukuan-aset-table thead {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.pembukuan-aset-table th {
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pembukuan-aset-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.pembukuan-aset-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.pembukuan-aset-table th:first-child,
+.pembukuan-aset-table th:last-child {
+    text-align: center;
+}
+
+.pembukuan-aset-table th:nth-child(6) {
+    text-align: right;
+}
+
+
+/* =========================================
+   DATA KOSONG
+========================================= */
+
+.pembukuan-aset-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 180px;
+    padding: 20px;
+    text-align: center;
+}
+
+.pembukuan-aset-empty-icon {
+    margin-bottom: 12px;
+    font-size: 32px;
+}
+
+.pembukuan-aset-empty h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pembukuan-aset-empty p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .pembukuan-aset-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pembukuan-aset-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .pembukuan-aset-page {
+        padding: 10px;
+    }
+
+    .pembukuan-aset-header {
+        padding: 16px;
+    }
+
+    .pembukuan-aset-statistik {
+        gap: 10px;
+    }
+
+    .pembukuan-aset-stat-card {
+        padding: 12px;
+    }
+
+    .pembukuan-aset-stat-nilai {
+        font-size: 19px;
+    }
+
+    .pembukuan-aset-filter {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pembukuan-aset-panel {
+        padding: 12px;
+    }
+
+}
+/* =========================================
+   INTEGRASI DAFTAR ASET
+========================================= */
+
+.pembukuan-aset-filter-aksi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pembukuan-aset-btn-cari {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+    padding: 10px 16px;
+
+    background: #405887;
+    border: 1px solid #405887;
+    border-radius: 8px;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pembukuan-aset-btn-cari:hover {
+    background: #30466f;
+}
+
+.pembukuan-aset-btn-reset:hover {
+    background: #e2e8f0;
+}
+
+.pembukuan-aset-filter input:not(:disabled),
+.pembukuan-aset-filter select:not(:disabled) {
+    background: #ffffff;
+    cursor: auto;
+}
+
+.pembukuan-aset-filter select:not(:disabled) {
+    cursor: pointer;
+}
+
+.pembukuan-aset-informasi-data {
+    margin-bottom: 12px;
+
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   DATA TABEL
+========================================= */
+
+.pembukuan-aset-table tbody td {
+    padding: 14px 12px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.pembukuan-aset-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.pembukuan-aset-table tbody td:first-child,
+.pembukuan-aset-table tbody td:last-child {
+    text-align: center;
+}
+
+.pembukuan-aset-table td.pembukuan-aset-nominal {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   PERUNTUKAN ASET
+========================================= */
+
+.pembukuan-aset-peruntukan {
+    display: inline-flex;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pembukuan-aset-usaha {
+    background: #eaf1fb;
+    color: #31588d;
+}
+
+.pembukuan-aset-pribadi {
+    background: #f1ecfa;
+    color: #70539b;
+}
+
+.pembukuan-aset-aksi-belum-aktif {
+    color: #94a3b8;
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.pembukuan-aset-pagination {
+    margin-top: 16px;
+}
+
+
+/* =========================================
+   RESPONSIVE FILTER
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .pembukuan-aset-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .pembukuan-aset-filter {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   TOMBOL AKSI ASET
+========================================= */
+
+.pembukuan-aset-aksi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+}
+
+
+/* STYLE DASAR TOMBOL */
+
+.pembukuan-aset-btn-detail,
+.pembukuan-aset-btn-edit,
+.pembukuan-aset-btn-hapus,
+.pembukuan-aset-btn-pelepasan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* DETAIL */
+
+.pembukuan-aset-btn-detail {
+    background: #eaf1fb;
+    border-color: #d5e2f5;
+    color: #31588d;
+}
+
+.pembukuan-aset-btn-detail:hover {
+    background: #dbe8fa;
+}
+
+
+/* EDIT */
+
+.pembukuan-aset-btn-edit {
+    background: #fff4dd;
+    border-color: #f0dfb7;
+    color: #946200;
+}
+
+.pembukuan-aset-btn-edit:not(:disabled):hover {
+    background: #ffebbd;
+}
+
+
+/* HAPUS */
+
+.pembukuan-aset-btn-hapus {
+    background: #fdeaea;
+    border-color: #f4cece;
+    color: #b42318;
+}
+
+.pembukuan-aset-btn-hapus:not(:disabled):hover {
+    background: #fbd6d6;
+}
+
+
+/* PELEPASAN */
+
+.pembukuan-aset-btn-pelepasan {
+    background: #e7f4ee;
+    border-color: #cce5d8;
+    color: #26704e;
+}
+
+.pembukuan-aset-btn-pelepasan:not(:disabled):hover {
+    background: #d4ebdf;
+}
+
+
+/* TOMBOL BELUM AKTIF */
+
+.pembukuan-aset-aksi button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   HALAMAN DETAIL ASET - MODERN
+========================================= */
+
+.pembukuan-aset-detail-page {
+    padding: 8px 16px;
+    color: #1e2945;
+}
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-panel {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 10px;
+
+    width: 100%;
+    padding: 12px;
+    margin: 0;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 18px rgba(30, 41, 69, 0.04);
+
+    box-sizing: border-box;
+}
+   
+
+/* =========================================
+   RINGKASAN ASET - HEADER NAVY
+========================================= */
+
+.pembukuan-aset-detail-ringkasan {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 16px 24px;
+
+    padding: 18px 22px;
+    margin: 0;
+
+    background: linear-gradient(
+        115deg,
+        #192b48 0%,
+        #294263 65%,
+        #385579 100%
+    );
+
+    border: 0;
+    border-radius: 12px;
+
+    color: #ffffff;
+
+    box-shadow: 0 4px 12px rgba(25, 43, 72, 0.12);
+}
+
+.pembukuan-aset-detail-ringkasan-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pembukuan-aset-detail-kode {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: #c4d3e8;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.pembukuan-aset-detail-ringkasan h2 {
+    margin: 0 0 8px;
+
+    color: #ffffff;
+
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   PERUNTUKAN DAN STATUS ASET
+========================================= */
+
+.pembukuan-aset-detail-ringkasan
+.pembukuan-aset-peruntukan {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 10px;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+
+    color: #e2ebf8;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pembukuan-aset-detail-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    margin-left: 5px;
+    padding: 4px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pembukuan-aset-detail-status::before {
+    content: '';
+
+    width: 6px;
+    height: 6px;
+
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.pembukuan-aset-detail-status.status-aktif {
+    background: rgba(74, 222, 128, 0.14);
+    color: #a7f3c5;
+}
+
+.pembukuan-aset-detail-status.status-dilepas {
+    background: rgba(255, 255, 255, 0.12);
+    color: #d1d5db;
+}
+
+
+/* =========================================
+   NILAI PEROLEHAN
+========================================= */
+
+.pembukuan-aset-detail-nilai {
+    min-width: 0;
+    text-align: right;
+}
+
+.pembukuan-aset-detail-nilai span {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: #c4d3e8;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.pembukuan-aset-detail-nilai strong {
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   TOMBOL AKSI
+========================================= */
+
+.pembukuan-aset-detail-aksi {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.pembukuan-aset-detail-ringkasan
+.pembukuan-aset-btn-kembali {
+    min-height: 36px;
+
+    padding: 8px 13px;
+
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.pembukuan-aset-detail-ringkasan
+.pembukuan-aset-btn-kembali:hover {
+    background: rgba(255, 255, 255, 0.20);
+    border-color: rgba(255, 255, 255, 0.50);
+}
+
+
+/* =========================================
+   PANEL INFORMASI ASET
+========================================= */
+
+/* IDENTITAS ASET */
+
+.pembukuan-aset-detail-panel
+> .pembukuan-aset-detail-section:nth-of-type(1) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+
+
+/* DATA PEROLEHAN */
+
+.pembukuan-aset-detail-panel
+> .pembukuan-aset-detail-section:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+
+/* INFORMASI TAMBAHAN */
+
+.pembukuan-aset-detail-panel
+> .pembukuan-aset-detail-section:nth-of-type(3) {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+
+/* INFORMASI PENCATATAN */
+
+.pembukuan-aset-detail-panel
+> .pembukuan-aset-detail-section:nth-of-type(4) {
+    grid-column: 1;
+    grid-row: 4;
+}
+
+
+/* =========================================
+   JUDUL DAN IKON BAGIAN
+========================================= */
+
+.pembukuan-aset-detail-section h2 {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin: 0 0 10px;
+    padding: 0 0 8px;
+
+    border-bottom: 1px solid #edf0f5;
+
+    color: #243957;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.pembukuan-aset-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    background: #edf2f9;
+    border-radius: 7px;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   GRID RINCIAN DATA
+========================================= */
+
+.pembukuan-aset-detail-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 8px 10px;
+}
+
+
+/* IDENTITAS ASET - TIGA KOLOM */
+
+.pembukuan-aset-detail-section:nth-of-type(1)
+.pembukuan-aset-detail-grid {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 8px 10px;
+}
+
+
+/* DATA PEROLEHAN,
+   INFORMASI TAMBAHAN DAN PENCATATAN */
+
+.pembukuan-aset-detail-section:nth-of-type(2)
+.pembukuan-aset-detail-grid,
+
+.pembukuan-aset-detail-section:nth-of-type(3)
+.pembukuan-aset-detail-grid,
+
+.pembukuan-aset-detail-section:nth-of-type(4)
+.pembukuan-aset-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 0;
+}
+
+/* =========================================
+   LABEL DAN NILAI DATA
+========================================= */
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-field {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    gap: 4px;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 7px 10px;
+    margin: 0;
+
+    background: #f8fafc;
+    border: 1px solid #eef2f6;
+    border-radius: 7px;
+
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-field > span {
+    display: block;
+
+    width: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    text-align: left;
+}
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-field > div {
+    display: block;
+
+    width: 100%;
+    min-height: 0;
+
+    padding: 0;
+    margin: 0;
+
+    color: #1e2945;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   RIWAYAT AKTIVITAS - TIMELINE
+========================================= */
+
+.pembukuan-aset-detail-section-riwayat {
+    grid-column: 2;
+    grid-row: 4;
+}
+.pembukuan-aset-detail-riwayat {
+    display: flex;
+    flex-direction: column;
+
+    max-height: 150px;
+
+    padding: 0 4px;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.pembukuan-aset-riwayat-item {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 6px 0 12px;
+}
+
+.pembukuan-aset-riwayat-item:not(:last-child)::before {
+    content: '';
+
+    position: absolute;
+
+    top: 36px;
+    bottom: 0;
+    left: 15px;
+
+    width: 2px;
+
+    background: #dbe5f1;
+}
+
+.pembukuan-aset-riwayat-item:last-child {
+    padding-bottom: 0;
+}
+
+.pembukuan-aset-riwayat-icon {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    background: #eaf1fb;
+    border: 1px solid #dce6f3;
+    border-radius: 50%;
+
+    font-size: 15px;
+
+    box-sizing: border-box;
+}
+
+.pembukuan-aset-riwayat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pembukuan-aset-riwayat-info h3 {
+    margin: 0 0 3px;
+
+    color: #243957;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.pembukuan-aset-riwayat-info p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.pembukuan-aset-riwayat-alasan {
+    margin-top: 6px;
+    padding: 7px 10px;
+
+    background: #f8fafc;
+    border-left: 3px solid #94a9c6;
+    border-radius: 4px;
+
+    color: #475569;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.pembukuan-aset-detail-riwayat
+.pembukuan-aset-empty {
+    min-height: 0;
+    padding: 8px;
+}
+
+
+/* =========================================
+   CATATAN NILAI ASET
+========================================= */
+
+.pembukuan-aset-detail-catatan {
+    grid-column: 1 / -1;
+    grid-row: 5;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    padding: 8px 10px;
+    margin: 0;
+
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+
+    color: #64748b;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.pembukuan-aset-detail-catatan::before {
+    content: 'ⓘ';
+
+    flex-shrink: 0;
+
+    color: #45638c;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+
+/* =========================================
+   DETAIL ASET - COMPACT FINAL
+========================================= */
+
+.pembukuan-aset-detail-page .pembukuan-aset-detail-ringkasan {
+    padding: 10px 16px;
+    gap: 8px 18px;
+    border-radius: 9px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-kode {
+    margin: 0 0 2px;
+    line-height: 1.2;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-ringkasan h2 {
+    font-size: 20px;
+    line-height: 1.2;
+    margin: 0 0 4px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-ringkasan .pembukuan-aset-peruntukan,
+.pembukuan-aset-detail-page .pembukuan-aset-detail-status {
+    padding: 2px 8px;
+    line-height: 1.3;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-nilai strong {
+    font-size: 22px;
+    line-height: 1.2;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-ringkasan .pembukuan-aset-btn-kembali {
+    min-height: 30px;
+    padding: 5px 10px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-panel {
+    gap: 8px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-section {
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-section h2 {
+    margin: 0 0 6px;
+    padding: 0 0 5px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-section-icon {
+    width: 24px;
+    height: 24px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-field {
+    padding: 5px 8px;
+    gap: 2px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-section:nth-of-type(1) .pembukuan-aset-detail-grid {
+    gap: 6px 8px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-section:nth-of-type(n+2) .pembukuan-aset-detail-field {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 8px;
+    padding: 5px 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #edf0f5;
+    border-radius: 0;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-section:nth-of-type(n+2) .pembukuan-aset-detail-field:last-child {
+    border-bottom: 0;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-section:nth-of-type(n+2) .pembukuan-aset-detail-field > div {
+    text-align: right;
+    font-size: 12px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-riwayat {
+    max-height: 110px;
+}
+.pembukuan-aset-detail-page .pembukuan-aset-detail-catatan {
+    padding: 5px 8px;
+}
+
+/* =========================================
+   RESPONSIVE DETAIL ASET
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .pembukuan-aset-detail-ringkasan {
+        gap: 12px 18px;
+    }
+
+    .pembukuan-aset-detail-nilai strong {
+        font-size: 23px;
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .pembukuan-aset-detail-page
+    .pembukuan-aset-detail-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pembukuan-aset-detail-panel
+    > .pembukuan-aset-detail-section:nth-of-type(n) {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    .pembukuan-aset-detail-section:nth-of-type(1)
+    .pembukuan-aset-detail-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .pembukuan-aset-detail-catatan {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        order: 1;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .pembukuan-aset-detail-page {
+        padding: 8px;
+    }
+
+    .pembukuan-aset-detail-page
+    .pembukuan-aset-detail-panel {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .pembukuan-aset-detail-page
+    .pembukuan-aset-detail-ringkasan {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 14px;
+    }
+
+    .pembukuan-aset-detail-ringkasan h2 {
+        font-size: 20px;
+    }
+
+    .pembukuan-aset-detail-nilai {
+        text-align: left;
+    }
+
+    .pembukuan-aset-detail-nilai strong {
+        font-size: 23px;
+    }
+
+    .pembukuan-aset-detail-section:nth-of-type(1)
+    .pembukuan-aset-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 640px) {
+    .pembukuan-aset-detail-page .pembukuan-aset-detail-ringkasan {
+        padding: 12px;
+    }
+    .pembukuan-aset-detail-page .pembukuan-aset-detail-section:nth-of-type(n+2) .pembukuan-aset-detail-field {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+    }
+    .pembukuan-aset-detail-page .pembukuan-aset-detail-section:nth-of-type(n+2) .pembukuan-aset-detail-field > div {
+        text-align: left;
+    }
+}
+/* =========================================
+   FINALISASI HEADER DETAIL ASET
+========================================= */
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-nilai {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+
+    gap: 4px;
+    text-align: right;
+}
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-nilai > span {
+    margin: 0;
+    font-size: 13px;
+}
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-nilai > strong {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-nilai
+.pembukuan-aset-btn-kembali {
+    display: inline-flex;
+
+    min-height: 0;
+    padding: 0;
+    margin: 2px 0 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    text-decoration: none;
+}
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-nilai
+.pembukuan-aset-btn-kembali:hover {
+    background: transparent;
+    color: #dbeafe;
+    text-decoration: underline;
+}
+/* =========================================
+   TOTAL NILAI ASET NONKAS
+========================================= */
+
+.pembukuan-aset-page table tfoot
+.pembukuan-aset-total-row td {
+    background: #202636;
+    color: #ffffff;
+    padding: 14px 16px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pembukuan-aset-page table tfoot
+.pembukuan-aset-total-label {
+    text-align: right;
+    letter-spacing: 0.3px;
+}
+
+.pembukuan-aset-page table tfoot
+.pembukuan-aset-total-nilai {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+/* =========================================
+   POPUP KONFIRMASI HAPUS ASET
+========================================= */
+
+.pembukuan-aset-popup-hapus {
+    border-radius: 14px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+}
+
+.pembukuan-aset-popup-hapus .swal2-title {
+    font-size: 23px;
+    color: #1e293b;
+}
+
+.pembukuan-aset-popup-hapus .swal2-html-container {
+    margin-top: 12px;
+}
+
+.aset-hapus-identitas {
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.aset-hapus-identitas > div {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 12px;
+    padding: 7px 0;
+    font-size: 13px;
+    align-items: start;
+}
+
+.aset-hapus-identitas > div + div {
+    border-top: 1px solid #e2e8f0;
+}
+
+.aset-hapus-identitas span {
+    color: #64748b;
+}
+
+.aset-hapus-identitas strong {
+    color: #1e293b;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.aset-hapus-peringatan {
+    margin-top: 14px;
+    padding: 12px 15px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-left: 4px solid #ea580c;
+    border-radius: 7px;
+    color: #9a3412;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.pembukuan-aset-popup-hapus .swal2-input-label {
+    justify-content: flex-start;
+    margin: 16px 24px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.pembukuan-aset-popup-hapus .swal2-textarea {
+    margin: 8px 24px 0;
+    min-height: 85px;
+    font-size: 13px;
+    border-radius: 7px;
+    resize: vertical;
+}
+
+.pembukuan-aset-popup-hapus .swal2-actions {
+    margin-top: 18px;
+}
+
+.pembukuan-aset-popup-hapus .swal2-styled {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pembukuan-aset-btn-hapus:not(:disabled) {
+    cursor: pointer;
+    opacity: 1;
+}
+
+.pembukuan-aset-btn-hapus:not(:disabled):hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+/* =========================================
+   STATUS PADA DAFTAR ASET
+========================================= */
+
+.pembukuan-aset-kolom-status {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.pembukuan-aset-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 4px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pembukuan-aset-status::before {
+    content: '';
+
+    width: 6px;
+    height: 6px;
+
+    background: currentColor;
+    border-radius: 50%;
+}
+
+
+/* STATUS AKTIF */
+
+.pembukuan-aset-status.status-aktif {
+    background: #ecfdf3;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+
+/* STATUS DILEPAS */
+
+.pembukuan-aset-status.status-dilepas {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #64748b;
+}
+/* =========================================
+   POPUP PELEPASAN ASET
+========================================= */
+
+.pembukuan-aset-popup-pelepasan {
+    border-radius: 14px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+}
+
+.pembukuan-aset-popup-pelepasan .swal2-title {
+    font-size: 23px;
+    color: #1e293b;
+}
+
+.pembukuan-aset-popup-pelepasan .swal2-html-container {
+    margin-top: 12px;
+}
+
+
+/* IDENTITAS ASET */
+
+.aset-pelepasan-identitas {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    text-align: left;
+}
+
+.aset-pelepasan-identitas-row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+
+    gap: 12px;
+    padding: 7px 0;
+
+    font-size: 13px;
+    align-items: start;
+}
+
+.aset-pelepasan-identitas-row + 
+.aset-pelepasan-identitas-row {
+    border-top: 1px solid #e2e8f0;
+}
+
+.aset-pelepasan-identitas-row span {
+    color: #64748b;
+}
+
+.aset-pelepasan-identitas-row strong {
+    color: #1e293b;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+
+/* FORMULIR PELEPASAN */
+
+.aset-pelepasan-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+    text-align: left;
+}
+
+.aset-pelepasan-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+    min-width: 0;
+}
+
+.aset-pelepasan-field[hidden] {
+    display: none !important;
+}
+
+.aset-pelepasan-field:last-child {
+    grid-column: 1 / -1;
+}
+
+.aset-pelepasan-field label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.aset-pelepasan-field input,
+.aset-pelepasan-field select,
+.aset-pelepasan-field textarea {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.aset-pelepasan-field textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.aset-pelepasan-field input:focus,
+.aset-pelepasan-field select:focus,
+.aset-pelepasan-field textarea:focus {
+    outline: none;
+    border-color: #86a99a;
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.08);
+}
+
+
+/* INFORMASI PELEPASAN */
+
+.aset-pelepasan-informasi {
+    margin-top: 14px;
+    padding: 12px 15px;
+
+    background: #f0fdf4;
+
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #16a34a;
+    border-radius: 7px;
+
+    color: #166534;
+    font-size: 13px;
+    line-height: 1.5;
+
+    text-align: left;
+}
+
+
+/* TOMBOL KONFIRMASI */
+
+.pembukuan-aset-popup-pelepasan .swal2-actions {
+    margin-top: 18px;
+}
+
+.pembukuan-aset-popup-pelepasan .swal2-styled {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* TOMBOL PELEPASAN PADA TABEL */
+
+.pembukuan-aset-btn-pelepasan:not(:disabled) {
+    cursor: pointer;
+    opacity: 1;
+}
+
+.pembukuan-aset-btn-pelepasan:not(:disabled):hover {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+
+    .aset-pelepasan-form {
+        grid-template-columns: 1fr;
+    }
+
+    .aset-pelepasan-identitas-row {
+        grid-template-columns: 110px minmax(0, 1fr);
+    }
+
+}
+/* =========================================
+   DETAIL INFORMASI PELEPASAN ASET
+========================================= */
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-section-pelepasan {
+    grid-column: 1 / -1;
+}
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-section-pelepasan
+.pembukuan-aset-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.pembukuan-aset-detail-page
+.pembukuan-aset-detail-section-pelepasan
+.pembukuan-aset-detail-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+
+    padding: 10px 12px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+}
+
+.pembukuan-aset-detail-section-pelepasan
+.pembukuan-aset-detail-field > div {
+    width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.pembukuan-aset-pelepasan-alasan {
+    grid-column: 1 / -1;
+}
+
+.pembukuan-aset-pelepasan-alasan > div {
+    white-space: pre-wrap;
+}
+
+.pembukuan-aset-pelepasan-catatan {
+    margin-top: 12px;
+    padding: 10px 14px;
+
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #64748b;
+    border-radius: 7px;
+
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+
+    .pembukuan-aset-detail-page
+    .pembukuan-aset-detail-section-pelepasan
+    .pembukuan-aset-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

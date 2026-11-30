@@ -1,0 +1,196 @@
+/* =========================================
+   FORM TAMBAH DAN EDIT ASET
+========================================= */
+
+.pembukuan-aset-form-page {
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    color: #1e2945;
+}
+
+
+/* =========================================
+   PANEL FORMULIR
+========================================= */
+
+.aset-form-panel {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.aset-form-panel h2 {
+    margin: 22px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.aset-form-panel h2:first-child {
+    margin-top: 0;
+}
+
+
+/* =========================================
+   GRID FORMULIR
+========================================= */
+
+.aset-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+.aset-form-grid-tiga {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.aset-form-full {
+    grid-column: 1 / -1;
+}
+
+.aset-form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+.aset-form-field > label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+
+/* =========================================
+   INPUT FORMULIR
+========================================= */
+
+.aset-form-field input:not([type="radio"]),
+.aset-form-field select,
+.aset-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #334155;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.aset-form-field input:focus,
+.aset-form-field select:focus,
+.aset-form-field textarea:focus {
+    border-color: #405887;
+    box-shadow: 0 0 0 3px rgba(64, 88, 135, 0.08);
+}
+
+.aset-form-field input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.aset-form-field textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+
+/* =========================================
+   RADIO PERUNTUKAN
+========================================= */
+
+.aset-form-radio {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    min-height: 32px;
+}
+
+.aset-form-radio label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.aset-form-radio input {
+    accent-color: #405887;
+}
+
+
+/* =========================================
+   CATATAN
+========================================= */
+
+.aset-form-catatan {
+    margin-top: 18px;
+    padding: 12px 14px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.aset-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.aset-form-footer button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .aset-form-grid-tiga {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .pembukuan-aset-form-page {
+        padding: 10px;
+    }
+
+    .aset-form-panel {
+        padding: 16px;
+    }
+
+    .aset-form-grid,
+    .aset-form-grid-tiga {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
