@@ -21,6 +21,7 @@ use App\Http\Controllers\MasterDokumenController;
 use App\Http\Controllers\PembukuanAsetController;
 use App\Http\Controllers\PembukuanAkunModalController;
 use App\Http\Controllers\PembukuanAkunPemasukanController;
+use App\Http\Controllers\PembukuanAkunPengeluaranController;
 
 // AUTENTIKASI
 
@@ -1665,6 +1666,62 @@ Route::prefix('pembukuan/akun/pemasukan')
             '/{akunId}/status',
             [PembukuanAkunPemasukanController::class, 'ubahStatus']
         )->whereNumber('akunId')->name('.status');
+      
+    });
+    // ==========================================
+// PEMBUKUAN - AKUN PENGELUARAN
+// ==========================================
+
+Route::prefix('pembukuan/akun/pengeluaran')
+    ->name('pembukuan.akun.pengeluaran')
+    ->group(function () {
+
+        // DAFTAR AKUN PENGELUARAN
+
+        Route::get(
+            '/',
+            [PembukuanAkunPengeluaranController::class, 'index']
+        )->name('');
+
+
+        // FORM TAMBAH AKUN PENGELUARAN
+
+        Route::get(
+            '/tambah',
+            [PembukuanAkunPengeluaranController::class, 'create']
+        )->name('.create');
+
+
+        // SIMPAN AKUN PENGELUARAN
+
+        Route::post(
+            '/',
+            [PembukuanAkunPengeluaranController::class, 'store']
+        )->name('.store');
+        // FORM EDIT AKUN PENGELUARAN
+
+        Route::get(
+            '/{akunId}/edit',
+            [PembukuanAkunPengeluaranController::class, 'edit']
+        )->whereNumber('akunId')
+         ->name('.edit');
+
+
+        // SIMPAN PERUBAHAN AKUN PENGELUARAN
+
+        Route::put(
+            '/{akunId}',
+            [PembukuanAkunPengeluaranController::class, 'update']
+        )->whereNumber('akunId')
+         ->name('.update');
+         
+         Route::patch(
+    '/{akunId}/status',
+    [PembukuanAkunPengeluaranController::class, 'ubahStatus']
+)
+    ->whereNumber('akunId')
+    ->name('.status');
+
     });
 
     // MASTER WILAYAH INDONESIA

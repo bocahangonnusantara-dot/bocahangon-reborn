@@ -1,0 +1,684 @@
+﻿
+/* =========================================
+   FORM TAMBAH DAN EDIT AKUN PENGELUARAN
+========================================= */
+
+.pembukuan-pengeluaran-form-page {
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    color: #1e2945;
+}
+
+
+/* =========================================
+   PANEL FORMULIR
+========================================= */
+
+.pengeluaran-form-panel {
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.pengeluaran-form-panel h2 {
+    margin: 22px 0 16px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pengeluaran-form-panel h2:first-child {
+    margin-top: 0;
+}
+
+
+/* =========================================
+   GRID FORMULIR
+========================================= */
+
+.pengeluaran-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px 20px;
+}
+
+.pengeluaran-form-full {
+    grid-column: 1 / -1;
+}
+
+.pengeluaran-form-field {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 7px;
+}
+
+.pengeluaran-form-field > label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+
+/* =========================================
+   INPUT FORMULIR
+========================================= */
+
+.pengeluaran-form-field input:not([type="radio"]),
+.pengeluaran-form-field select,
+.pengeluaran-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: #334155;
+
+    box-sizing: border-box;
+    outline: none;
+}
+
+.pengeluaran-form-field input:focus,
+.pengeluaran-form-field select:focus,
+.pengeluaran-form-field textarea:focus {
+    border-color: #405887;
+
+    box-shadow:
+        0 0 0 3px rgba(64, 88, 135, 0.08);
+}
+
+.pengeluaran-form-field input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.pengeluaran-form-field textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+
+/* =========================================
+   RADIO BUTTON
+========================================= */
+
+.pengeluaran-form-radio {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 24px;
+    min-height: 32px;
+}
+
+.pengeluaran-form-radio label {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.pengeluaran-form-radio input {
+    accent-color: #405887;
+}
+
+
+/* =========================================
+   PESAN VALIDASI
+========================================= */
+
+.pengeluaran-form-error {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #b91c1c;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   PANDUAN JENIS AKUN
+========================================= */
+
+.pengeluaran-form-panduan {
+    margin-top: 18px;
+    padding: 12px 14px;
+
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+
+    font-size: 12px;
+    color: #31588d;
+
+    line-height: 1.7;
+}
+
+.pengeluaran-form-panduan p {
+    margin: 0;
+}
+
+.pengeluaran-form-panduan p + p {
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   CATATAN
+========================================= */
+
+.pengeluaran-form-catatan {
+    margin-top: 12px;
+    padding: 12px 14px;
+
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    font-size: 12px;
+    color: #64748b;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FOOTER FORMULIR
+========================================= */
+
+.pengeluaran-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 18px;
+    padding-top: 16px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.pengeluaran-form-footer button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   NOTIFIKASI BERHASIL
+========================================= */
+
+.pembukuan-pengeluaran-notifikasi-sukses {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+    color: #166534;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 640px) {
+
+    .pembukuan-pengeluaran-form-page {
+        padding: 10px;
+    }
+
+    .pengeluaran-form-panel {
+        padding: 16px;
+    }
+
+    .pengeluaran-form-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .pengeluaran-form-footer {
+        flex-wrap: wrap;
+    }
+
+}
+/* =========================================
+   FORM EDIT AKUN PENGELUARAN
+========================================= */
+
+.pengeluaran-form-peringatan {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    font-size: 13px;
+    color: #b91c1c;
+    line-height: 1.6;
+}
+
+.pengeluaran-form-peringatan p {
+    margin: 0;
+}
+
+.pengeluaran-form-peringatan p + p {
+    margin-top: 5px;
+}
+
+.pengeluaran-form-keterangan {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.pengeluaran-form-radio input:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   PANEL RIWAYAT AKTIVITAS
+========================================= */
+
+.pengeluaran-riwayat-panel {
+    margin-top: 20px;
+}
+
+.pengeluaran-riwayat-item {
+    padding: 14px;
+    margin-bottom: 12px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.pengeluaran-riwayat-item:last-child {
+    margin-bottom: 0;
+}
+
+.pengeluaran-riwayat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    font-size: 13px;
+    color: #1e2945;
+}
+
+.pengeluaran-riwayat-header span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.pengeluaran-riwayat-pengguna {
+    margin-top: 6px;
+
+    font-size: 12px;
+    color: #64748b;
+}
+
+.pengeluaran-riwayat-alasan {
+    margin-top: 10px;
+
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.pengeluaran-riwayat-kosong {
+    padding: 22px;
+
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+}
+
+
+/* =========================================
+   RINCIAN PERUBAHAN
+========================================= */
+
+.pengeluaran-riwayat-detail {
+    margin-top: 12px;
+}
+
+.pengeluaran-riwayat-detail summary {
+    font-size: 12px;
+    font-weight: 600;
+    color: #405887;
+
+    cursor: pointer;
+}
+
+.pengeluaran-riwayat-table-wrapper {
+    margin-top: 12px;
+    overflow-x: auto;
+}
+
+.pengeluaran-riwayat-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    font-size: 12px;
+}
+
+.pengeluaran-riwayat-table th {
+    padding: 10px 12px;
+
+    background: #e2e8f0;
+
+    color: #334155;
+    font-weight: 600;
+    text-align: left;
+}
+
+.pengeluaran-riwayat-table td {
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #334155;
+    vertical-align: top;
+
+    overflow-wrap: anywhere;
+}
+
+.pengeluaran-riwayat-table td:nth-child(2) {
+    color: #991b1b;
+}
+
+.pengeluaran-riwayat-table td:nth-child(3) {
+    color: #166534;
+}
+
+/* =========================================
+   LAYOUT RINGKAS EDIT AKUN PENGELUARAN
+========================================= */
+
+.pengeluaran-edit-page {
+    padding: 8px;
+}
+
+
+/* HEADER */
+
+.pengeluaran-edit-page .pembukuan-pengeluaran-header {
+    padding: 16px 20px;
+    margin-bottom: 14px;
+}
+
+.pengeluaran-edit-page .pembukuan-pengeluaran-header-info h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+}
+
+.pengeluaran-edit-page .pembukuan-pengeluaran-header-info p {
+    margin: 0;
+}
+
+
+/* LAYOUT DUA KOLOM */
+
+.pengeluaran-edit-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 3fr)
+        minmax(0, 2fr);
+
+    gap: 16px;
+    align-items: start;
+}
+
+.pengeluaran-edit-layout > form {
+    min-width: 0;
+    margin: 0;
+}
+
+
+/* PANEL FORMULIR */
+
+.pengeluaran-edit-page .pengeluaran-form-panel {
+    padding: 16px;
+    min-width: 0;
+}
+
+.pengeluaran-edit-page .pengeluaran-form-panel h2 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+}
+
+
+/* JARAK ANTARFIELD */
+
+.pengeluaran-edit-page .pengeluaran-form-grid {
+    gap: 10px 14px;
+}
+
+.pengeluaran-edit-page .pengeluaran-form-field {
+    gap: 5px;
+}
+
+
+/* INPUT FORMULIR */
+
+.pengeluaran-edit-page .pengeluaran-form-field input:not([type="radio"]),
+.pengeluaran-edit-page .pengeluaran-form-field select {
+    min-height: 36px;
+    padding: 7px 10px;
+}
+
+.pengeluaran-edit-page .pengeluaran-form-field textarea {
+    height: 58px;
+    min-height: 58px;
+    padding: 8px 10px;
+    resize: vertical;
+}
+
+
+/* RADIO BUTTON */
+
+.pengeluaran-edit-page .pengeluaran-form-radio {
+    gap: 14px;
+    min-height: 28px;
+}
+
+
+/* CATATAN */
+
+.pengeluaran-edit-page .pengeluaran-form-catatan {
+    margin-top: 10px;
+    padding: 8px 10px;
+    line-height: 1.5;
+}
+
+
+/* TOMBOL FORMULIR */
+
+.pengeluaran-edit-page .pengeluaran-form-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+}
+
+
+/* PANEL RIWAYAT AKTIVITAS */
+
+.pengeluaran-edit-page .pengeluaran-riwayat-panel {
+    margin-top: 0;
+    max-height: 520px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.pengeluaran-edit-page .pengeluaran-riwayat-item {
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.pengeluaran-edit-page .pengeluaran-riwayat-header {
+    gap: 6px;
+}
+
+.pengeluaran-edit-page .pengeluaran-riwayat-table th,
+.pengeluaran-edit-page .pengeluaran-riwayat-table td {
+    padding: 8px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .pengeluaran-edit-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pengeluaran-edit-page .pengeluaran-riwayat-panel {
+        max-height: 400px;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .pengeluaran-edit-page .pengeluaran-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pengeluaran-edit-page .pembukuan-pengeluaran-header {
+        padding: 14px;
+    }
+
+    .pengeluaran-edit-page .pengeluaran-form-panel {
+        padding: 14px;
+    }
+
+}
+
+/* =========================================
+   PENYEMPURNAAN LAYOUT EDIT AKUN PENGELUARAN
+========================================= */
+
+.pengeluaran-edit-layout {
+    align-items: stretch;
+}
+
+
+/* KOLOM KANAN */
+
+.pengeluaran-edit-kanan {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 12px;
+}
+
+
+/* IDENTITAS AKUN */
+
+.pengeluaran-edit-layout > .pengeluaran-form-panel {
+    min-width: 0;
+}
+
+
+/* KETERANGAN AKUN */
+
+.pengeluaran-edit-page #pemasukanEditKeterangan {
+    height: 90px;
+    min-height: 90px;
+}
+
+
+/* ALASAN PERUBAHAN */
+
+.pengeluaran-edit-page #pemasukanEditAlasan {
+    height: 70px;
+    min-height: 70px;
+}
+
+
+/* RIWAYAT AKTIVITAS */
+
+.pengeluaran-edit-kanan .pengeluaran-riwayat-panel {
+    flex: 1;
+
+    margin: 0;
+    min-height: 120px;
+    max-height: 220px;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.pengeluaran-edit-kanan .pengeluaran-riwayat-kosong {
+    padding: 16px;
+}
+
+
+/* TOMBOL BATAL DAN SIMPAN */
+
+.pengeluaran-edit-kanan .pengeluaran-form-footer {
+    margin-top: auto;
+    padding: 0;
+
+    border-top: none;
+}
+
+.pengeluaran-edit-kanan .pengeluaran-form-footer a,
+.pengeluaran-edit-kanan .pengeluaran-form-footer button {
+    min-height: 38px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .pengeluaran-edit-kanan .pengeluaran-riwayat-panel {
+        max-height: 350px;
+    }
+
+}
+

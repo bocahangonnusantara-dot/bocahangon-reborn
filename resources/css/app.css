@@ -53,3 +53,5 @@
 @import './pages/pembukuan/modal-form.css';
 @import './pages/pembukuan/pemasukan.css';
 @import './pages/pembukuan/pemasukan-form.css';
+@import "./pages/pembukuan/pengeluaran.css";
+@import "./pages/pembukuan/pengeluaran-form.css";

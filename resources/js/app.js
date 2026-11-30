@@ -65,6 +65,8 @@ import './pages/pembukuan/modal-form.js';
 import './pages/pembukuan/modal-status.js';
 import './pages/pembukuan/pemasukan-form.js';
 import './pages/pembukuan/pemasukan-status.js';
+import './pages/pembukuan/pengeluaran-form.js';
+import './pages/pembukuan/pengeluaran-status.js';
 
 
 

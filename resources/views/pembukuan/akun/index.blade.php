@@ -62,11 +62,12 @@
     'route' => 'pembukuan.akun.pemasukan',
 ],
             [
-                'nama' => 'Akun Pengeluaran',
-                'icon' => '📉',
-                'deskripsi' => 'Pengelolaan akun biaya dan beban kantor.',
-                'slug' => 'pengeluaran',
-            ],
+    'nama' => 'Akun Pengeluaran',
+    'icon' => '📉',
+    'deskripsi' => 'Pengelolaan akun biaya dan beban kantor.',
+    'slug' => 'pengeluaran',
+    'route' => 'pembukuan.akun.pengeluaran',
+],
             [
                 'nama' => 'Akun Hutang',
                 'icon' => '📤',
