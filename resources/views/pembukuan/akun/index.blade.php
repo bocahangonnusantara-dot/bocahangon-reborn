@@ -75,12 +75,13 @@
     'slug' => 'hutang',
     'route' => 'pembukuan.akun.hutang',
 ],
-            [
-                'nama' => 'Akun Piutang',
-                'icon' => '📥',
-                'deskripsi' => 'Pengelolaan akun tagihan kantor.',
-                'slug' => 'piutang',
-            ],
+           [
+    'nama' => 'Akun Piutang',
+    'icon' => '📥',
+    'deskripsi' => 'Pengelolaan akun tagihan kantor.',
+    'slug' => 'piutang',
+    'route' => 'pembukuan.akun.piutang',
+],
         ];
 
     @endphp

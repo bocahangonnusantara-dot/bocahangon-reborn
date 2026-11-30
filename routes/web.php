@@ -23,6 +23,7 @@ use App\Http\Controllers\PembukuanAkunModalController;
 use App\Http\Controllers\PembukuanAkunPemasukanController;
 use App\Http\Controllers\PembukuanAkunPengeluaranController;
 use App\Http\Controllers\PembukuanAkunHutangController;
+use App\Http\Controllers\PembukuanAkunPiutangController;
 
 // AUTENTIKASI
 
@@ -1788,6 +1789,66 @@ Route::prefix('pembukuan/akun/hutang')
             ->name('.status');
 
     });
+
+// ==========================================
+// PEMBUKUAN - AKUN PIUTANG
+// ==========================================
+
+Route::prefix('pembukuan/akun/piutang')
+    ->name('pembukuan.akun.piutang')
+    ->group(function () {
+
+        // DAFTAR AKUN PIUTANG
+
+        Route::get(
+            '/',
+            [PembukuanAkunPiutangController::class, 'index']
+        )->name('');
+
+
+        // FORM TAMBAH AKUN PIUTANG
+
+        Route::get(
+            '/tambah',
+            [PembukuanAkunPiutangController::class, 'create']
+        )->name('.create');
+
+
+        // SIMPAN AKUN PIUTANG
+
+        Route::post(
+            '/',
+            [PembukuanAkunPiutangController::class, 'store']
+        )->name('.store');
+        // FORM EDIT AKUN PIUTANG
+
+        Route::get(
+            '/{akunId}/edit',
+            [PembukuanAkunPiutangController::class, 'edit']
+        )
+            ->whereNumber('akunId')
+            ->name('.edit');
+
+
+        // SIMPAN PERUBAHAN AKUN PIUTANG
+
+        Route::put(
+            '/{akunId}',
+            [PembukuanAkunPiutangController::class, 'update']
+        )
+            ->whereNumber('akunId')
+            ->name('.update');
+                    // UBAH STATUS AKUN PIUTANG
+
+        Route::patch(
+            '/{akunId}/status',
+            [PembukuanAkunPiutangController::class, 'ubahStatus']
+        )
+            ->whereNumber('akunId')
+            ->name('.status');
+    });
+
+
 
 
     // MASTER WILAYAH INDONESIA
