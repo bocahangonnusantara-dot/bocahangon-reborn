@@ -1,0 +1,683 @@
+﻿/* =========================================
+   FORM TAMBAH DAN EDIT AKUN PEMASUKAN
+========================================= */
+
+.pembukuan-pemasukan-form-page {
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    color: #1e2945;
+}
+
+
+/* =========================================
+   PANEL FORMULIR
+========================================= */
+
+.pemasukan-form-panel {
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.pemasukan-form-panel h2 {
+    margin: 22px 0 16px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pemasukan-form-panel h2:first-child {
+    margin-top: 0;
+}
+
+
+/* =========================================
+   GRID FORMULIR
+========================================= */
+
+.pemasukan-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px 20px;
+}
+
+.pemasukan-form-full {
+    grid-column: 1 / -1;
+}
+
+.pemasukan-form-field {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 7px;
+}
+
+.pemasukan-form-field > label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+
+/* =========================================
+   INPUT FORMULIR
+========================================= */
+
+.pemasukan-form-field input:not([type="radio"]),
+.pemasukan-form-field select,
+.pemasukan-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: #334155;
+
+    box-sizing: border-box;
+    outline: none;
+}
+
+.pemasukan-form-field input:focus,
+.pemasukan-form-field select:focus,
+.pemasukan-form-field textarea:focus {
+    border-color: #405887;
+
+    box-shadow:
+        0 0 0 3px rgba(64, 88, 135, 0.08);
+}
+
+.pemasukan-form-field input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.pemasukan-form-field textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+
+/* =========================================
+   RADIO BUTTON
+========================================= */
+
+.pemasukan-form-radio {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 24px;
+    min-height: 32px;
+}
+
+.pemasukan-form-radio label {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.pemasukan-form-radio input {
+    accent-color: #405887;
+}
+
+
+/* =========================================
+   PESAN VALIDASI
+========================================= */
+
+.pemasukan-form-error {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #b91c1c;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   PANDUAN JENIS AKUN
+========================================= */
+
+.pemasukan-form-panduan {
+    margin-top: 18px;
+    padding: 12px 14px;
+
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+
+    font-size: 12px;
+    color: #31588d;
+
+    line-height: 1.7;
+}
+
+.pemasukan-form-panduan p {
+    margin: 0;
+}
+
+.pemasukan-form-panduan p + p {
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   CATATAN
+========================================= */
+
+.pemasukan-form-catatan {
+    margin-top: 12px;
+    padding: 12px 14px;
+
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    font-size: 12px;
+    color: #64748b;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FOOTER FORMULIR
+========================================= */
+
+.pemasukan-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 18px;
+    padding-top: 16px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.pemasukan-form-footer button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   NOTIFIKASI BERHASIL
+========================================= */
+
+.pembukuan-pemasukan-notifikasi-sukses {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+    color: #166534;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 640px) {
+
+    .pembukuan-pemasukan-form-page {
+        padding: 10px;
+    }
+
+    .pemasukan-form-panel {
+        padding: 16px;
+    }
+
+    .pemasukan-form-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .pemasukan-form-footer {
+        flex-wrap: wrap;
+    }
+
+}
+/* =========================================
+   FORM EDIT AKUN PEMASUKAN
+========================================= */
+
+.pemasukan-form-peringatan {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    font-size: 13px;
+    color: #b91c1c;
+    line-height: 1.6;
+}
+
+.pemasukan-form-peringatan p {
+    margin: 0;
+}
+
+.pemasukan-form-peringatan p + p {
+    margin-top: 5px;
+}
+
+.pemasukan-form-keterangan {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.pemasukan-form-radio input:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   PANEL RIWAYAT AKTIVITAS
+========================================= */
+
+.pemasukan-riwayat-panel {
+    margin-top: 20px;
+}
+
+.pemasukan-riwayat-item {
+    padding: 14px;
+    margin-bottom: 12px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.pemasukan-riwayat-item:last-child {
+    margin-bottom: 0;
+}
+
+.pemasukan-riwayat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    font-size: 13px;
+    color: #1e2945;
+}
+
+.pemasukan-riwayat-header span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.pemasukan-riwayat-pengguna {
+    margin-top: 6px;
+
+    font-size: 12px;
+    color: #64748b;
+}
+
+.pemasukan-riwayat-alasan {
+    margin-top: 10px;
+
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.pemasukan-riwayat-kosong {
+    padding: 22px;
+
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+}
+
+
+/* =========================================
+   RINCIAN PERUBAHAN
+========================================= */
+
+.pemasukan-riwayat-detail {
+    margin-top: 12px;
+}
+
+.pemasukan-riwayat-detail summary {
+    font-size: 12px;
+    font-weight: 600;
+    color: #405887;
+
+    cursor: pointer;
+}
+
+.pemasukan-riwayat-table-wrapper {
+    margin-top: 12px;
+    overflow-x: auto;
+}
+
+.pemasukan-riwayat-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    font-size: 12px;
+}
+
+.pemasukan-riwayat-table th {
+    padding: 10px 12px;
+
+    background: #e2e8f0;
+
+    color: #334155;
+    font-weight: 600;
+    text-align: left;
+}
+
+.pemasukan-riwayat-table td {
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #334155;
+    vertical-align: top;
+
+    overflow-wrap: anywhere;
+}
+
+.pemasukan-riwayat-table td:nth-child(2) {
+    color: #991b1b;
+}
+
+.pemasukan-riwayat-table td:nth-child(3) {
+    color: #166534;
+}
+
+/* =========================================
+   LAYOUT RINGKAS EDIT AKUN PEMASUKAN
+========================================= */
+
+.pemasukan-edit-page {
+    padding: 8px;
+}
+
+
+/* HEADER */
+
+.pemasukan-edit-page .pembukuan-pemasukan-header {
+    padding: 16px 20px;
+    margin-bottom: 14px;
+}
+
+.pemasukan-edit-page .pembukuan-pemasukan-header-info h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+}
+
+.pemasukan-edit-page .pembukuan-pemasukan-header-info p {
+    margin: 0;
+}
+
+
+/* LAYOUT DUA KOLOM */
+
+.pemasukan-edit-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 3fr)
+        minmax(0, 2fr);
+
+    gap: 16px;
+    align-items: start;
+}
+
+.pemasukan-edit-layout > form {
+    min-width: 0;
+    margin: 0;
+}
+
+
+/* PANEL FORMULIR */
+
+.pemasukan-edit-page .pemasukan-form-panel {
+    padding: 16px;
+    min-width: 0;
+}
+
+.pemasukan-edit-page .pemasukan-form-panel h2 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+}
+
+
+/* JARAK ANTARFIELD */
+
+.pemasukan-edit-page .pemasukan-form-grid {
+    gap: 10px 14px;
+}
+
+.pemasukan-edit-page .pemasukan-form-field {
+    gap: 5px;
+}
+
+
+/* INPUT FORMULIR */
+
+.pemasukan-edit-page .pemasukan-form-field input:not([type="radio"]),
+.pemasukan-edit-page .pemasukan-form-field select {
+    min-height: 36px;
+    padding: 7px 10px;
+}
+
+.pemasukan-edit-page .pemasukan-form-field textarea {
+    height: 58px;
+    min-height: 58px;
+    padding: 8px 10px;
+    resize: vertical;
+}
+
+
+/* RADIO BUTTON */
+
+.pemasukan-edit-page .pemasukan-form-radio {
+    gap: 14px;
+    min-height: 28px;
+}
+
+
+/* CATATAN */
+
+.pemasukan-edit-page .pemasukan-form-catatan {
+    margin-top: 10px;
+    padding: 8px 10px;
+    line-height: 1.5;
+}
+
+
+/* TOMBOL FORMULIR */
+
+.pemasukan-edit-page .pemasukan-form-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+}
+
+
+/* PANEL RIWAYAT AKTIVITAS */
+
+.pemasukan-edit-page .pemasukan-riwayat-panel {
+    margin-top: 0;
+    max-height: 520px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.pemasukan-edit-page .pemasukan-riwayat-item {
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.pemasukan-edit-page .pemasukan-riwayat-header {
+    gap: 6px;
+}
+
+.pemasukan-edit-page .pemasukan-riwayat-table th,
+.pemasukan-edit-page .pemasukan-riwayat-table td {
+    padding: 8px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .pemasukan-edit-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pemasukan-edit-page .pemasukan-riwayat-panel {
+        max-height: 400px;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .pemasukan-edit-page .pemasukan-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pemasukan-edit-page .pembukuan-pemasukan-header {
+        padding: 14px;
+    }
+
+    .pemasukan-edit-page .pemasukan-form-panel {
+        padding: 14px;
+    }
+
+}
+
+/* =========================================
+   PENYEMPURNAAN LAYOUT EDIT AKUN PEMASUKAN
+========================================= */
+
+.pemasukan-edit-layout {
+    align-items: stretch;
+}
+
+
+/* KOLOM KANAN */
+
+.pemasukan-edit-kanan {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 12px;
+}
+
+
+/* IDENTITAS AKUN */
+
+.pemasukan-edit-layout > .pemasukan-form-panel {
+    min-width: 0;
+}
+
+
+/* KETERANGAN AKUN */
+
+.pemasukan-edit-page #pemasukanEditKeterangan {
+    height: 90px;
+    min-height: 90px;
+}
+
+
+/* ALASAN PERUBAHAN */
+
+.pemasukan-edit-page #pemasukanEditAlasan {
+    height: 70px;
+    min-height: 70px;
+}
+
+
+/* RIWAYAT AKTIVITAS */
+
+.pemasukan-edit-kanan .pemasukan-riwayat-panel {
+    flex: 1;
+
+    margin: 0;
+    min-height: 120px;
+    max-height: 220px;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.pemasukan-edit-kanan .pemasukan-riwayat-kosong {
+    padding: 16px;
+}
+
+
+/* TOMBOL BATAL DAN SIMPAN */
+
+.pemasukan-edit-kanan .pemasukan-form-footer {
+    margin-top: auto;
+    padding: 0;
+
+    border-top: none;
+}
+
+.pemasukan-edit-kanan .pemasukan-form-footer a,
+.pemasukan-edit-kanan .pemasukan-form-footer button {
+    min-height: 38px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .pemasukan-edit-kanan .pemasukan-riwayat-panel {
+        max-height: 350px;
+    }
+
+}
+

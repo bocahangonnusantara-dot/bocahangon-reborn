@@ -20,6 +20,7 @@ use App\Http\Controllers\SerahTerimaController;
 use App\Http\Controllers\MasterDokumenController;
 use App\Http\Controllers\PembukuanAsetController;
 use App\Http\Controllers\PembukuanAkunModalController;
+use App\Http\Controllers\PembukuanAkunPemasukanController;
 
 // AUTENTIKASI
 
@@ -1609,11 +1610,62 @@ Route::patch(
 )
     ->whereNumber('akunId')
     ->name('.status');
-
-    
+  
 });
 
 
+// ==========================================
+// PEMBUKUAN - AKUN PEMASUKAN
+// ==========================================
+
+Route::prefix('pembukuan/akun/pemasukan')
+    ->name('pembukuan.akun.pemasukan')
+    ->group(function () {
+
+        // DAFTAR AKUN PEMASUKAN
+
+        Route::get(
+            '/',
+            [PembukuanAkunPemasukanController::class, 'index']
+        )->name('');
+
+
+        // FORM TAMBAH AKUN PEMASUKAN
+
+        Route::get(
+            '/tambah',
+            [PembukuanAkunPemasukanController::class, 'create']
+        )->name('.create');
+
+
+        // SIMPAN AKUN PEMASUKAN
+
+        Route::post(
+            '/',
+            [PembukuanAkunPemasukanController::class, 'store']
+        )->name('.store');
+        // FORM EDIT AKUN PEMASUKAN
+
+        Route::get(
+            '/{akunId}/edit',
+            [PembukuanAkunPemasukanController::class, 'edit']
+        )->whereNumber('akunId')->name('.edit');
+
+
+        // UPDATE AKUN PEMASUKAN
+
+        Route::put(
+            '/{akunId}',
+            [PembukuanAkunPemasukanController::class, 'update']
+        )->whereNumber('akunId')->name('.update');
+
+                // PERUBAHAN STATUS AKUN PEMASUKAN
+
+        Route::patch(
+            '/{akunId}/status',
+            [PembukuanAkunPemasukanController::class, 'ubahStatus']
+        )->whereNumber('akunId')->name('.status');
+    });
 
     // MASTER WILAYAH INDONESIA
     Route::prefix('wilayah')->name('wilayah.')->group(function () {

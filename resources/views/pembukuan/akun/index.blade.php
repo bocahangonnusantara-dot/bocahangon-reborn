@@ -55,11 +55,12 @@
     'route' => 'pembukuan.akun.modal',
 ],
             [
-                'nama' => 'Akun Pemasukan',
-                'icon' => '📈',
-                'deskripsi' => 'Pengelolaan akun pendapatan kantor.',
-                'slug' => 'pemasukan',
-            ],
+    'nama' => 'Akun Pemasukan',
+    'icon' => '📈',
+    'deskripsi' => 'Pengelolaan akun pendapatan kantor.',
+    'slug' => 'pemasukan',
+    'route' => 'pembukuan.akun.pemasukan',
+],
             [
                 'nama' => 'Akun Pengeluaran',
                 'icon' => '📉',
