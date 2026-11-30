@@ -1,0 +1,684 @@
+﻿
+/* =========================================
+   FORM TAMBAH DAN EDIT AKUN HUTANG
+========================================= */
+
+.pembukuan-hutang-form-page {
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    color: #1e2945;
+}
+
+
+/* =========================================
+   PANEL FORMULIR
+========================================= */
+
+.hutang-form-panel {
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.hutang-form-panel h2 {
+    margin: 22px 0 16px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.hutang-form-panel h2:first-child {
+    margin-top: 0;
+}
+
+
+/* =========================================
+   GRID FORMULIR
+========================================= */
+
+.hutang-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px 20px;
+}
+
+.hutang-form-full {
+    grid-column: 1 / -1;
+}
+
+.hutang-form-field {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 7px;
+}
+
+.hutang-form-field > label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+
+/* =========================================
+   INPUT FORMULIR
+========================================= */
+
+.hutang-form-field input:not([type="radio"]),
+.hutang-form-field select,
+.hutang-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: #334155;
+
+    box-sizing: border-box;
+    outline: none;
+}
+
+.hutang-form-field input:focus,
+.hutang-form-field select:focus,
+.hutang-form-field textarea:focus {
+    border-color: #405887;
+
+    box-shadow:
+        0 0 0 3px rgba(64, 88, 135, 0.08);
+}
+
+.hutang-form-field input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.hutang-form-field textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+
+/* =========================================
+   RADIO BUTTON
+========================================= */
+
+.hutang-form-radio {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 24px;
+    min-height: 32px;
+}
+
+.hutang-form-radio label {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.hutang-form-radio input {
+    accent-color: #405887;
+}
+
+
+/* =========================================
+   PESAN VALIDASI
+========================================= */
+
+.hutang-form-error {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #b91c1c;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   PANDUAN JENIS AKUN
+========================================= */
+
+.hutang-form-panduan {
+    margin-top: 18px;
+    padding: 12px 14px;
+
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+
+    font-size: 12px;
+    color: #31588d;
+
+    line-height: 1.7;
+}
+
+.hutang-form-panduan p {
+    margin: 0;
+}
+
+.hutang-form-panduan p + p {
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   CATATAN
+========================================= */
+
+.hutang-form-catatan {
+    margin-top: 12px;
+    padding: 12px 14px;
+
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    font-size: 12px;
+    color: #64748b;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FOOTER FORMULIR
+========================================= */
+
+.hutang-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 18px;
+    padding-top: 16px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.hutang-form-footer button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   NOTIFIKASI BERHASIL
+========================================= */
+
+.pembukuan-hutang-notifikasi-sukses {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+    color: #166534;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 640px) {
+
+    .pembukuan-hutang-form-page {
+        padding: 10px;
+    }
+
+    .hutang-form-panel {
+        padding: 16px;
+    }
+
+    .hutang-form-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .hutang-form-footer {
+        flex-wrap: wrap;
+    }
+
+}
+/* =========================================
+   FORM EDIT AKUN HUTANG
+========================================= */
+
+.hutang-form-peringatan {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    font-size: 13px;
+    color: #b91c1c;
+    line-height: 1.6;
+}
+
+.hutang-form-peringatan p {
+    margin: 0;
+}
+
+.hutang-form-peringatan p + p {
+    margin-top: 5px;
+}
+
+.hutang-form-keterangan {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.hutang-form-radio input:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   PANEL RIWAYAT AKTIVITAS
+========================================= */
+
+.hutang-riwayat-panel {
+    margin-top: 20px;
+}
+
+.hutang-riwayat-item {
+    padding: 14px;
+    margin-bottom: 12px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.hutang-riwayat-item:last-child {
+    margin-bottom: 0;
+}
+
+.hutang-riwayat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    font-size: 13px;
+    color: #1e2945;
+}
+
+.hutang-riwayat-header span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.hutang-riwayat-pengguna {
+    margin-top: 6px;
+
+    font-size: 12px;
+    color: #64748b;
+}
+
+.hutang-riwayat-alasan {
+    margin-top: 10px;
+
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.hutang-riwayat-kosong {
+    padding: 22px;
+
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+}
+
+
+/* =========================================
+   RINCIAN PERUBAHAN
+========================================= */
+
+.hutang-riwayat-detail {
+    margin-top: 12px;
+}
+
+.hutang-riwayat-detail summary {
+    font-size: 12px;
+    font-weight: 600;
+    color: #405887;
+
+    cursor: pointer;
+}
+
+.hutang-riwayat-table-wrapper {
+    margin-top: 12px;
+    overflow-x: auto;
+}
+
+.hutang-riwayat-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    font-size: 12px;
+}
+
+.hutang-riwayat-table th {
+    padding: 10px 12px;
+
+    background: #e2e8f0;
+
+    color: #334155;
+    font-weight: 600;
+    text-align: left;
+}
+
+.hutang-riwayat-table td {
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #334155;
+    vertical-align: top;
+
+    overflow-wrap: anywhere;
+}
+
+.hutang-riwayat-table td:nth-child(2) {
+    color: #991b1b;
+}
+
+.hutang-riwayat-table td:nth-child(3) {
+    color: #166534;
+}
+
+/* =========================================
+   LAYOUT RINGKAS EDIT AKUN HUTANG
+========================================= */
+
+.hutang-edit-page {
+    padding: 8px;
+}
+
+
+/* HEADER */
+
+.hutang-edit-page .pembukuan-hutang-header {
+    padding: 16px 20px;
+    margin-bottom: 14px;
+}
+
+.hutang-edit-page .pembukuan-hutang-header-info h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+}
+
+.hutang-edit-page .pembukuan-hutang-header-info p {
+    margin: 0;
+}
+
+
+/* LAYOUT DUA KOLOM */
+
+.hutang-edit-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 3fr)
+        minmax(0, 2fr);
+
+    gap: 16px;
+    align-items: start;
+}
+
+.hutang-edit-layout > form {
+    min-width: 0;
+    margin: 0;
+}
+
+
+/* PANEL FORMULIR */
+
+.hutang-edit-page .hutang-form-panel {
+    padding: 16px;
+    min-width: 0;
+}
+
+.hutang-edit-page .hutang-form-panel h2 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+}
+
+
+/* JARAK ANTARFIELD */
+
+.hutang-edit-page .hutang-form-grid {
+    gap: 10px 14px;
+}
+
+.hutang-edit-page .hutang-form-field {
+    gap: 5px;
+}
+
+
+/* INPUT FORMULIR */
+
+.hutang-edit-page .hutang-form-field input:not([type="radio"]),
+.hutang-edit-page .hutang-form-field select {
+    min-height: 36px;
+    padding: 7px 10px;
+}
+
+.hutang-edit-page .hutang-form-field textarea {
+    height: 58px;
+    min-height: 58px;
+    padding: 8px 10px;
+    resize: vertical;
+}
+
+
+/* RADIO BUTTON */
+
+.hutang-edit-page .hutang-form-radio {
+    gap: 14px;
+    min-height: 28px;
+}
+
+
+/* CATATAN */
+
+.hutang-edit-page .hutang-form-catatan {
+    margin-top: 10px;
+    padding: 8px 10px;
+    line-height: 1.5;
+}
+
+
+/* TOMBOL FORMULIR */
+
+.hutang-edit-page .hutang-form-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+}
+
+
+/* PANEL RIWAYAT AKTIVITAS */
+
+.hutang-edit-page .hutang-riwayat-panel {
+    margin-top: 0;
+    max-height: 520px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.hutang-edit-page .hutang-riwayat-item {
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.hutang-edit-page .hutang-riwayat-header {
+    gap: 6px;
+}
+
+.hutang-edit-page .hutang-riwayat-table th,
+.hutang-edit-page .hutang-riwayat-table td {
+    padding: 8px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .hutang-edit-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hutang-edit-page .hutang-riwayat-panel {
+        max-height: 400px;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .hutang-edit-page .hutang-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hutang-edit-page .pembukuan-hutang-header {
+        padding: 14px;
+    }
+
+    .hutang-edit-page .hutang-form-panel {
+        padding: 14px;
+    }
+
+}
+
+/* =========================================
+   PENYEMPURNAAN LAYOUT EDIT AKUN HUTANG
+========================================= */
+
+.hutang-edit-layout {
+    align-items: stretch;
+}
+
+
+/* KOLOM KANAN */
+
+.hutang-edit-kanan {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 12px;
+}
+
+
+/* IDENTITAS AKUN */
+
+.hutang-edit-layout > .hutang-form-panel {
+    min-width: 0;
+}
+
+
+/* KETERANGAN AKUN */
+
+.hutang-edit-page #pemasukanEditKeterangan {
+    height: 90px;
+    min-height: 90px;
+}
+
+
+/* ALASAN PERUBAHAN */
+
+.hutang-edit-page #pemasukanEditAlasan {
+    height: 70px;
+    min-height: 70px;
+}
+
+
+/* RIWAYAT AKTIVITAS */
+
+.hutang-edit-kanan .hutang-riwayat-panel {
+    flex: 1;
+
+    margin: 0;
+    min-height: 120px;
+    max-height: 220px;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.hutang-edit-kanan .hutang-riwayat-kosong {
+    padding: 16px;
+}
+
+
+/* TOMBOL BATAL DAN SIMPAN */
+
+.hutang-edit-kanan .hutang-form-footer {
+    margin-top: auto;
+    padding: 0;
+
+    border-top: none;
+}
+
+.hutang-edit-kanan .hutang-form-footer a,
+.hutang-edit-kanan .hutang-form-footer button {
+    min-height: 38px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .hutang-edit-kanan .hutang-riwayat-panel {
+        max-height: 350px;
+    }
+
+}
+

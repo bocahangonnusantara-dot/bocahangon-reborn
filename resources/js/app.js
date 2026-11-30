@@ -67,6 +67,8 @@ import './pages/pembukuan/pemasukan-form.js';
 import './pages/pembukuan/pemasukan-status.js';
 import './pages/pembukuan/pengeluaran-form.js';
 import './pages/pembukuan/pengeluaran-status.js';
+import './pages/pembukuan/hutang-form.js';
+import './pages/pembukuan/hutang-status.js';
 
 
 

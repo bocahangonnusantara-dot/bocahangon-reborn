@@ -69,11 +69,12 @@
     'route' => 'pembukuan.akun.pengeluaran',
 ],
             [
-                'nama' => 'Akun Hutang',
-                'icon' => '📤',
-                'deskripsi' => 'Pengelolaan akun kewajiban kantor.',
-                'slug' => 'hutang',
-            ],
+    'nama' => 'Akun Hutang',
+    'icon' => '📤',
+    'deskripsi' => 'Pengelolaan akun kewajiban kantor.',
+    'slug' => 'hutang',
+    'route' => 'pembukuan.akun.hutang',
+],
             [
                 'nama' => 'Akun Piutang',
                 'icon' => '📥',

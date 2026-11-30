@@ -22,6 +22,7 @@ use App\Http\Controllers\PembukuanAsetController;
 use App\Http\Controllers\PembukuanAkunModalController;
 use App\Http\Controllers\PembukuanAkunPemasukanController;
 use App\Http\Controllers\PembukuanAkunPengeluaranController;
+use App\Http\Controllers\PembukuanAkunHutangController;
 
 // AUTENTIKASI
 
@@ -1714,7 +1715,7 @@ Route::prefix('pembukuan/akun/pengeluaran')
             [PembukuanAkunPengeluaranController::class, 'update']
         )->whereNumber('akunId')
          ->name('.update');
-         
+
          Route::patch(
     '/{akunId}/status',
     [PembukuanAkunPengeluaranController::class, 'ubahStatus']
@@ -1723,6 +1724,71 @@ Route::prefix('pembukuan/akun/pengeluaran')
     ->name('.status');
 
     });
+
+
+// ==========================================
+// PEMBUKUAN - AKUN HUTANG
+// ==========================================
+
+Route::prefix('pembukuan/akun/hutang')
+    ->name('pembukuan.akun.hutang')
+    ->group(function () {
+
+        // DAFTAR AKUN HUTANG
+
+        Route::get(
+            '/',
+            [PembukuanAkunHutangController::class, 'index']
+        )->name('');
+
+
+        // FORM TAMBAH AKUN HUTANG
+
+        Route::get(
+            '/tambah',
+            [PembukuanAkunHutangController::class, 'create']
+        )->name('.create');
+
+
+        // SIMPAN AKUN HUTANG
+
+        Route::post(
+            '/',
+            [PembukuanAkunHutangController::class, 'store']
+        )->name('.store');
+
+
+        // FORM EDIT AKUN HUTANG
+
+        Route::get(
+            '/{akunId}/edit',
+            [PembukuanAkunHutangController::class, 'edit']
+        )
+            ->whereNumber('akunId')
+            ->name('.edit');
+
+
+        // SIMPAN PERUBAHAN AKUN HUTANG
+
+        Route::put(
+            '/{akunId}',
+            [PembukuanAkunHutangController::class, 'update']
+        )
+            ->whereNumber('akunId')
+            ->name('.update');
+
+
+        // UBAH STATUS AKUN HUTANG
+
+        Route::patch(
+            '/{akunId}/status',
+            [PembukuanAkunHutangController::class, 'ubahStatus']
+        )
+            ->whereNumber('akunId')
+            ->name('.status');
+
+    });
+
 
     // MASTER WILAYAH INDONESIA
     Route::prefix('wilayah')->name('wilayah.')->group(function () {
