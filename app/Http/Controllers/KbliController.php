@@ -39,6 +39,17 @@ class KbliController extends Controller
             : [];
         $records = collect(is_array($decoded) ? $decoded : [])
             ->filter(fn ($record) => is_array($record))
+            ->sortBy(fn ($record) => (string) ($record['code'] ?? ''))
+            ->values();
+        $categorySequences = [];
+        $records = $records
+            ->map(function ($record) use (&$categorySequences) {
+                $categoryKey = strtoupper((string) ($record['category'] ?? ''));
+                $categorySequences[$categoryKey] = ($categorySequences[$categoryKey] ?? 0) + 1;
+                $record['sequence'] = $categorySequences[$categoryKey];
+
+                return $record;
+            })
             ->values();
 
         $category = strtoupper(mb_substr(trim((string) $request->query('kategori')), 0, 1));
@@ -65,7 +76,7 @@ class KbliController extends Controller
 
                 $searchable = implode(' ', array_map(
                     'strval',
-                    array_intersect_key($record, array_flip(['code', 'title', 'description', 'scope', 'exclusions']))
+                    array_intersect_key($record, array_flip(['sequence', 'code', 'title', 'description', 'scope', 'exclusions']))
                 ));
 
                 return mb_stripos($searchable, $query) !== false;
