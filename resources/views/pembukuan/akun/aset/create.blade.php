@@ -147,6 +147,20 @@
             {{-- DATA PEROLEHAN --}}
 
             <h2>Data Perolehan</h2>
+            <div class="aset-form-grid">
+                <div class="aset-form-field aset-form-full">
+                    <label for="sumberPerolehan">Sumber Perolehan *</label>
+                    <select id="sumberPerolehan" name="sumber_perolehan" required>
+                        <option value="">Pilih sumber perolehan</option>
+                        <option value="kas_kantor">Penghasilan Kantor - Kas</option>
+                        <option value="bank_kantor">Penghasilan Kantor - Bank</option>
+                        <option value="dana_pribadi">Dana Pribadi yang Sudah Tersedia</option>
+                        <option value="hibah_warisan">Hibah / Warisan</option>
+                        <option value="aset_lama">Aset Lama / Sudah Dicatat Sebelumnya</option>
+                    </select>
+                    <small>Dana kantor: jurnal aset usaha atau prive untuk harta pribadi. Aset lama tidak dijurnal ulang.</small>
+                </div>
+            </div>
 
             <div class="aset-form-grid aset-form-grid-tiga">
 

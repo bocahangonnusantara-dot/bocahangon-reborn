@@ -14,6 +14,27 @@ use App\Models\NotaryPpatBankPartner;
 
 class NotaryPpatProfileController extends Controller
 {
+    private function tenantId(): int
+    {
+        return app(\App\Services\Tenancy\NotaryProfileTenant::class)->resolve();
+    }
+
+    private function tenantProfile(): \Illuminate\Database\Eloquent\Builder
+    {
+        $id = $this->tenantId();
+        $query = NotaryPpatProfile::where('tenant_id', $id);
+        abort_if((clone $query)->count() > 1, 409, 'Ambiguous office profile.');
+        return $query;
+    }
+
+    private function createTenantChild($relation, array $data)
+    {
+        $child = $relation->make($data);
+        $child->tenant_id = $this->tenantId();
+        $child->save();
+        return $child;
+    }
+
     /*
     |--------------------------------------------------------------------------
     | TAMPILKAN DATA NOTARIS & PPAT
@@ -22,10 +43,7 @@ class NotaryPpatProfileController extends Controller
 
     public function index()
     {
-        $profile = NotaryPpatProfile::where(
-            'user_id',
-            auth()->id()
-        )->first();
+        $profile = $this->tenantProfile()->first();
 
         return view('input-data.notaris-ppat', [
             'profile' => $profile,
@@ -282,10 +300,7 @@ class NotaryPpatProfileController extends Controller
         |--------------------------------------------------------------
         */
 
-        $profile = NotaryPpatProfile::where(
-            'user_id',
-            $userId
-        )->first();
+        $profile = $this->tenantProfile()->first();
 
         if (!$profile && $bagian !== '0') {
             return response()->json([
@@ -296,8 +311,7 @@ class NotaryPpatProfileController extends Controller
         }
 
         if (!$profile) {
-            $profile = new NotaryPpatProfile();
-            $profile->user_id = $userId;
+            abort(409, 'Office profile must be provisioned during onboarding.');
         }
 
         
@@ -371,7 +385,7 @@ if (isset($fileConfigs[$bagian])) {
         $oldFile = $profile->{$fileField};
 
         $newFile = $request->file($fileField)->store(
-            'notaris-ppat/' . $userId . '/' . $config['folder'],
+            'notaris-ppat/tenant-' . $this->tenantId() . '/' . $config['folder'],
             'local'
         );
 
@@ -476,12 +490,10 @@ if (
 
 public function certificates()
 {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     $certificates = $profile->certificates()
+        ->where('tenant_id', $profile->tenant_id)
         ->orderByDesc('tanggal_kegiatan')
         ->get();
 
@@ -508,10 +520,7 @@ public function certificates()
 
 public function storeCertificate(Request $request)
 {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
    $data = $request->validate([
     'nama_kegiatan' => 'required|string|max:255',
@@ -542,7 +551,7 @@ public function storeCertificate(Request $request)
 
     if ($file) {
         $path = $file->store(
-            'notaris-ppat/' . auth()->id() . '/sertifikat',
+            'notaris-ppat/tenant-' . $this->tenantId() . '/sertifikat',
             'local'
         );
 
@@ -557,7 +566,7 @@ public function storeCertificate(Request $request)
     }
 
     try {
-        $certificate = $profile->certificates()->create($data);
+        $certificate = $this->createTenantChild($profile->certificates(), $data);
     } catch (\Throwable $e) {
         if ($path) {
             Storage::disk('local')->delete($path);
@@ -576,12 +585,10 @@ public function storeCertificate(Request $request)
 public function deleteCertificate(
     NotaryPpatCertificate $certificate
 ) {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     abort_unless(
+        (int) $certificate->tenant_id === (int) $profile->tenant_id &&
         $certificate->notary_ppat_profile_id === $profile->id,
         403
     );
@@ -604,12 +611,10 @@ public function updateCertificate(
     Request $request,
     NotaryPpatCertificate $certificate
 ) {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     abort_unless(
+        (int) $certificate->tenant_id === (int) $profile->tenant_id &&
         $certificate->notary_ppat_profile_id === $profile->id,
         403
     );
@@ -636,7 +641,7 @@ public function updateCertificate(
 
     if ($file) {
         $newFile = $file->store(
-            'notaris-ppat/' . auth()->id() . '/sertifikat',
+            'notaris-ppat/tenant-' . $this->tenantId() . '/sertifikat',
             'local'
         );
 
@@ -680,12 +685,10 @@ public function updateCertificate(
 // TAMPILKAN RIWAYAT PENDIDIKAN
 public function educations()
 {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     $educations = $profile->educations()
+        ->where('tenant_id', $profile->tenant_id)
         ->orderByDesc('tahun_lulus')
         ->orderByDesc('id')
         ->get();
@@ -709,10 +712,7 @@ public function educations()
 // SIMPAN RIWAYAT PENDIDIKAN
 public function storeEducation(Request $request)
 {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     $data = $this->validateEducation($request);
 
@@ -723,7 +723,7 @@ public function storeEducation(Request $request)
 
     if ($file) {
         $path = $file->store(
-            'notaris-ppat/' . auth()->id() . '/ijazah',
+            'notaris-ppat/tenant-' . $this->tenantId() . '/ijazah',
             'local'
         );
 
@@ -738,7 +738,7 @@ public function storeEducation(Request $request)
     }
 
     try {
-        $education = $profile->educations()->create($data);
+        $education = $this->createTenantChild($profile->educations(), $data);
     } catch (\Throwable $e) {
         if ($path) {
             Storage::disk('local')->delete($path);
@@ -759,12 +759,10 @@ public function updateEducation(
     Request $request,
     NotaryPpatEducation $education
 ) {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     abort_unless(
+        (int) $education->tenant_id === (int) $profile->tenant_id &&
         (string) $education->notary_ppat_profile_id
             === (string) $profile->id,
         403
@@ -780,7 +778,7 @@ public function updateEducation(
 
     if ($file) {
         $newFile = $file->store(
-            'notaris-ppat/' . auth()->id() . '/ijazah',
+            'notaris-ppat/tenant-' . $this->tenantId() . '/ijazah',
             'local'
         );
 
@@ -818,12 +816,10 @@ public function updateEducation(
 // HAPUS RIWAYAT PENDIDIKAN
 public function deleteEducation(NotaryPpatEducation $education)
 {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     abort_unless(
+        (int) $education->tenant_id === (int) $profile->tenant_id &&
         (string) $education->notary_ppat_profile_id
             === (string) $profile->id,
         403
@@ -891,12 +887,10 @@ private function validateEducation(Request $request): array
 
 public function workExperiences()
 {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     $experiences = $profile->workExperiences()
+        ->where('tenant_id', $profile->tenant_id)
         ->orderByDesc('tanggal_mulai')
         ->orderByDesc('id')
         ->get();
@@ -921,10 +915,7 @@ public function workExperiences()
 
 public function storeWorkExperience(Request $request)
 {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     $data = $this->validateWorkExperience($request);
 
@@ -938,7 +929,7 @@ public function storeWorkExperience(Request $request)
 
     if ($request->hasFile('file_pengalaman')) {
         $path = $request->file('file_pengalaman')->store(
-            'notaris-ppat/' . auth()->id() . '/pengalaman-kerja',
+            'notaris-ppat/tenant-' . $this->tenantId() . '/pengalaman-kerja',
             'local'
         );
 
@@ -953,7 +944,7 @@ public function storeWorkExperience(Request $request)
     }
 
     try {
-        $experience = $profile->workExperiences()->create($data);
+        $experience = $this->createTenantChild($profile->workExperiences(), $data);
     } catch (\Throwable $e) {
         if ($path) {
             Storage::disk('local')->delete($path);
@@ -973,12 +964,10 @@ public function updateWorkExperience(
     Request $request,
     NotaryPpatWorkExperience $experience
 ) {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     abort_unless(
+        (int) $experience->tenant_id === (int) $profile->tenant_id &&
         (string) $experience->notary_ppat_profile_id
             === (string) $profile->id,
         403
@@ -997,7 +986,7 @@ public function updateWorkExperience(
 
     if ($request->hasFile('file_pengalaman')) {
         $newFile = $request->file('file_pengalaman')->store(
-            'notaris-ppat/' . auth()->id() . '/pengalaman-kerja',
+            'notaris-ppat/tenant-' . $this->tenantId() . '/pengalaman-kerja',
             'local'
         );
 
@@ -1035,12 +1024,10 @@ public function updateWorkExperience(
 public function deleteWorkExperience(
     NotaryPpatWorkExperience $experience
 ) {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     abort_unless(
+        (int) $experience->tenant_id === (int) $profile->tenant_id &&
         (string) $experience->notary_ppat_profile_id
             === (string) $profile->id,
         403
@@ -1114,12 +1101,10 @@ private function validateWorkExperience(Request $request): array
 
 public function bankPartners()
 {
-    $profile = \App\Models\NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     $partners = $profile->bankPartners()
+        ->where('tenant_id', $profile->tenant_id)
         ->orderByDesc('tanggal_mulai')
         ->orderByDesc('id')
         ->get();
@@ -1144,10 +1129,7 @@ public function bankPartners()
 
 public function storeBankPartner(Request $request)
 {
-    $profile = \App\Models\NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     $data = $this->validateBankPartner($request);
 
@@ -1158,7 +1140,7 @@ public function storeBankPartner(Request $request)
 
     if ($file) {
         $path = $file->store(
-            'notaris-ppat/' . auth()->id() . '/pks-bank',
+            'notaris-ppat/tenant-' . $this->tenantId() . '/pks-bank',
             'local'
         );
 
@@ -1173,7 +1155,7 @@ public function storeBankPartner(Request $request)
     }
 
     try {
-        $partner = $profile->bankPartners()->create($data);
+        $partner = $this->createTenantChild($profile->bankPartners(), $data);
     } catch (\Throwable $e) {
         if ($path) {
             Storage::disk('local')->delete($path);
@@ -1193,12 +1175,10 @@ public function updateBankPartner(
     Request $request,
     NotaryPpatBankPartner $partner
 ) {
-    $profile = \App\Models\NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     abort_unless(
+        (int) $partner->tenant_id === (int) $profile->tenant_id &&
         (string) $partner->notary_ppat_profile_id
             === (string) $profile->id,
         403
@@ -1214,7 +1194,7 @@ public function updateBankPartner(
 
     if ($file) {
         $newFile = $file->store(
-            'notaris-ppat/' . auth()->id() . '/pks-bank',
+            'notaris-ppat/tenant-' . $this->tenantId() . '/pks-bank',
             'local'
         );
 
@@ -1252,12 +1232,10 @@ public function updateBankPartner(
 public function deleteBankPartner(
     NotaryPpatBankPartner $partner
 ) {
-    $profile = \App\Models\NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->firstOrFail();
+    $profile = $this->tenantProfile()->firstOrFail();
 
     abort_unless(
+        (int) $partner->tenant_id === (int) $profile->tenant_id &&
         (string) $partner->notary_ppat_profile_id
             === (string) $profile->id,
         403
@@ -1345,10 +1323,7 @@ private function validateBankPartner(Request $request): array
 
 public function store(Request $request)
 {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )->first();
+    $profile = $this->tenantProfile()->first();
 
     if (!$profile) {
         return response()->json([
@@ -1371,15 +1346,12 @@ public function store(Request $request)
 
 public function profile()
 {
-    $profile = NotaryPpatProfile::where(
-        'user_id',
-        auth()->id()
-    )
+    $profile = $this->tenantProfile()
     ->with([
-        'certificates',
-        'educations',
-        'workExperiences',
-        'bankPartners',
+        'certificates' => fn ($q) => $q->where('tenant_id', $this->tenantId()),
+        'educations' => fn ($q) => $q->where('tenant_id', $this->tenantId()),
+        'workExperiences' => fn ($q) => $q->where('tenant_id', $this->tenantId()),
+        'bankPartners' => fn ($q) => $q->where('tenant_id', $this->tenantId()),
     ])
     ->firstOrFail();
 

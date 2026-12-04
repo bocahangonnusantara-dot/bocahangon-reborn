@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Tenancy\ClientCorporateTenant;
+use App\Services\Tenancy\ClientIndividualTenant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -14,6 +16,10 @@ class ReferensiKlienController extends Controller
         ]);
 
         $jenis = $validated['jenis'];
+
+        $tenantId = $jenis === 'perorangan'
+            ? app(ClientIndividualTenant::class)->resolve()
+            : app(ClientCorporateTenant::class)->resolve();
 
         /* =========================================
            SUMBER DATA KLIEN
@@ -32,7 +38,7 @@ class ReferensiKlienController extends Controller
            AMBIL DATA KLIEN DAN WILAYAH
         ========================================= */
 
-        $daftarKlien = DB::table($tabel . ' as k')
+        $daftarKlien = DB::table($tabel . ' as k')->where('k.tenant_id', $tenantId)
 
             ->leftJoin(
                 'provinces as p',

@@ -411,6 +411,8 @@ public function store(Request $request)
 
     $data = $request->validate([
 
+        'sumber_perolehan' => ['required', 'in:kas_kantor,bank_kantor,dana_pribadi,hibah_warisan,aset_lama'],
+
         'kode_aset' => [
             'required',
             'string',
@@ -554,6 +556,14 @@ public function store(Request $request)
             }
 
 
+            $sumber = $data['sumber_perolehan'];
+            $jurnal = in_array($sumber, ['kas_kantor', 'bank_kantor'], true);
+            if (!$jurnal && $data['peruntukan'] === 'usaha' && $sumber !== 'aset_lama') {
+                throw ValidationException::withMessages(['sumber_perolehan' => 'Perolehan aset usaha dari sumber lain memerlukan rekonsiliasi terlebih dahulu.']);
+            }
+            if ($jurnal && (empty($data['tanggal_perolehan']) || bccomp((string)($data['nilai_perolehan'] ?? '0'), '0', 2) <= 0 || in_array((string)$akun->kode_akun, ['1110','1120'], true))) {
+                throw ValidationException::withMessages(['sumber_perolehan' => 'Jurnal perolehan membutuhkan tanggal, nilai positif dan akun aset selain Kas/Bank.']);
+            }
             // SIMPAN DATA ASET
 
             $aset = PembukuanAset::create([
@@ -568,6 +578,7 @@ public function store(Request $request)
                     $kelompokAset[$akun->kode_akun],
 
                 'peruntukan' => $data['peruntukan'],
+                'sumber_perolehan' => $sumber,
 
                 'tanggal_perolehan' =>
                     $data['tanggal_perolehan'] ?? null,
@@ -594,6 +605,25 @@ public function store(Request $request)
             ]);
 
             $aset->refresh();
+            if ($jurnal) {
+                $kode = $sumber === 'kas_kantor' ? '1110' : '1120';
+                $kredit = PembukuanAkun::where('kode_akun', $kode)->where('is_active', true)->where('is_posting', true)->first();
+                $debit = $data['peruntukan'] === 'usaha' ? $akun : PembukuanAkun::where('kode_akun', '3300')->where('is_active', true)->where('is_posting', true)->first();
+                if (!$debit || !$kredit) {
+                    throw ValidationException::withMessages(['sumber_perolehan' => 'Akun jurnal perolehan tidak tersedia.']);
+                }
+                $nilai = (string)$aset->nilai_perolehan;
+                app(\App\Services\PembukuanJurnalService::class)->catat([
+                    'request_id' => (string)\Illuminate\Support\Str::uuid(),
+                    'jenis_transaksi' => 'penyesuaian',
+                    'tanggal_transaksi' => $aset->tanggal_perolehan->format('Y-m-d'),
+                    'uraian' => 'Perolehan aset '.$aset->nama_aset,
+                    'nomor_referensi' => $aset->kode_aset,
+                ], [
+                    ['akun_id'=>$debit->id,'debit'=>$nilai,'kredit'=>'0'],
+                    ['akun_id'=>$kredit->id,'debit'=>'0','kredit'=>$nilai],
+                ], $pengguna, ['sumber_modul'=>'aset','sumber_id'=>$aset->id,'sumber_kunci'=>'aset:'.$aset->id.':buat']);
+            }
 
 
             // SIMPAN RIWAYAT PENDAFTARAN
@@ -668,6 +698,11 @@ public function store(Request $request)
     ], 201);
 
 }
+
+    private function asetBerjurnal(PembukuanAset $aset): bool
+    {
+        return \App\Models\PembukuanTransaksi::where('sumber_kunci', 'aset:'.$aset->id.':buat')->exists();
+    }
 
     private function versiAset(PembukuanAset $aset): string
     {
@@ -945,6 +980,9 @@ public function store(Request $request)
 
             ]);
 
+            if ($this->asetBerjurnal($aset) && $aset->isDirty(['akun_id','kode_aset','peruntukan','tanggal_perolehan','tahun_perolehan','nilai_perolehan'])) {
+                throw ValidationException::withMessages(['nilai_perolehan' => 'Data keuangan aset berjurnal hanya dapat dikoreksi melalui mekanisme koreksi jurnal.']);
+            }
             if (!$aset->isDirty()) {
                 throw ValidationException::withMessages(['nama_aset' => 'Tidak ada perubahan data aset.']);
             }
@@ -1105,6 +1143,8 @@ public function destroy(
         );
 
 
+        abort_if($this->asetBerjurnal($aset), 409, 'Aset berjurnal tidak dapat dihapus langsung.');
+
         // SNAPSHOT SEBELUM PENGHAPUSAN
 
         $dataSebelum = $aset->getAttributes();
@@ -1184,6 +1224,53 @@ public function destroy(
 /* =========================================
    PELEPASAN ASET
 ========================================= */
+
+    private function catatJurnalPelepasan($aset, $pelepasan, array $data, $pengguna): void
+    {
+        $fail = static function ($pesan) { throw ValidationException::withMessages(['jenis_pelepasan'=>$pesan]); };
+        $tanggal = $data['tanggal_pelepasan'];
+        $awal = \App\Models\PembukuanTransaksi::where('sumber_kunci','aset:'.$aset->id.':buat')->where('status','aktif')->firstOrFail();
+        if ($tanggal < $awal->tanggal_transaksi->format('Y-m-d')) $fail('Tanggal pelepasan mendahului jurnal perolehan.');
+        $akunAset = PembukuanAkun::findOrFail($aset->akun_id);
+        $harga = bcadd((string)$aset->nilai_perolehan,'0',2);
+        $debitAwal = DB::table('pembukuan_jurnal')->where('transaksi_id',$awal->id)->where('akun_id',$akunAset->id)->sum('debit');
+        if (bccomp((string)$debitAwal,$harga,2)!==0 || bccomp($harga,'0',2)<=0 || $akunAset->kelompok_akun!=='aset' || $akunAset->saldo_normal!=='debit') $fail('Jurnal perolehan tidak sesuai dengan data aset.');
+        $map = ['1420'=>'1910','1500'=>'1920','1600'=>'1930','1700'=>'1940'];
+        $kode = $map[$akunAset->kode_akun] ?? null;
+        $rows = DB::table('pembukuan_aset_penyusutan')->where('aset_id',$aset->id)->orderBy('periode')->get();
+        $last = $rows->last();
+        if ($kode && (!$last || ($rows->count() < (int)$last->masa_manfaat && $last->periode < substr($tanggal,0,7)))) $fail('Selesaikan penyusutan sampai bulan pelepasan terlebih dahulu.');
+        foreach ($rows as $row) {
+            $trx = \App\Models\PembukuanTransaksi::find($row->transaksi_id);
+            if (!$trx || $trx->status!=='aktif' || $trx->sumber_kunci!=='aset:'.$aset->id.':susut:'.$row->periode || $trx->tanggal_transaksi->format('Y-m-d') > $tanggal) $fail('Tanggal atau jurnal penyusutan tidak sesuai.');
+        }
+        $akumulasi = $last ? (string)$last->akumulasi : '0.00';
+        if (bccomp($akumulasi,'0',2)<0 || bccomp($akumulasi,$harga,2)>0 || (!$kode && $last)) $fail('Akumulasi penyusutan tidak valid.');
+        $buku = bcsub($harga,$akumulasi,2);
+        $jual = $data['jenis_pelepasan']==='jual';
+        $hasil = $jual ? bcadd((string)$data['nilai_penjualan'],'0',2) : '0.00';
+        if ($jual && !in_array($data['tujuan_penerimaan']??null,['kas','bank'],true)) $fail('Pilih tujuan penerimaan Kas atau Bank kantor.');
+        $selisih = bcsub($hasil,$buku,2);
+        $akun = static function ($kode,$kelompok,$normal) use ($fail) {
+            $a=PembukuanAkun::where('kode_akun',$kode)->where('kelompok_akun',$kelompok)->where('saldo_normal',$normal)->where('is_active',true)->where('is_posting',true)->first();
+            if (!$a) $fail('Akun jurnal pelepasan tidak tersedia: '.$kode);
+            return $a;
+        };
+        $jurnal=[];
+        $baris=static function($a,$d,$k) use (&$jurnal) { $jurnal[]=['akun_id'=>$a->id,'debit'=>$d,'kredit'=>$k]; };
+        if ($jual) $baris($akun($data['tujuan_penerimaan']==='kas'?'1110':'1120','aset','debit'),$hasil,'0');
+        if (bccomp($akumulasi,'0',2)>0) $baris($akun($kode,'aset','kredit'),$akumulasi,'0');
+        if (bccomp($selisih,'0',2)<0) $baris($akun('5950','beban','debit'),bcsub('0',$selisih,2),'0');
+        $baris($akunAset,'0',$harga);
+        if (bccomp($selisih,'0',2)>0) $baris($akun('4400','pendapatan','kredit'),'0',$selisih);
+        $trx=app(\App\Services\PembukuanJurnalService::class)->catat([
+            'request_id'=>(string)\Illuminate\Support\Str::uuid(), 'jenis_transaksi'=>'penyesuaian',
+            'tanggal_transaksi'=>$tanggal,'uraian'=>'Pelepasan aset '.$aset->nama_aset,'nomor_referensi'=>$aset->kode_aset,
+        ],$jurnal,$pengguna,['sumber_modul'=>'aset_pelepasan','sumber_id'=>$pelepasan->id,'sumber_kunci'=>'aset:'.$aset->id.':lepas']);
+        DB::table('pembukuan_aset_pelepasan')->where('id',$pelepasan->id)->update([
+            'transaksi_id'=>$trx->id,'akumulasi_penyusutan'=>$akumulasi,'nilai_buku'=>$buku,'laba_rugi'=>$selisih,
+        ]);
+    }
 
 public function pelepasan(
     Request $request,
@@ -1283,6 +1370,8 @@ public function pelepasan(
             'gt:0',
         ],
 
+        'tujuan_penerimaan' => ['nullable','in:kas,bank'],
+
         'nama_penerima' => [
             'exclude_unless:jenis_pelepasan,jual,hibah',
             'nullable',
@@ -1334,6 +1423,10 @@ public function pelepasan(
             'Data aset telah berubah. Muat ulang halaman.'
         );
 
+
+        if ($aset->peruntukan === 'usaha' && !\App\Models\PembukuanTransaksi::where('sumber_kunci', 'aset:'.$aset->id.':buat')->where('status','aktif')->exists()) {
+            throw ValidationException::withMessages(['jenis_pelepasan'=>'Aset usaha lama harus direkonsiliasi terlebih dahulu.']);
+        }
 
         // VALIDASI PELEPASAN SEBELUMNYA
 
@@ -1428,6 +1521,10 @@ public function pelepasan(
 
         ]);
 
+
+        if ($aset->peruntukan === 'usaha') {
+            $this->catatJurnalPelepasan($aset, $pelepasan, $data, $pengguna);
+        }
 
         // PERUBAHAN STATUS ASET
 

@@ -5,12 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\ClientIndividual;
 use App\Models\Regency;
 use Illuminate\Http\Request;
+use App\Services\Tenancy\ClientIndividualTenant;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class ClientIndividualController extends Controller
 {
     
 public function index(Request $request)
 {
+    $tenant = app(ClientIndividualTenant::class)->resolve();
     // Pencarian teks
     $search = trim((string) $request->query('search', ''));
 
@@ -18,7 +22,7 @@ public function index(Request $request)
     $regencyId = $request->query('regency_id');
 
     // Ambil daftar klien beserta wilayahnya
-    $clients = ClientIndividual::query()
+    $clients = ClientIndividual::query()->where('tenant_id', $tenant)
         ->with('regency')
 
         // Pencarian nama, alamat, NIK, email, HP
@@ -50,9 +54,9 @@ public function index(Request $request)
         ->get();
 
     // Statistik dashboard
-    $totalClients = ClientIndividual::count();
+    $totalClients = ClientIndividual::where('tenant_id', $tenant)->count();
 
-    $newClients = ClientIndividual::where(
+    $newClients = ClientIndividual::where('tenant_id', $tenant)->where(
         'created_at',
         '>=',
         now()->startOfMonth()
@@ -72,11 +76,13 @@ public function index(Request $request)
 
 public function create()
 {
+    app(ClientIndividualTenant::class)->resolve();
     return view('input-data.klien.perorangan.create');
 }
 
 public function store(Request $request)
 {
+    $tenant = app(ClientIndividualTenant::class)->resolve();
     $validated = $request->validate([
         'nama' => 'required|string|max:255',
         'tempat_lahir' => 'nullable|string|max:255',
@@ -105,12 +111,15 @@ public function store(Request $request)
     if ($request->hasFile('dokumen')) {
         $validated['dokumen_path'] = $request
             ->file('dokumen')
-            ->store('klien-perorangan', 'public');
+            ->store('klien-perorangan/tenant-'.$tenant, 'local');
+        abort_unless($validated['dokumen_path'], 500);
     }
 
     unset($validated['dokumen']);
 
-    ClientIndividual::create($validated);
+    $client = new ClientIndividual($validated);
+    $client->tenant_id = $tenant;
+    $client->save();
 
    return redirect()
     ->route('input-data.klien-perorangan')
@@ -120,6 +129,7 @@ public function store(Request $request)
 
 public function show(ClientIndividual $client)
 {
+    $tenant = $this->authorizeClient($client);
     $client->load([
         'province',
         'regency',
@@ -135,6 +145,7 @@ public function show(ClientIndividual $client)
 
 public function print(ClientIndividual $client)
 {
+    $tenant = $this->authorizeClient($client);
     $client->load([
         'province',
         'regency',
@@ -150,6 +161,7 @@ public function print(ClientIndividual $client)
 
 public function edit(ClientIndividual $client)
 {
+    $tenant = $this->authorizeClient($client);
     return view(
         'input-data.klien.perorangan.edit',
         compact('client')
@@ -158,6 +170,7 @@ public function edit(ClientIndividual $client)
 
 public function update(Request $request, ClientIndividual $client)
 {
+    $tenant = $this->authorizeClient($client);
     $validated = $request->validate([
         'nama' => 'required|string|max:255',
         'tempat_lahir' => 'nullable|string|max:255',
@@ -186,7 +199,8 @@ public function update(Request $request, ClientIndividual $client)
     if ($request->hasFile('dokumen')) {
         $validated['dokumen_path'] = $request
             ->file('dokumen')
-            ->store('klien-perorangan', 'public');
+            ->store('klien-perorangan/tenant-'.$tenant, 'local');
+        abort_unless($validated['dokumen_path'], 500);
     }
 
     unset($validated['dokumen']);
@@ -200,13 +214,11 @@ public function update(Request $request, ClientIndividual $client)
 
 public function destroy(ClientIndividual $client)
 {
-    // Hapus dokumen yang tersimpan, jika ada.
-    if ($client->dokumen_path) {
-        \Illuminate\Support\Facades\Storage::disk('public')
-            ->delete($client->dokumen_path);
+    $tenant = $this->authorizeClient($client);
+    foreach (['estimasi_biaya', 'order_pekerjaan', 'tanda_terima', 'serah_terima'] as $table) {
+        abort_if(DB::table($table)->where('jenis_klien', 'perorangan')->where('klien_id', $client->id)->exists(), 409, 'Klien masih memiliki referensi pekerjaan.');
     }
-
-    // Hapus data klien dari database.
+    // Preserve files for later retention reconciliation; never delete legacy public files here.
     $client->delete();
 
     return redirect()
@@ -214,4 +226,26 @@ public function destroy(ClientIndividual $client)
         ->with('success', 'Data klien berhasil dihapus.');
 }
 
+private function authorizeClient(ClientIndividual $client): int
+{
+    $tenant = app(ClientIndividualTenant::class)->resolve();
+    abort_unless((int) $client->tenant_id === $tenant, 403);
+    return $tenant;
+}
+
+public function document(ClientIndividual $client)
+{
+    $tenant = $this->authorizeClient($client);
+    $path = $client->dokumen_path;
+    abort_unless(is_string($path) && $path !== '' && !str_contains($path, '..') && !str_contains($path, chr(92)), 404);
+    $private = 'klien-perorangan/tenant-'.$tenant.'/';
+    if (str_starts_with($path, $private) && basename($path) === substr($path, strlen($private))) {
+        $disk = Storage::disk('local');
+    } else {
+        abort_unless($tenant === 1 && preg_match('~^klien-perorangan/[^/]+$~D', $path), 404);
+        $disk = Storage::disk('public');
+    }
+    abort_unless($disk->exists($path), 404);
+    return $disk->download($path);
+}
 }

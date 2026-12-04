@@ -142,6 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (container && tombolTambah && template) {
 
         let nextIndex = 0;
+        const existingLinks = JSON.parse(container.dataset.links || '{}');
 
         // --------------------------------------
         // PERBARUI NOMOR URUT
@@ -168,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // TAMBAH AKTA PERUBAHAN
         // --------------------------------------
 
-        function tambahAkta() {
+        function tambahAkta(data = {}) {
 
             const fragment =
                 template.content.cloneNode(true);
@@ -190,6 +191,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 input.name =
                     `akta_perubahan[${index}][${field}]`;
+                if (input.type !== 'file' && input.tagName !== 'SELECT') {
+                    input.value = data[field] ?? '';
+                }
             });
 
             // ----------------------------------
@@ -216,6 +220,36 @@ document.addEventListener('DOMContentLoaded', () => {
                 province,
                 regency
             );
+
+            if (data.id != null && /^\d+$/.test(String(data.id))) {
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = `akta_perubahan[${index}][id]`;
+                hidden.value = String(data.id);
+                item.appendChild(hidden);
+                const links = item.querySelector('.existing-file-links');
+                if (links) for (const doc of existingLinks[String(data.id)] || []) {
+                    const a = document.createElement('a');
+                    a.href = doc.url;
+                    a.textContent = `Lihat ${doc.label} tersimpan`;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    links.append(a, document.createElement('br'));
+                }
+            }
+            if (province && regency && data.province_id) {
+                province.value = String(data.province_id);
+                const selected = province.value;
+                if (selected) {
+                    let changed = false;
+                    province.addEventListener('change', () => { changed = true; });
+                    loadDropdown(regency, `/wilayah/regencies/${encodeURIComponent(selected)}`,
+                        'Pilih Kabupaten/Kota', () => !changed && province.value === selected)
+                        .then(() => {
+                            if (!changed && province.value === selected) regency.value = String(data.regency_id ?? '');
+                        });
+                }
+            }
 
             // ----------------------------------
             // HAPUS AKTA PERUBAHAN
@@ -247,6 +281,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         });
 
                         if (result.isConfirmed) {
+                            const deleted = document.getElementById('deletedAktaInputs');
+                            if (deleted && data.id != null && /^\d+$/.test(String(data.id))) {
+                                const hidden = document.createElement('input');
+                                hidden.type = 'hidden';
+                                hidden.name = 'deleted_akta_ids[]';
+                                hidden.value = String(data.id);
+                                deleted.appendChild(hidden);
+                            }
                             item.remove();
                             perbaruiNomor();
                         }
@@ -257,6 +299,13 @@ document.addEventListener('DOMContentLoaded', () => {
             container.appendChild(item);
 
             perbaruiNomor();
+        }
+
+        if (container.dataset.existing) {
+            const rows = JSON.parse(container.dataset.existing);
+            if (Array.isArray(rows)) for (const row of rows) {
+                if (row && typeof row === 'object' && !Array.isArray(row)) tambahAkta(row);
+            }
         }
 
         tombolTambah.addEventListener(
@@ -440,7 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // TAMBAH CONTACT PERSON
         // --------------------------------------
 
-        function tambahContactPerson() {
+        function tambahContactPerson(data = {}) {
 
             const fragment =
                 contactTemplate.content.cloneNode(true);
@@ -461,7 +510,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 input.name =
                     `contact_persons[${index}][${field}]`;
+                if (typeof data[field] === 'string' || typeof data[field] === 'number') {
+                    input.value = String(data[field]);
+                }
+                if (field === 'no_telp') input.maxLength = 20;
             });
+
+            const existingId = /^\d+$/.test(String(data.id ?? '')) ? String(data.id) : '';
+            if (existingId) {
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = `contact_persons[${index}][id]`;
+                hidden.value = existingId;
+                item.appendChild(hidden);
+            }
 
             // ----------------------------------
             // HAPUS CONTACT PERSON
@@ -493,6 +555,15 @@ document.addEventListener('DOMContentLoaded', () => {
                         });
 
                         if (result.isConfirmed) {
+                            if (existingId) {
+                                const deleted = document.getElementById('deletedContactInputs');
+                                if (!deleted) return;
+                                const hidden = document.createElement('input');
+                                hidden.type = 'hidden';
+                                hidden.name = 'deleted_contact_ids[]';
+                                hidden.value = existingId;
+                                deleted.appendChild(hidden);
+                            }
                             item.remove();
                             perbaruiNomorContact();
                         }
@@ -503,6 +574,13 @@ document.addEventListener('DOMContentLoaded', () => {
             contactContainer.appendChild(item);
 
             perbaruiNomorContact();
+        }
+
+        if (contactContainer.dataset.existing) {
+            const rows = JSON.parse(contactContainer.dataset.existing);
+            if (Array.isArray(rows)) rows.forEach(row => {
+                if (row && typeof row === 'object' && !Array.isArray(row)) tambahContactPerson(row);
+            });
         }
 
         btnTambahContact.addEventListener(

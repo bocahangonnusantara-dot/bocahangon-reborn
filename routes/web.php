@@ -24,6 +24,9 @@ use App\Http\Controllers\PembukuanAkunPemasukanController;
 use App\Http\Controllers\PembukuanAkunPengeluaranController;
 use App\Http\Controllers\PembukuanAkunHutangController;
 use App\Http\Controllers\PembukuanAkunPiutangController;
+use App\Http\Controllers\PembukuanDataHutangController;
+use App\Http\Controllers\PembukuanDataPiutangController;
+
 
 // AUTENTIKASI
 
@@ -36,7 +39,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->
 // HALAMAN INTERNAL (WAJIB LOGIN)
 Route::middleware('auth')->group(function () {
     // BERANDA
-    Route::view('/', 'beranda')->name('beranda');
+    Route::get('/', [\App\Http\Controllers\BerandaController::class, 'index'])->name('beranda');
     // INPUT DATA
     Route::view('/input-data', 'input-data.index')->name('input-data');
 
@@ -81,6 +84,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/input-data/klien-perorangan/{client}/edit', [ClientIndividualController::class, 'edit'])->name('input-data.klien-perorangan.edit');
     Route::put('/input-data/klien-perorangan/{client}', [ClientIndividualController::class, 'update'])->name('input-data.klien-perorangan.update');
     Route::delete('/input-data/klien-perorangan/{client}', [ClientIndividualController::class, 'destroy'])->name('input-data.klien-perorangan.destroy');
+    Route::get('/input-data/klien-perorangan/{client}/document', [ClientIndividualController::class, 'document'])->name('input-data.klien-perorangan.document');
     Route::get('/input-data/klien-perorangan/{client}/print', [ClientIndividualController::class, 'print'])->name('input-data.klien-perorangan.print');
 
     // KLIEN BADAN HUKUM
@@ -88,6 +92,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/input-data/klien-badan-hukum/create', [KlienBadanHukumController::class, 'create'])->name('input-data.klien-badan-hukum.create');
     Route::post('/input-data/klien-badan-hukum', [KlienBadanHukumController::class, 'store'])->name('input-data.klien-badan-hukum.store');
     Route::get('/input-data/klien-badan-hukum/{client}', [KlienBadanHukumController::class, 'show'])->name('input-data.klien-badan-hukum.show');
+    Route::get('/input-data/klien-badan-hukum/{client}/document/{kind}/{record}/{field}', [KlienBadanHukumController::class, 'document'])->name('input-data.klien-badan-hukum.document');
     Route::get('/input-data/klien-badan-hukum/{client}/edit', [KlienBadanHukumController::class, 'edit'])->name('input-data.klien-badan-hukum.edit');
     Route::put('/input-data/klien-badan-hukum/{client}', [KlienBadanHukumController::class, 'update'])->name('input-data.klien-badan-hukum.update');
     Route::delete('/input-data/klien-badan-hukum/{client}', [KlienBadanHukumController::class, 'destroy'])->name('input-data.klien-badan-hukum.destroy');
@@ -1451,9 +1456,7 @@ Route::prefix('order/serah-terima')
 // PEMBUKUAN
 // ==========================================
 
-Route::get('/pembukuan', function () {
-    return view('pembukuan.index');
-})->name('pembukuan');
+Route::get('/pembukuan', [\App\Http\Controllers\PembukuanDashboardController::class, 'index'])->middleware('auth')->name('pembukuan');
 
 // ==========================================
 // PEMBUKUAN - AKUN
@@ -1464,6 +1467,193 @@ Route::get('/pembukuan/akun', function () {
     return view('pembukuan.akun.index');
 
 })->name('pembukuan.akun');
+
+// ==========================================
+// PEMBUKUAN - DATA
+// ==========================================
+
+Route::get('/pembukuan/data', function () {
+
+    return view('pembukuan.data.index');
+
+})->name('pembukuan.data');
+
+Route::get('/pembukuan/data/dana-titipan', [\App\Http\Controllers\PembukuanDanaTitipanController::class, 'index'])->middleware('auth')->name('pembukuan.data.dana-titipan');
+Route::post('/pembukuan/data/dana-titipan/pratinjau', [\App\Http\Controllers\PembukuanDanaTitipanController::class, 'preview'])->middleware('auth')->name('pembukuan.data.dana-titipan.preview');
+
+// ==========================================
+// PEMBUKUAN - TRANSAKSI
+// ==========================================
+
+Route::get('/pembukuan/transaksi', function () {
+
+    return view('pembukuan.transaksi.index');
+
+})->middleware('auth')->name('pembukuan.transaksi');
+
+Route::prefix('pembukuan/transaksi')->name('pembukuan.transaksi.')->middleware('auth')->group(function () {
+    foreach (['pemasukan','pengeluaran','tambah-modal','tarik-modal','penyesuaian','modal-awal'] as $slug) {
+        Route::get($slug, [\App\Http\Controllers\PembukuanTransaksiController::class, 'index'])->name($slug);
+        Route::get($slug.'/tambah', [\App\Http\Controllers\PembukuanTransaksiController::class, 'create'])->name($slug.'.create');
+        Route::post($slug, [\App\Http\Controllers\PembukuanTransaksiController::class, 'store'])->name($slug.'.store');
+        Route::post($slug.'/{transaksiId}/batalkan', [\App\Http\Controllers\PembukuanTransaksiController::class, 'batalkan'])->whereNumber('transaksiId')->name($slug.'.batalkan');
+        Route::get($slug.'/{transaksiId}', [\App\Http\Controllers\PembukuanTransaksiController::class, 'show'])->whereNumber('transaksiId')->name($slug.'.show');
+    }
+});
+
+// ==========================================
+// PEMBUKUAN - DATA HUTANG
+// ==========================================
+
+Route::prefix('pembukuan/data/hutang')
+    ->name('pembukuan.data.hutang')
+    ->group(function () {
+
+        // 01. Dashboard Data Hutang
+
+        Route::get(
+            '/',
+            [PembukuanDataHutangController::class, 'index']
+        )->name('');
+
+
+        // 02. Form Tambah Data Hutang
+
+        Route::get(
+            '/tambah',
+            [PembukuanDataHutangController::class, 'create']
+        )->name('.create');
+
+
+                // 03. Simpan Data Hutang
+
+        Route::post(
+            '/',
+            [PembukuanDataHutangController::class, 'store']
+        )->name('.store');
+
+
+        // 04. Detail Data Hutang
+
+        Route::get(
+            '/{hutangId}',
+            [PembukuanDataHutangController::class, 'show']
+        )->whereNumber('hutangId')
+         ->name('.show');
+
+
+        // 05. Form Edit Data Hutang
+
+        Route::get(
+            '/{hutangId}/edit',
+            [PembukuanDataHutangController::class, 'edit']
+        )->whereNumber('hutangId')
+         ->name('.edit');
+         
+// 06. Update Data Hutang
+
+Route::put(
+    '/{hutangId}',
+    [PembukuanDataHutangController::class, 'update']
+)->whereNumber('hutangId')
+ ->name('.update');
+
+ // 07. Form Catat Pembayaran Hutang
+
+        Route::get(
+            '/{hutangId}/pembayaran/tambah',
+            [PembukuanDataHutangController::class, 'createPembayaran']
+        )->whereNumber('hutangId')
+         ->name('.pembayaran.create');
+
+
+        // 08. Simpan Pembayaran Hutang
+
+        Route::post(
+            '/{hutangId}/pembayaran',
+            [PembukuanDataHutangController::class, 'storePembayaran']
+        )->whereNumber('hutangId')
+         ->name('.pembayaran.store');
+
+    });
+// ==========================================
+// PEMBUKUAN - DATA PIUTANG
+// ==========================================
+
+Route::prefix('pembukuan/data/piutang')
+    ->name('pembukuan.data.piutang')
+    ->middleware('auth')
+    ->group(function () {
+
+        // 01. Dashboard Data Piutang
+
+        Route::get(
+            '/',
+            [PembukuanDataPiutangController::class, 'index']
+        )->name('');
+
+
+        // 02. Form Tambah Data Piutang
+
+        Route::get(
+            '/tambah',
+            [PembukuanDataPiutangController::class, 'create']
+        )->name('.create');
+
+
+        // 03. Simpan Data Piutang
+
+        Route::post(
+            '/',
+            [PembukuanDataPiutangController::class, 'store']
+        )->name('.store');
+
+
+        // 04. Detail Data Piutang
+
+        Route::get(
+            '/{piutangId}',
+            [PembukuanDataPiutangController::class, 'show']
+        )->whereNumber('piutangId')
+         ->name('.show');
+
+
+        // 05. Form Edit Data Piutang
+
+        Route::get(
+            '/{piutangId}/edit',
+            [PembukuanDataPiutangController::class, 'edit']
+        )->whereNumber('piutangId')
+         ->name('.edit');
+
+
+        // 06. Simpan Perubahan Data Piutang
+
+        Route::put(
+            '/{piutangId}',
+            [PembukuanDataPiutangController::class, 'update']
+        )->whereNumber('piutangId')
+         ->name('.update');
+
+
+        // 07. Form Catat Penerimaan Piutang
+
+        Route::get(
+            '/{piutangId}/penerimaan/tambah',
+            [PembukuanDataPiutangController::class, 'createPenerimaan']
+        )->whereNumber('piutangId')
+         ->name('.penerimaan.create');
+
+
+        // 08. Simpan Penerimaan Piutang
+
+        Route::post(
+            '/{piutangId}/penerimaan',
+            [PembukuanDataPiutangController::class, 'storePenerimaan']
+        )->whereNumber('piutangId')
+         ->name('.penerimaan.store');
+
+    });
 
 
 Route::prefix('pembukuan/akun/aset')
@@ -1524,7 +1714,9 @@ Route::delete(
 )->whereNumber('asetId')
  ->name('.destroy');
 
- // PELEPASAN ASET
+ Route::post('/{asetId}/penyusutan', [\App\Http\Controllers\PembukuanPenyusutanAsetController::class, 'store'])->whereNumber('asetId')->name('.penyusutan');
+
+// PELEPASAN ASET
 
 Route::post(
     '/{asetId}/pelepasan',
@@ -1538,14 +1730,45 @@ Route::post(
 // MENU UTAMA
 // ==========================================
 
+Route::get('/peraturan', [\App\Http\Controllers\PeraturanController::class, 'index'])->name('peraturan');
+Route::middleware('auth')->group(function () {
+    Route::get('/peraturan/tambah', [\App\Http\Controllers\PeraturanController::class, 'create'])->name('peraturan.create');
+    Route::post('/peraturan', [\App\Http\Controllers\PeraturanController::class, 'store'])->name('peraturan.store');
+    Route::get('/peraturan/{peraturan}/edit', [\App\Http\Controllers\PeraturanController::class, 'edit'])->whereNumber('peraturan')->name('peraturan.edit');
+    Route::put('/peraturan/{peraturan}', [\App\Http\Controllers\PeraturanController::class, 'update'])->whereNumber('peraturan')->name('peraturan.update');
+    Route::get('/peraturan/{peraturan}/pdf', [\App\Http\Controllers\PeraturanController::class, 'pdf'])->whereNumber('peraturan')->name('peraturan.pdf');
+    Route::get('/peraturan/{peraturan}/download', [\App\Http\Controllers\PeraturanController::class, 'download'])->whereNumber('peraturan')->name('peraturan.download');
+    Route::delete('/peraturan/{peraturan}', [\App\Http\Controllers\PeraturanController::class, 'destroy'])->whereNumber('peraturan')->name('peraturan.destroy');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/peraturan/kategori', [\App\Http\Controllers\PeraturanKategoriController::class, 'index'])->name('peraturan.kategori');
+    Route::get('/peraturan/kategori/tambah', [\App\Http\Controllers\PeraturanKategoriController::class, 'create'])->name('peraturan.kategori.create');
+    Route::post('/peraturan/kategori', [\App\Http\Controllers\PeraturanKategoriController::class, 'store'])->name('peraturan.kategori.store');
+    Route::get('/peraturan/kategori/{kategori}/edit', [\App\Http\Controllers\PeraturanKategoriController::class, 'edit'])->whereNumber('kategori')->name('peraturan.kategori.edit');
+    Route::put('/peraturan/kategori/{kategori}', [\App\Http\Controllers\PeraturanKategoriController::class, 'update'])->whereNumber('kategori')->name('peraturan.kategori.update');
+});
+
+Route::get('/link', [\App\Http\Controllers\LinkController::class, 'index'])->name('link');
+Route::middleware('auth')->group(function () {
+    Route::get('/link/kategori', [\App\Http\Controllers\LinkController::class, 'manage'])->name('link.kategori');
+    Route::post('/link/kategori', [\App\Http\Controllers\LinkController::class, 'categorySave'])->name('link.kategori.store');
+    Route::put('/link/kategori/{id}', [\App\Http\Controllers\LinkController::class, 'categorySave'])->whereNumber('id')->name('link.kategori.update');
+    Route::get('/link/tambah', [\App\Http\Controllers\LinkController::class, 'form'])->name('link.create');
+    Route::post('/link', [\App\Http\Controllers\LinkController::class, 'save'])->name('link.store');
+    Route::get('/link/{id}/edit', [\App\Http\Controllers\LinkController::class, 'form'])->whereNumber('id')->name('link.edit');
+    Route::put('/link/{id}', [\App\Http\Controllers\LinkController::class, 'save'])->whereNumber('id')->name('link.update');
+    Route::delete('/link/{id}', [\App\Http\Controllers\LinkController::class, 'destroy'])->whereNumber('id')->name('link.destroy');
+    Route::post('/link/{id}/favorite', [\App\Http\Controllers\LinkController::class, 'favorite'])->whereNumber('id')->name('link.favorite');
+    Route::post('/link/pulihkan', [\App\Http\Controllers\LinkController::class, 'restore'])->name('link.restore');
+});
+
 $modul = [
     'proses' => 'Proses',
     'pendaftaran' => 'Pendaftaran',
     'monitoring' => 'Monitoring',
     'surat-surat' => 'Surat-Surat',
     'laporan-bulanan' => 'Laporan Bulanan',
-    'peraturan' => 'Peraturan',
-    'link' => 'Link',
     'kbli' => 'KBLI',
 ];
 
@@ -1859,3 +2082,60 @@ Route::prefix('pembukuan/akun/piutang')
         Route::get('/villages/{districtId}', [WilayahController::class, 'villages'])->name('villages');
     });
 });
+
+Route::middleware('auth')->prefix('pembukuan/laporan-jurnal')->name('pembukuan.laporan-jurnal')->group(function () {
+    Route::get('/', [\App\Http\Controllers\PembukuanLaporanJurnalController::class, 'index']);
+    Route::get('/buku-besar', [\App\Http\Controllers\PembukuanLaporanJurnalController::class, 'bukuBesar'])->name('.buku-besar');
+    Route::get('/neraca-saldo', [\App\Http\Controllers\PembukuanLaporanJurnalController::class, 'neracaSaldo'])->name('.neraca-saldo');
+    Route::get('/neraca', [\App\Http\Controllers\PembukuanLaporanJurnalController::class, 'neraca'])->name('.neraca');
+    Route::get('/rugi-laba', [\App\Http\Controllers\PembukuanLaporanJurnalController::class, 'rugiLaba'])->name('.rugi-laba');
+    Route::get('/informasi-saldo', [\App\Http\Controllers\PembukuanLaporanJurnalController::class, 'informasiSaldo'])->name('.informasi-saldo');
+    Route::get('/laporan-bulanan', [\App\Http\Controllers\PembukuanLaporanJurnalController::class, 'laporanBulanan'])->name('.laporan-bulanan');
+    Route::get('/laporan-tahunan', [\App\Http\Controllers\PembukuanLaporanJurnalController::class, 'laporanTahunan'])->name('.laporan-tahunan');
+});
+
+Route::middleware('auth')->prefix('pembukuan/spt-tahunan')->name('pembukuan.spt-tahunan')->group(function () {
+    Route::get('/', [\App\Http\Controllers\PembukuanSptTahunanController::class, 'index']);
+    Route::post('/', [\App\Http\Controllers\PembukuanSptTahunanController::class, 'store'])->name('.store');
+    Route::get('/{spt}', [\App\Http\Controllers\PembukuanSptTahunanController::class, 'show'])->name('.show');
+    Route::get('/{spt}/edit', [\App\Http\Controllers\PembukuanSptTahunanController::class, 'edit'])->name('.edit');
+    Route::get('/{spt}/finalisasi', [\App\Http\Controllers\PembukuanSptFinalisasiController::class,'index'])->name('.finalisasi');
+    Route::post('/{spt}/finalisasi', [\App\Http\Controllers\PembukuanSptFinalisasiController::class,'finalize'])->name('.finalize');
+    Route::post('/{spt}/pelaporan', [\App\Http\Controllers\PembukuanSptFinalisasiController::class,'report'])->name('.report');
+    Route::get('/{spt}/bpe', [\App\Http\Controllers\PembukuanSptFinalisasiController::class,'download'])->name('.bpe');
+    Route::get('/{spt}/rekap-final', [\App\Http\Controllers\PembukuanSptFinalisasiController::class,'pdf'])->name('.rekap');
+    Route::put('/{spt}', [\App\Http\Controllers\PembukuanSptTahunanController::class, 'update'])->name('.update');
+    Route::get('/{spt}/bukti-potong', [\App\Http\Controllers\PembukuanSptBuktiPotongController::class,'index'])->name('.bukti-potong');
+    Route::post('/{spt}/bukti-potong', [\App\Http\Controllers\PembukuanSptBuktiPotongController::class,'save'])->name('.bukti-potong.save');
+    Route::post('/{spt}/bukti-potong/{bukti}/status', [\App\Http\Controllers\PembukuanSptBuktiPotongController::class,'status'])->name('.bukti-potong.status');
+    Route::get('/{spt}/bukti-potong/{bukti}/dokumen', [\App\Http\Controllers\PembukuanSptBuktiPotongController::class,'download'])->name('.bukti-potong.download');
+    Route::get('/{spt}/pph25', [\App\Http\Controllers\PembukuanSptPph25Controller::class,'index'])->name('.pph25');
+    Route::post('/{spt}/pph25', [\App\Http\Controllers\PembukuanSptPph25Controller::class,'save'])->name('.pph25.save');
+    Route::post('/{spt}/pph25/{bukti}/status', [\App\Http\Controllers\PembukuanSptPph25Controller::class,'status'])->name('.pph25.status');
+    Route::get('/{spt}/pph25/{bukti}/dokumen', [\App\Http\Controllers\PembukuanSptPph25Controller::class,'download'])->name('.pph25.download');
+    Route::get('/{spt}/harta', [\App\Http\Controllers\PembukuanSptHartaController::class,'index'])->name('.harta');
+    Route::post('/{spt}/harta/sinkronisasi', [\App\Http\Controllers\PembukuanSptHartaController::class,'sync'])->name('.harta.sync');
+    Route::post('/{spt}/harta', [\App\Http\Controllers\PembukuanSptHartaController::class,'save'])->name('.harta.save');
+    Route::delete('/{spt}/harta/{harta}', [\App\Http\Controllers\PembukuanSptHartaController::class,'remove'])->name('.harta.remove');
+    Route::get('/{spt}/hutang', [\App\Http\Controllers\PembukuanSptHutangController::class,'index'])->name('.hutang');
+    Route::post('/{spt}/hutang/sinkronisasi', [\App\Http\Controllers\PembukuanSptHutangController::class,'sync'])->name('.hutang.sync');
+    Route::post('/{spt}/hutang', [\App\Http\Controllers\PembukuanSptHutangController::class,'save'])->name('.hutang.save');
+    Route::delete('/{spt}/hutang/{hutang}', [\App\Http\Controllers\PembukuanSptHutangController::class,'remove'])->name('.hutang.remove');
+});
+
+Route::middleware('auth')->prefix('pembukuan/slip-gaji')->name('pembukuan.slip-gaji')->group(function(){
+ Route::get('/', [\App\Http\Controllers\PembukuanSlipGajiController::class,'index']);
+ Route::get('/buat', [\App\Http\Controllers\PembukuanSlipGajiController::class,'create'])->name('.create');
+ Route::post('/', [\App\Http\Controllers\PembukuanSlipGajiController::class,'store'])->name('.store');
+ Route::get('/{slip}', [\App\Http\Controllers\PembukuanSlipGajiController::class,'show'])->whereNumber('slip')->name('.show');
+ Route::get('/{slip}/edit', [\App\Http\Controllers\PembukuanSlipGajiController::class,'edit'])->whereNumber('slip')->name('.edit');
+ Route::get('/{slip}/pembayaran', [\App\Http\Controllers\PembukuanSlipGajiController::class,'pembayaran'])->whereNumber('slip')->name('.pembayaran');
+ Route::post('/{slip}/pembayaran/periksa', [\App\Http\Controllers\PembukuanSlipGajiController::class,'periksaPembayaran'])->whereNumber('slip')->name('.pembayaran.periksa');
+ Route::post('/{slip}/pembayaran', [\App\Http\Controllers\PembukuanSlipGajiController::class,'simpanPembayaran'])->whereNumber('slip')->name('.pembayaran.simpan');
+ Route::get('/{slip}/preview', [\App\Http\Controllers\PembukuanSlipGajiController::class,'preview'])->whereNumber('slip')->name('.preview');
+ Route::get('/{slip}/pdf', [\App\Http\Controllers\PembukuanSlipGajiController::class,'pdf'])->whereNumber('slip')->name('.pdf');
+ Route::get('/{slip}/cetak', [\App\Http\Controllers\PembukuanSlipGajiController::class,'cetak'])->whereNumber('slip')->name('.cetak');
+ Route::put('/{slip}', [\App\Http\Controllers\PembukuanSlipGajiController::class,'update'])->whereNumber('slip')->name('.update');
+});
+
+Route::post('/pembukuan/data/dana-titipan/simpan', [\App\Http\Controllers\PembukuanDanaTitipanController::class, 'store'])->middleware('auth')->name('pembukuan.data.dana-titipan.store');

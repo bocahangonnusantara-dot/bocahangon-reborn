@@ -21,8 +21,14 @@
         12 => 'Desember',
     ];
 
-    $bulanAktif = now()->month;
-    $tahunAktif = now()->year;
+    $nilaiStatistik = array_map(fn($k) => $ringkasan[$k], ['saldoAkhir','masuk','keluar','hasil','hutang','piutang']);
+    $rupiah = static function ($nilai) {
+        $parts = explode('.', ltrim((string)$nilai, '-'), 2);
+        $angka = preg_replace('/\B(?=(\d{3})+(?!\d))/', '.', $parts[0]);
+        $sen = str_pad($parts[1] ?? '', 2, '0');
+        return (str_starts_with((string)$nilai, '-') ? '-' : '').'Rp '.$angka.($sen !== '00' ? ','.$sen : '');
+    };
+    $maksGrafik = max(1, ...array_map(fn($r) => max((float)$r['masuk'], (float)$r['keluar']), array_values($grafik)));
 
     $statistik = [
         [
@@ -35,13 +41,13 @@
             'nama' => 'Total Pemasukan',
             'icon' => '📈',
             'warna' => 'hijau',
-            'keterangan' => 'Pemasukan pada periode terpilih',
+            'keterangan' => 'Arus kas masuk pada periode terpilih',
         ],
         [
             'nama' => 'Total Pengeluaran',
             'icon' => '📉',
             'warna' => 'merah',
-            'keterangan' => 'Pengeluaran pada periode terpilih',
+            'keterangan' => 'Arus kas keluar pada periode terpilih',
         ],
         [
             'nama' => 'Laba / Rugi',
@@ -71,29 +77,34 @@
     'route' => 'pembukuan.akun',
 ],
         [
-            'nama' => 'Data',
-            'icon' => '📁',
-            'deskripsi' => 'Pengelolaan data hutang dan piutang.',
-        ],
+    'nama' => 'Data',
+    'icon' => '📁',
+    'deskripsi' => 'Pengelolaan data hutang dan piutang.',
+    'route' => 'pembukuan.data',
+],
         [
-            'nama' => 'Transaksi',
-            'icon' => '💳',
-            'deskripsi' => 'Pencatatan transaksi keuangan kantor.',
-        ],
+    'nama' => 'Transaksi',
+    'icon' => '💳',
+    'deskripsi' => 'Pencatatan transaksi keuangan kantor.',
+    'route' => 'pembukuan.transaksi',
+],
         [
             'nama' => 'Laporan Jurnal',
             'icon' => '📊',
             'deskripsi' => 'Pengelolaan jurnal dan laporan keuangan.',
+            'route' => 'pembukuan.laporan-jurnal',
         ],
         [
             'nama' => 'SPT Tahunan',
             'icon' => '📑',
             'deskripsi' => 'Pengelolaan pelaporan pajak tahunan.',
+            'route' => 'pembukuan.spt-tahunan',
         ],
         [
             'nama' => 'Slip Gaji',
             'icon' => '💵',
             'deskripsi' => 'Pembuatan dan pengelolaan slip gaji.',
+            'route' => 'pembukuan.slip-gaji',
         ],
     ];
 @endphp
@@ -167,8 +178,8 @@
 
                 <select id="pembukuanTahun">
 
-                    @for ($tahun = $tahunAktif;
-                          $tahun >= $tahunAktif - 10;
+                    @for ($tahun = now()->year;
+                          $tahun >= now()->year - 10;
                           $tahun--)
 
                         <option value="{{ $tahun }}"
@@ -203,7 +214,7 @@
 
     <div class="pembukuan-statistik-grid">
 
-        @foreach ($statistik as $item)
+        @foreach ($statistik as $index => $item)
 
             <div class="pembukuan-statistik-card">
 
@@ -222,8 +233,8 @@
 
                 </div>
 
-                <div class="pembukuan-statistik-nilai">
-                    Rp —
+                <div class="pembukuan-statistik-nilai" title="{{ $item['keterangan'] }}" @if($index === 3 && bccomp($nilaiStatistik[$index], '0', 2) < 0) style="color:#b91c1c" @endif>
+                    {{ $rupiah($nilaiStatistik[$index]) }}
                 </div>
 
                 <div class="pembukuan-statistik-keterangan">
@@ -276,22 +287,18 @@
 
             <div class="pembukuan-grafik-area">
 
-                <div class="pembukuan-grafik-kosong">
-
-                    <div class="pembukuan-empty-icon">
-                        📊
+                @if(collect($grafik)->contains(fn($r) => bccomp($r['masuk'],'0',2) > 0 || bccomp($r['keluar'],'0',2) > 0))
+                    <div class="pembukuan-grafik-batang" aria-label="Arus kas bulanan">
+                        @foreach($grafik as $nomor => $r)
+                            <div class="pembukuan-grafik-pasangan" title="{{ $bulan[$nomor] }}: Masuk {{ $rupiah($r['masuk']) }}, Keluar {{ $rupiah($r['keluar']) }}">
+                                <span class="pembukuan-legenda-pemasukan" style="height:{{ 100*(float)$r['masuk']/$maksGrafik }}%"></span>
+                                <span class="pembukuan-legenda-pengeluaran" style="height:{{ 100*(float)$r['keluar']/$maksGrafik }}%"></span>
+                            </div>
+                        @endforeach
                     </div>
-
-                    <strong>
-                        Data keuangan belum tersedia
-                    </strong>
-
-                    <p>
-                        Grafik akan ditampilkan setelah
-                        modul transaksi terintegrasi.
-                    </p>
-
-                </div>
+                @else
+                    <div class="pembukuan-grafik-kosong"><div class="pembukuan-empty-icon">📊</div><strong>Belum ada arus kas pada tahun terpilih</strong></div>
+                @endif
 
             </div>
 
@@ -352,33 +359,15 @@
 </thead>
 
                 <tbody>
-
-                    <tr>
-
-                        <td colspan="3">
-
-                            <div class="pembukuan-table-empty">
-
-                                <div class="pembukuan-empty-icon">
-                                    📋
-                                </div>
-
-                                <strong>
-                                    Data transaksi belum tersedia
-                                </strong>
-
-                                <p>
-                                    Transaksi akan ditampilkan
-                                    setelah modul transaksi
-                                    terintegrasi.
-                                </p>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
+                    @forelse($transaksi as $trx)
+                        <tr>
+                            <td>{{ $trx->tanggal_transaksi->format('d-m-Y') }}</td>
+                            <td>{{ $trx->uraian }}<br><small>{{ $trx->nomor_transaksi }}@if($trx->status === 'dibatalkan') · Dibatalkan @endif @if($trx->transaksi_asal_id) · Pembalik @endif</small></td>
+                            <td class="pembukuan-text-right" title="Total debit jurnal (bukan arus kas)">{{ $rupiah($trx->total_nominal) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="3"><div class="pembukuan-table-empty"><div class="pembukuan-empty-icon">📋</div><strong>Belum ada transaksi pada periode terpilih</strong></div></td></tr>
+                    @endforelse
                 </tbody>
 
             </table>

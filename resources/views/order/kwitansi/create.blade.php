@@ -619,6 +619,41 @@
 
                 </div>
 
+
+        <details class="kwitansi-form-section" open id="kwitansiAlokasi">
+            <summary class="kwitansi-section-title"><span>6. Alokasi Pembayaran</span><span class="kwitansi-section-chevron">&#9662;</span></summary>
+            <div style="padding:16px">
+                @if ($alokasi['error'])
+                    <p role="alert">{{ $alokasi['error'] }}</p>
+                @else
+                    <p>Konfirmasi apakah setiap rincian merupakan dana titipan klien. Pilihan ini belum menentukan akun pendapatan atau jurnal.</p>
+                    <div class="kwitansi-form-group kwitansi-alokasi-metode"><label for="kwitansiMetodeAlokasi">Metode Alokasi</label>
+                    <select id="kwitansiMetodeAlokasi">
+                        <option value="prioritas_titipan">Prioritas Dana Titipan</option>
+                        <option value="proporsional">Proporsional</option>
+                        <option value="khusus">Alokasi Khusus</option>
+                        <option value="pelunasan" disabled>Pelunasan Otomatis</option>
+                    </select></div>
+                    <div style="overflow-x:auto;margin-top:12px">
+                        <table style="width:100%;border-collapse:collapse" class="kwitansi-alokasi-table kwitansi-alokasi-create">
+                            <thead><tr><th>Rincian Pekerjaan</th><th>Sisa Tagihan (Rp)</th><th>Konfirmasi Titipan</th><th>Alokasi (Rp)</th><th>Sisa Setelah (Rp)</th></tr></thead>
+                            <tbody>
+                            @foreach ($alokasi['rincian'] as $r)
+                                <tr data-id="{{ $r['id'] }}" data-sisa="{{ $r['sisa'] }}">
+                                    <td>{{ $r['uraian'] }}</td><td>{{ $formatNominal($r['sisa']) }}</td>
+                                    <td><select class="alokasi-klasifikasi" aria-label="Klasifikasi {{ $r['uraian'] }}"><option value="">Pilih</option><option value="titipan">Dana titipan</option><option value="bukan_titipan">Bukan titipan</option></select></td>
+                                    <td><input class="alokasi-nominal" aria-label="Alokasi {{ $r['uraian'] }}" type="text" inputmode="decimal" value="0" readonly></td><td class="alokasi-sisa">—</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                    <p id="kwitansiAlokasiStatus" aria-live="polite"></p>
+                @endif
+                <input type="hidden" name="alokasi_payload" id="kwitansiAlokasiPayload" data-versi="{{ $alokasi['versi'] }}" value="">
+            </div>
+        </details>
+
 {{-- STATUS KELENGKAPAN FORM --}}
 
 <div

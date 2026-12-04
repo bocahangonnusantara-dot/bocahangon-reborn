@@ -1191,3 +1191,10 @@
     outline: 2px solid #405887;
     outline-offset: 2px;
 }
+/* Batang arus kas aktual; layout dashboard tetap. */
+.pembukuan-grafik-batang { position:absolute; inset:0; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); }
+.pembukuan-grafik-pasangan { display:flex; align-items:flex-end; justify-content:center; gap:3px; min-width:0; }
+.pembukuan-grafik-pasangan span { display:block; width:34%; max-width:18px; border-radius:3px 3px 0 0; }
+.pembukuan-grafik-pasangan .pembukuan-legenda-pemasukan { background:#519e59; }
+.pembukuan-grafik-pasangan .pembukuan-legenda-pengeluaran { background:#c44444; }
+.pembukuan-page .pembukuan-statistik-nilai { overflow-wrap:anywhere; }

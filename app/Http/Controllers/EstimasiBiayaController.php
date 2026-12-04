@@ -8,12 +8,41 @@ use App\Models\EstimasiBiayaObjek;
 use App\Models\EstimasiBiayaRincian;
 use App\Models\EstimasiBiayaPajak;
 
+use App\Services\Tenancy\ClientIndividualTenant;
+use App\Services\Tenancy\ClientCorporateTenant;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class EstimasiBiayaController extends Controller
 {
+    // Must run inside the transaction before persisting a client reference.
+    private function lockClientReference(array $data): void
+    {
+        if ($data['sumber_klien'] === 'manual') {
+            return;
+        }
+
+        $individual = $data['jenis_klien'] === 'perorangan';
+        $tenantId = $individual
+            ? app(ClientIndividualTenant::class)->resolve()
+            : app(ClientCorporateTenant::class)->resolve();
+        $table = $individual ? 'client_individuals' : 'klien_badan_hukums';
+
+        $client = DB::table($table)
+            ->where('tenant_id', $tenantId)
+            ->where('id', $data['klien_id'])
+            ->lockForUpdate()
+            ->first(['id']);
+
+        if (!$client) {
+            throw ValidationException::withMessages([
+                'klien_id' => 'Klien terdaftar tidak tersedia pada kantor aktif.',
+            ]);
+        }
+    }
+
     /**
      * Menampilkan daftar estimasi biaya.
      */
@@ -229,7 +258,7 @@ public function store(Request $request)
         'dibuat_oleh' => ['nullable', 'string', 'max:255'],
         'sumber_klien' => ['required', 'in:terdaftar,manual'],
         'jenis_klien' => ['required', 'in:perorangan,badan_hukum'],
-        'klien_id' => ['nullable', 'integer'],
+        'klien_id' => ['nullable', 'required_if:sumber_klien,terdaftar', 'prohibited_if:sumber_klien,manual', 'integer', 'min:1'],
         'nama_klien' => ['nullable', 'string', 'max:255'],
         'kontak_klien' => ['nullable', 'string', 'max:255'],
         'email_klien' => ['nullable', 'email', 'max:255'],
@@ -342,6 +371,8 @@ public function store(Request $request)
         $subtotalBphtb,
         $totalEstimasi
     ) {
+        $this->lockClientReference($data);
+
         // Nomor unik berdasarkan ID database.
         // Nomor sementara diperlukan karena kolom nomor_estimasi wajib unik.
         $nomorSementara = 'TMP-' . (string) \Illuminate\Support\Str::uuid();
@@ -857,7 +888,7 @@ public function update(Request $request, $id)
         'dibuat_oleh' => ['nullable', 'string', 'max:255'],
         'sumber_klien' => ['required', 'in:terdaftar,manual'],
         'jenis_klien' => ['required', 'in:perorangan,badan_hukum'],
-        'klien_id' => ['nullable', 'integer'],
+        'klien_id' => ['nullable', 'required_if:sumber_klien,terdaftar', 'prohibited_if:sumber_klien,manual', 'integer', 'min:1'],
         'nama_klien' => ['nullable', 'string', 'max:255'],
         'kontak_klien' => ['nullable', 'string', 'max:255'],
         'email_klien' => ['nullable', 'email', 'max:255'],
@@ -996,6 +1027,8 @@ if ($estimasiLama->status !== 'menunggu_konfirmasi') {
     ], 409);
 }
 
+
+        $this->lockClientReference($data);
 
         // Nomor estimasi dan status lama tetap dipertahankan.
         DB::table('estimasi_biaya')

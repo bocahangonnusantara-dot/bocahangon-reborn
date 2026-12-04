@@ -218,6 +218,9 @@ html: `
                             hidden
                         >
 
+                            ${peruntukan === 'Aset Usaha' ? `<label for="asetPelepasanTujuan">Tujuan Penerimaan *</label>
+                            <select id="asetPelepasanTujuan"><option value="">Pilih Kas / Bank Kantor</option><option value="kas">Kas Kantor</option><option value="bank">Bank Kantor</option></select>` : '<p>Hasil penjualan harta pribadi tidak masuk jurnal kantor.</p>'}
+
                             <label for="asetPelepasanNilai">
                                 Nilai Penjualan (Rp) *
                             </label>
@@ -634,7 +637,13 @@ perbaruiTanggalPelepasan();
                     }
 
 
+                    const tujuan = popup.querySelector('#asetPelepasanTujuan')?.value || null;
+                    if (jenis === 'jual' && peruntukan === 'Aset Usaha' && !tujuan) {
+                        Swal.showValidationMessage('Pilih tujuan penerimaan Kas atau Bank kantor.');
+                        return false;
+                    }
                     return {
+                        tujuan_penerimaan: jenis === 'jual' ? tujuan : null,
 
                         versi_data: versiData,
 

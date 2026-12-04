@@ -1,0 +1,752 @@
+/* =========================================
+   DATA PIUTANG - FORMULIR
+========================================= */
+
+.transaksi-form-page {
+
+    --dhf-primary: #294b78;
+    --dhf-navy: #172554;
+    --dhf-text: #243449;
+    --dhf-muted: #64748b;
+    --dhf-border: #e2e8f0;
+
+    width: 100%;
+    min-width: 0;
+    color: var(--dhf-text);
+}
+
+
+/* =========================================
+   01. HEADER HALAMAN
+========================================= */
+
+.transaksi-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.transaksi-form-breadcrumb {
+    font-size: 12px;
+    color: var(--dhf-muted);
+    margin-bottom: 7px;
+}
+
+.transaksi-form-header h1 {
+    margin: 0 0 5px;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--dhf-navy);
+}
+
+.transaksi-form-header p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--dhf-muted);
+}
+
+
+/* =========================================
+   02. INFORMASI PENCATATAN
+========================================= */
+
+.transaksi-form-informasi {
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    background: #eff6ff;
+    border: 1px solid #cbdaf0;
+    border-left: 4px solid var(--dhf-primary);
+    border-radius: 8px;
+}
+
+.transaksi-form-informasi strong {
+    font-size: 13px;
+    color: var(--dhf-navy);
+}
+
+.transaksi-form-informasi p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #475569;
+}
+
+
+/* =========================================
+   03. GRID FORMULIR
+========================================= */
+
+.transaksi-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.transaksi-form-panel {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid var(--dhf-border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .03);
+}
+
+.transaksi-form-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--dhf-border);
+}
+
+.transaksi-form-panel-header span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: var(--dhf-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.transaksi-form-panel-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    color: var(--dhf-navy);
+}
+
+
+/* =========================================
+   04. FIELD FORMULIR
+========================================= */
+
+.transaksi-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.transaksi-form-field:last-child {
+    margin-bottom: 0;
+}
+
+.transaksi-form-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dhf-text);
+}
+
+.transaksi-form-required {
+    color: #dc2626;
+}
+
+.transaksi-form-field input,
+.transaksi-form-field select,
+.transaksi-form-field textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--dhf-text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.transaksi-form-field textarea {
+    min-height: 78px;
+    resize: vertical;
+}
+
+.transaksi-form-field input:focus,
+.transaksi-form-field select:focus,
+.transaksi-form-field textarea:focus {
+    outline: none;
+    border-color: var(--dhf-primary);
+    box-shadow: 0 0 0 3px rgba(41, 75, 120, .10);
+}
+
+.transaksi-form-field input[readonly] {
+    background: #f1f5f9;
+    color: var(--dhf-muted);
+    cursor: default;
+}
+
+.transaksi-form-field input::placeholder,
+.transaksi-form-field textarea::placeholder {
+    color: #94a3b8;
+}
+
+.transaksi-form-field small {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--dhf-muted);
+}
+
+.transaksi-form-field .transaksi-form-field-error {
+    color: #b91c1c;
+}
+
+
+/* =========================================
+   05. INPUT NOMINAL RUPIAH
+========================================= */
+
+.transaksi-form-rupiah {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.transaksi-form-rupiah > span {
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    background: #f1f5f9;
+    border-right: 1px solid #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dhf-muted);
+}
+
+.transaksi-form-rupiah input {
+    flex: 1;
+    border: none;
+    border-radius: 0;
+    font-size: 19px;
+    font-weight: 650;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.transaksi-form-rupiah input:focus {
+    box-shadow: none;
+}
+
+.transaksi-form-rupiah:focus-within {
+    border-color: var(--dhf-primary);
+    box-shadow: 0 0 0 3px rgba(41, 75, 120, .10);
+}
+
+
+/* =========================================
+   06. RINGKASAN HAK TAGIH
+========================================= */
+
+.transaksi-form-ringkasan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 18px;
+    padding: 20px 24px;
+    border-radius: 10px;
+    background: linear-gradient(
+        115deg,
+        #172554,
+        #294b78
+    );
+    color: #ffffff;
+}
+
+.transaksi-form-ringkasan > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.transaksi-form-ringkasan span {
+    color: #cbdaf0;
+    font-size: 12px;
+}
+
+.transaksi-form-ringkasan strong {
+    font-size: 26px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.transaksi-form-ringkasan-status {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.transaksi-form-ringkasan-status strong {
+    font-size: 15px;
+}
+
+
+/* =========================================
+   07. CATATAN DAN VALIDASI
+========================================= */
+
+.transaksi-form-catatan {
+    margin-top: 14px;
+    padding: 12px 15px;
+    background: #f8fafc;
+    border: 1px solid var(--dhf-border);
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--dhf-muted);
+}
+
+.transaksi-form-error {
+    margin-bottom: 18px;
+    padding: 15px 18px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #b91c1c;
+}
+
+.transaksi-form-error ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+
+/* =========================================
+   08. TOMBOL AKSI
+========================================= */
+
+.transaksi-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    margin-bottom: 24px;
+}
+
+.transaksi-form-btn-kembali,
+.transaksi-form-btn-batal,
+.transaksi-form-btn-simpan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.transaksi-form-btn-kembali,
+.transaksi-form-btn-batal {
+    background: #ffffff;
+    color: var(--dhf-text);
+}
+
+.transaksi-form-btn-kembali:hover,
+.transaksi-form-btn-batal:hover {
+    background: #f1f5f9;
+}
+
+.transaksi-form-btn-simpan {
+    background: var(--dhf-primary);
+    border-color: var(--dhf-primary);
+    color: #ffffff;
+}
+
+.transaksi-form-btn-simpan:hover:not(:disabled) {
+    background: var(--dhf-navy);
+}
+
+.transaksi-form-btn-simpan:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   09. RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .transaksi-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .transaksi-form-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .transaksi-form-panel {
+        padding: 15px;
+    }
+
+    .transaksi-form-ringkasan {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .transaksi-form-ringkasan-status {
+        text-align: left;
+    }
+
+    .transaksi-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .transaksi-form-actions > * {
+        flex: 1;
+    }
+
+}
+/* =========================================
+   10. INPUT TANGGAL FLATPICKR
+========================================= */
+
+.transaksi-form-field
+input.transaksi-form-input-tanggal[readonly] {
+
+    background-color: #ffffff;
+
+    color: var(--dhf-text);
+
+    cursor: pointer;
+
+    padding-right: 42px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+
+    background-position: right 12px center;
+
+}
+
+
+.transaksi-form-field
+input.transaksi-form-input-tanggal:focus {
+
+    border-color: var(--dhf-primary);
+
+    box-shadow: 0 0 0 3px rgba(41, 75, 120, .10);
+
+}
+/* =========================================
+   FORM EDIT DATA PIUTANG
+========================================= */
+
+/* 01. IDENTITAS PIUTANG */
+
+.transaksi-edit-identitas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    background: #294b78;
+    border-radius: 10px;
+    color: #ffffff;
+}
+
+.transaksi-edit-identitas > div > span {
+    font-size: 12px;
+    color: #dbeafe;
+}
+
+.transaksi-edit-identitas h2 {
+    margin: 4px 0;
+    font-size: 23px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.transaksi-edit-identitas p {
+    margin: 0;
+    font-size: 14px;
+    color: #e2e8f0;
+}
+
+.transaksi-edit-sumber {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+/* 02. FIELD TERKUNCI */
+
+.transaksi-edit-page
+.transaksi-form-field
+input.transaksi-edit-terkunci,
+
+.transaksi-edit-page
+.transaksi-form-rupiah
+input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.transaksi-edit-page
+.transaksi-form-rupiah:has(input[readonly]) {
+    background: #f1f5f9;
+}
+
+
+/* 03. TANGGAL JATUH TEMPO */
+
+.transaksi-edit-tanggal-group {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.transaksi-edit-tanggal-group input {
+    flex: 1;
+    min-width: 0;
+}
+
+.transaksi-edit-btn-kosongkan {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.transaksi-edit-btn-kosongkan:hover:not(:disabled) {
+    background: #e2e8f0;
+}
+
+.transaksi-edit-btn-kosongkan:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* 04. ALASAN PERUBAHAN */
+
+.transaksi-edit-alasan {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #dbe3ed;
+    border-left: 4px solid #294b78;
+    border-radius: 8px;
+}
+
+.transaksi-edit-alasan label {
+    color: #294b78;
+    font-weight: 600;
+}
+
+.transaksi-edit-alasan textarea {
+    background: #ffffff;
+}
+
+
+/* 05. RINGKASAN PIUTANG */
+
+.transaksi-edit-ringkasan {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+.transaksi-edit-ringkasan-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dbe3ed;
+    border-radius: 10px;
+}
+
+.transaksi-edit-ringkasan-item span {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.transaksi-edit-ringkasan-item strong {
+    font-size: 21px;
+    font-weight: 700;
+    color: #294b78;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.transaksi-edit-ringkasan-sisa {
+    background: #294b78;
+    border-color: #294b78;
+}
+
+.transaksi-edit-ringkasan-sisa span {
+    color: #dbeafe;
+}
+
+.transaksi-edit-ringkasan-sisa strong {
+    color: #ffffff;
+}
+
+
+/* 06. STATUS PERUBAHAN */
+
+#dataPiutangEditStatusPerubahan {
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+#dataPiutangEditStatusPerubahan.is-berubah {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #294b78;
+}
+
+#dataPiutangEditStatusPerubahan.is-belum-valid {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+
+/* 07. RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .transaksi-edit-identitas {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .transaksi-edit-ringkasan {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .transaksi-edit-ringkasan-item {
+        padding: 16px;
+    }
+
+    .transaksi-edit-ringkasan-item strong {
+        font-size: 19px;
+    }
+
+}
+.trx-line{border-bottom:1px solid #e2e8f0;padding:12px 0;margin-bottom:12px}.transaksi-form-panel{margin-bottom:20px}
+
+/* =========================================
+   11. RINCIAN JURNAL HORIZONTAL
+========================================= */
+
+.transaksi-jurnal-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#trxRows {
+    counter-reset: nomor-jurnal;
+    min-width: 720px;
+}
+
+.transaksi-jurnal-grid {
+    display: grid;
+    grid-template-columns:
+        32px
+        minmax(220px, 2fr)
+        minmax(130px, 1fr)
+        minmax(130px, 1fr)
+        80px;
+    align-items: end;
+    gap: 12px;
+    counter-increment: nomor-jurnal;
+}
+
+.transaksi-jurnal-grid::before {
+    content: counter(nomor-jurnal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.transaksi-jurnal-grid .transaksi-form-field {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.transaksi-jurnal-grid .trx-money {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.transaksi-jurnal-grid .trx-remove {
+    min-height: 40px;
+    padding: 8px 12px;
+    color: #b91c1c;
+    background: #fff;
+    border-color: #fecaca;
+}
+
+.transaksi-jurnal-grid .trx-remove:hover {
+    background: #fef2f2;
+}
+
+#trxAdd {
+    margin-top: 4px;
+}
+
+.transaksi-form-ringkasan
+strong.transaksi-jurnal-status {
+    font-size: 16px;
+    line-height: 1.5;
+}

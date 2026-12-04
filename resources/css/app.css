@@ -59,3 +59,20 @@
 @import "./pages/pembukuan/hutang-form.css";
 @import "./pages/pembukuan/piutang.css";
 @import "./pages/pembukuan/piutang-form.css";
+@import './pages/pembukuan/data-hutang.css';
+@import './pages/pembukuan/data-hutang-form.css';
+@import './pages/pembukuan/data-hutang-detail.css';
+@import './pages/pembukuan/data-piutang.css';
+@import './pages/pembukuan/data-piutang-form.css';
+@import './pages/pembukuan/data-piutang-detail.css';
+@import './pages/pembukuan/transaksi.css';
+@import './pages/pembukuan/laporan-jurnal.css';
+@import './pages/pembukuan/transaksi-form.css';
+
+
+@import './pages/pembukuan/spt-tahunan.css';
+
+@import './pages/pembukuan/slip-gaji.css';
+
+@import './peraturan.css';
+@import './link.css';

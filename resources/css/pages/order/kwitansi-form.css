@@ -553,3 +553,17 @@
     }
 
 }
+/* Allocation only */
+.kwitansi-alokasi-table th,.kwitansi-alokasi-table td{padding:8px;border-bottom:1px solid #cbd5e1;text-align:left;vertical-align:middle;}
+.kwitansi-alokasi-table input,.kwitansi-alokasi-table select{max-width:180px;width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:4px;}
+
+/* 13.5C-5: allocation presentation only */
+.kwitansi-alokasi-metode{max-width:360px;margin:12px 0;}
+.kwitansi-alokasi-table{font-size:13px;min-width:720px;}
+.kwitansi-alokasi-table th{background:#f1f5f9;color:#334155;font-weight:600;}
+.kwitansi-alokasi-create :is(th,td):is(:nth-child(2),:nth-child(4),:nth-child(5)),
+.kwitansi-alokasi-detail :is(th,td):nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.kwitansi-alokasi-table input,.kwitansi-alokasi-table select{height:40px;box-sizing:border-box;border-radius:8px;border-color:#d5ddea;padding:8px 10px;font-size:13px;color:#202b49;background:#fff;}
+.kwitansi-alokasi-table input{max-width:none;text-align:right;min-width:150px;}
+.kwitansi-alokasi-table input[readonly]{background:#f1f5f9;color:#475569;}
+#kwitansiAlokasiStatus{margin-top:12px;padding:12px;background:#f1f5f9;border-radius:8px;color:#334155;font-size:13px;}

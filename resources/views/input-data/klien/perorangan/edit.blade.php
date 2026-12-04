@@ -179,7 +179,7 @@
         @if ($client->dokumen_path)
             <p class="mt-4 mb-3">
                 Dokumen saat ini:
-                <a href="{{ Storage::disk('public')->url($client->dokumen_path) }}"
+                <a href="{{ route('input-data.klien-perorangan.document', $client) }}"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="client-document-link">

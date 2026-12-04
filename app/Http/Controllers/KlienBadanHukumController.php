@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\KlienBadanHukum;
 use App\Models\Province;
+use App\Services\Tenancy\ClientCorporateTenant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -12,14 +13,47 @@ use Throwable;
 
 class KlienBadanHukumController extends Controller
 {
+
+    private function storePrivate($file, KlienBadanHukum $client, string $group): string
+    {
+        $tenant = app(ClientCorporateTenant::class)->resolve();
+        abort_unless((int) $client->tenant_id === $tenant, 403);
+        $path = $file->store("klien-badan-hukum/tenant-{$tenant}/{$group}", 'local');
+        if (!$path) { throw new \RuntimeException('Upload failed'); }
+        return $path;
+    }
+
+    public function document(KlienBadanHukum $client, string $kind, string $record, string $field)
+    {
+        $tenant = app(ClientCorporateTenant::class)->resolve();
+        abort_unless((int) $client->tenant_id === $tenant, 403);
+        abort_unless(ctype_digit($record), 404);
+        if ($kind === 'pendirian' && $field === 'file_path') {
+            $row = $client->dokumens()->where('tenant_id', $tenant)->whereKey($record)->firstOrFail();
+            $group = 'dokumen';
+        } elseif ($kind === 'perubahan' && in_array($field, ['akta_file_path','sk_file_path','sp_file_path'], true)) {
+            $row = $client->aktaPerubahans()->where('tenant_id', $tenant)->whereKey($record)->firstOrFail();
+            $group = 'akta-perubahan';
+        } else { abort(404); }
+        $path = $row->{$field};
+        abort_unless(is_string($path) && $path !== '' && !str_contains($path, '..') && !str_contains($path, '\\'), 404);
+        $prefix = "klien-badan-hukum/tenant-{$tenant}/{$group}/";
+        if (str_starts_with($path, $prefix)) { $disk = Storage::disk('local'); }
+        elseif (str_starts_with($path, "klien-badan-hukum/{$group}/")) { $disk = Storage::disk('public'); }
+        else { abort(404); }
+        abort_unless($disk->exists($path), 404);
+        return $disk->download($path, basename($path), ['Cache-Control' => 'private, no-store']);
+    }
+
     public function index()
     {
-        $clients = KlienBadanHukum::with(['province', 'regency'])
+        $tenant = app(ClientCorporateTenant::class)->resolve();
+        $clients = KlienBadanHukum::where('tenant_id', $tenant)->with(['province', 'regency'])
             ->latest()
             ->paginate(10);
 
-        $totalClients = KlienBadanHukum::count();
-        $newClients = KlienBadanHukum::whereMonth('created_at', now()->month)
+        $totalClients = KlienBadanHukum::where('tenant_id', $tenant)->count();
+        $newClients = KlienBadanHukum::where('tenant_id', $tenant)->whereMonth('created_at', now()->month)
             ->whereYear('created_at', now()->year)
             ->count();
 
@@ -30,6 +64,7 @@ class KlienBadanHukumController extends Controller
 
     public function create()
     {
+        app(ClientCorporateTenant::class)->resolve();
         $provinces = Province::orderBy('name')->get();
 
         return view(
@@ -40,6 +75,7 @@ class KlienBadanHukumController extends Controller
 
     public function store(Request $request)
     {
+        $tenant = app(ClientCorporateTenant::class)->resolve();
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
             'jenis' => 'required|in:PT,CV,Firma,Koperasi,Yayasan,Perkumpulan',
@@ -92,7 +128,7 @@ class KlienBadanHukumController extends Controller
             'contact_persons' => 'nullable|array',
             'contact_persons.*.nama' => 'nullable|string|max:255',
             'contact_persons.*.jabatan' => 'nullable|string|max:255',
-            'contact_persons.*.no_telp' => 'nullable|string|max:30',
+            'contact_persons.*.no_telp' => 'nullable|string|max:20',
             'contact_persons.*.email' => 'nullable|email|max:255',
         ]);
 
@@ -102,10 +138,11 @@ class KlienBadanHukumController extends Controller
             DB::transaction(function () use (
                 $request,
                 $validated,
+                $tenant,
                 &$uploadedPaths
             ) {
                 // 01. Simpan identitas Badan Hukum
-                $client = KlienBadanHukum::create(
+                $client = new KlienBadanHukum(
                     collect($validated)->only([
                         'nama',
                         'jenis',
@@ -124,12 +161,15 @@ class KlienBadanHukumController extends Controller
                     ])->all()
                 );
 
+                $client->tenant_id = $tenant;
+                $client->save();
+
                 // 02. Simpan dokumen Akta Pendirian
                 $this->simpanDokumen(
                     $client,
                     $request,
                     'akta_pendirian',
-                    'Akta Pendirian',
+                    'akta_pendirian',
                     $uploadedPaths
                 );
 
@@ -138,7 +178,7 @@ class KlienBadanHukumController extends Controller
                     $client,
                     $request,
                     'sk_pendirian',
-                    'SK Pendirian',
+                    'sk_pendirian',
                     $uploadedPaths
                 );
 
@@ -186,17 +226,14 @@ if (!$adaData && !$adaFile) {
                         );
 
                         if ($file) {
-                            $path = $file->store(
-                                'klien-badan-hukum/akta-perubahan',
-                                'public'
-                            );
+                            $path = $this->storePrivate($file, $client, 'akta-perubahan');
 
                             $uploadedPaths[] = $path;
                             $data[$column] = $path;
                         }
                     }
 
-                    $client->aktaPerubahans()->create($data);
+                    $this->createChild($client, 'aktaPerubahans', $data);
                 }
 
                 // 05. Simpan Contact Person
@@ -210,10 +247,10 @@ if (!$adaData) {
     continue;
 }
 
-                    $client->contactPersons()->create([
+                    $this->createChild($client, 'contactPersons', [
                         'nama' => $contact['nama'] ?? null,
-                        'jabatan' => $contact['jabatan'] ?? null,
-                        'no_telp' => $contact['no_telp'] ?? null,
+                        'pekerjaan' => $contact['jabatan'] ?? null,
+                        'no_hp' => $contact['no_telp'] ?? null,
                         'email' => $contact['email'] ?? null,
                     ]);
                 }
@@ -223,10 +260,11 @@ if (!$adaData) {
             // Hapus file yang terlanjur diunggah
             // jika transaksi database gagal.
             foreach ($uploadedPaths as $path) {
-                Storage::disk('public')->delete($path);
+                Storage::disk('local')->delete($path);
             }
 
-            report($e);
+            if ($e instanceof \Symfony\Component\HttpKernel\Exception\HttpExceptionInterface) { throw $e; }
+        report($e);
 
             return back()
                 ->withInput()
@@ -243,6 +281,38 @@ if (!$adaData) {
             );
     }
 
+    private function createChild(KlienBadanHukum $client, string $relation, array $data): void
+    {
+        $child = $client->{$relation}()->make($data);
+        $child->tenant_id = (int) $client->tenant_id;
+        $child->save();
+    }
+
+    private function lockOwned(KlienBadanHukum $client): KlienBadanHukum
+    {
+        $tenant = app(ClientCorporateTenant::class)->resolve();
+        $client = KlienBadanHukum::whereKey($client->id)->lockForUpdate()->firstOrFail();
+        abort_unless((int) $client->tenant_id === $tenant, 403);
+        foreach (['dokumens', 'aktaPerubahans', 'contactPersons'] as $relation) {
+            $children = $client->{$relation}()->lockForUpdate()->get();
+            foreach ($children as $child) {
+                abort_unless((int) $child->tenant_id === $tenant, 409);
+            }
+        }
+        return $client;
+    }
+
+    private function validateChildIds(KlienBadanHukum $client, array $validated): void
+    {
+        foreach (['aktaPerubahans' => ['akta_perubahan', 'deleted_akta_ids'], 'contactPersons' => ['contact_persons', 'deleted_contact_ids']] as $relation => [$rows, $deleted]) {
+            $ids = array_merge(array_column($validated[$rows] ?? [], 'id'), $validated[$deleted] ?? []);
+            foreach ($ids as $id) {
+                if ($id === null) { continue; }
+                abort_unless($client->{$relation}()->where('tenant_id', $client->tenant_id)->whereKey($id)->exists(), 403);
+            }
+        }
+    }
+
     private function simpanDokumen(
         KlienBadanHukum $client,
         Request $request,
@@ -255,10 +325,7 @@ if (!$adaData) {
         $path = null;
 
         if ($file) {
-            $path = $file->store(
-                'klien-badan-hukum/dokumen',
-                'public'
-            );
+            $path = $this->storePrivate($file, $client, 'dokumen');
 
             $uploadedPaths[] = $path;
         }
@@ -271,7 +338,7 @@ if (!$adaData) {
             return;
         }
 
-        $client->dokumens()->create([
+        $this->createChild($client, 'dokumens', [
             'jenis_dokumen' => $jenis,
             'nomor' => $nomor,
             'tanggal' => $tanggal,
@@ -289,6 +356,8 @@ if (!$adaData) {
     }
     public function destroy(KlienBadanHukum $client)
 {
+    $tenant = app(ClientCorporateTenant::class)->resolve();
+    abort_unless((int) $client->tenant_id === $tenant, 403);
     $paths = [];
 
     foreach ($client->dokumens as $dokumen) {
@@ -311,12 +380,20 @@ if (!$adaData) {
 
     try {
         DB::transaction(function () use ($client) {
+            $client = $this->lockOwned($client);
+            // Include historical/soft-deleted references; do not rely on model scopes.
+            foreach (['estimasi_biaya', 'order_pekerjaan', 'tanda_terima', 'serah_terima'] as $table) {
+                abort_if(DB::table($table)->where('jenis_klien', 'badan_hukum')
+                    ->where('klien_id', $client->id)->exists(), 409,
+                    'Klien masih memiliki referensi pekerjaan atau dokumen.');
+            }
             $client->dokumens()->delete();
             $client->aktaPerubahans()->delete();
             $client->contactPersons()->delete();
             $client->delete();
         });
     } catch (\Throwable $e) {
+        if ($e instanceof \Symfony\Component\HttpKernel\Exception\HttpExceptionInterface) { throw $e; }
         report($e);
 
         return back()->with(
@@ -325,9 +402,7 @@ if (!$adaData) {
         );
     }
 
-    foreach (array_unique($paths) as $path) {
-        Storage::disk('public')->delete($path);
-    }
+    // Existing files retained pending storage integration (4B-C).
 
     return redirect()
         ->route('input-data.klien-badan-hukum')
@@ -340,6 +415,11 @@ if (!$adaData) {
 
     public function show(KlienBadanHukum $client)
     {
+    $tenant = app(ClientCorporateTenant::class)->resolve();
+    abort_unless((int) $client->tenant_id === $tenant, 403);
+    foreach (['dokumens', 'aktaPerubahans', 'contactPersons'] as $relation) {
+        abort_if($client->{$relation}()->where(function ($q) use ($tenant) { $q->whereNull('tenant_id')->orWhere('tenant_id', '<>', $tenant); })->exists(), 409);
+    }
         $client->load([
             'province',
             'regency',
@@ -356,14 +436,19 @@ if (!$adaData) {
 
 public function edit(KlienBadanHukum $client)
 {
+    $tenant = app(ClientCorporateTenant::class)->resolve();
+    abort_unless((int) $client->tenant_id === $tenant, 403);
+    foreach (['dokumens', 'aktaPerubahans', 'contactPersons'] as $relation) {
+        abort_if($client->{$relation}()->where(function ($q) use ($tenant) { $q->whereNull('tenant_id')->orWhere('tenant_id', '<>', $tenant); })->exists(), 409);
+    }
     $client->load(['dokumens', 'aktaPerubahans', 'contactPersons']);
     $klienBadanHukum = $client;
     $provinces = Province::orderBy('name')->get();
 
     $aktaPendirian = $client->dokumens
-        ->firstWhere('jenis_dokumen', 'Akta Pendirian');
+        ->firstWhere('jenis_dokumen', 'akta_pendirian');
     $skPendirian = $client->dokumens
-        ->firstWhere('jenis_dokumen', 'SK Pendirian');
+        ->firstWhere('jenis_dokumen', 'sk_pendirian');
 
     return view('input-data.klien.badan-hukum.edit', compact(
         'client', 'klienBadanHukum', 'provinces',
@@ -373,6 +458,8 @@ public function edit(KlienBadanHukum $client)
 
 public function update(Request $request, KlienBadanHukum $client)
 {
+    $tenant = app(ClientCorporateTenant::class)->resolve();
+    abort_unless((int) $client->tenant_id === $tenant, 403);
     $validated = $request->validate([
         'nama' => 'required|string|max:255',
         'jenis' => 'required|in:PT,CV,Firma,Koperasi,Yayasan,Perkumpulan',
@@ -425,7 +512,7 @@ public function update(Request $request, KlienBadanHukum $client)
         'contact_persons.*.id' => 'nullable|integer',
         'contact_persons.*.nama' => 'nullable|string|max:255',
         'contact_persons.*.jabatan' => 'nullable|string|max:255',
-        'contact_persons.*.no_telp' => 'nullable|string|max:30',
+        'contact_persons.*.no_telp' => 'nullable|string|max:20',
         'contact_persons.*.email' => 'nullable|email|max:255',
 
         // ID data lama yang sengaja dihapus
@@ -446,6 +533,8 @@ public function update(Request $request, KlienBadanHukum $client)
             &$uploadedPaths,
             &$oldPaths
         ) {
+            $client = $this->lockOwned($client);
+            $this->validateChildIds($client, $validated);
             // 01. Identitas
             $client->update(
                 collect($validated)->only([
@@ -459,8 +548,8 @@ public function update(Request $request, KlienBadanHukum $client)
 
             // 02. Akta Pendirian dan SK Pendirian
             foreach ([
-                'akta_pendirian' => 'Akta Pendirian',
-                'sk_pendirian' => 'SK Pendirian',
+                'akta_pendirian' => 'akta_pendirian',
+                'sk_pendirian' => 'sk_pendirian',
             ] as $prefix => $jenis) {
 
                 $dokumen = $client->dokumens()
@@ -497,10 +586,7 @@ public function update(Request $request, KlienBadanHukum $client)
                 ];
 
                 if ($file) {
-                    $path = $file->store(
-                        'klien-badan-hukum/dokumen',
-                        'public'
-                    );
+                    $path = $this->storePrivate($file, $client, 'dokumen');
 
                     $uploadedPaths[] = $path;
 
@@ -514,7 +600,7 @@ public function update(Request $request, KlienBadanHukum $client)
                 if ($dokumen) {
                     $dokumen->update($data);
                 } else {
-                    $client->dokumens()->create($data);
+                    $this->createChild($client, 'dokumens', $data);
                 }
             }
 
@@ -584,10 +670,7 @@ public function update(Request $request, KlienBadanHukum $client)
 
                     $adaFile = true;
 
-                    $path = $file->store(
-                        'klien-badan-hukum/akta-perubahan',
-                        'public'
-                    );
+                    $path = $this->storePrivate($file, $client, 'akta-perubahan');
 
                     $uploadedPaths[] = $path;
 
@@ -605,7 +688,7 @@ public function update(Request $request, KlienBadanHukum $client)
                 if ($akta) {
                     $akta->update($data);
                 } else {
-                    $client->aktaPerubahans()->create($data);
+                    $this->createChild($client, 'aktaPerubahans', $data);
                 }
             }
 
@@ -633,9 +716,12 @@ public function update(Request $request, KlienBadanHukum $client)
                     continue;
                 }
 
-                $data = collect($contact)->only([
-                    'nama', 'jabatan', 'no_telp', 'email',
-                ])->all();
+                $data = collect($contact)->only(['nama', 'email'])->all();
+                foreach (['jabatan' => 'pekerjaan', 'no_telp' => 'no_hp'] as $input => $column) {
+                    if (array_key_exists($input, $contact)) {
+                        $data[$column] = $contact[$input];
+                    }
+                }
 
                 if ($id) {
                     $client->contactPersons()
@@ -647,7 +733,7 @@ public function update(Request $request, KlienBadanHukum $client)
                         fn ($value) => filled($value)
                     )
                 ) {
-                    $client->contactPersons()->create($data);
+                    $this->createChild($client, 'contactPersons', $data);
                 }
             }
         });
@@ -655,9 +741,10 @@ public function update(Request $request, KlienBadanHukum $client)
     } catch (Throwable $e) {
 
         foreach ($uploadedPaths as $path) {
-            Storage::disk('public')->delete($path);
+            Storage::disk('local')->delete($path);
         }
 
+        if ($e instanceof \Symfony\Component\HttpKernel\Exception\HttpExceptionInterface) { throw $e; }
         report($e);
 
         return back()
@@ -668,9 +755,7 @@ public function update(Request $request, KlienBadanHukum $client)
     }
 
     // Hapus file lama hanya setelah transaksi berhasil.
-    foreach (array_unique($oldPaths) as $path) {
-        Storage::disk('public')->delete($path);
-    }
+    // Existing files retained pending storage integration (4B-C).
 
     return redirect()
         ->route('input-data.klien-badan-hukum.show', $client->id)

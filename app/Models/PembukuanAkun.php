@@ -104,4 +104,17 @@ class PembukuanAkun extends Model
             ->orderByDesc('created_at')
             ->orderByDesc('id');
     }
+        /* =========================================
+       RELASI DATA HUTANG
+    ========================================= */
+
+    public function hutang(): HasMany
+    {
+        return $this->hasMany(
+            PembukuanHutang::class,
+            'akun_id'
+        )
+            ->orderByDesc('tanggal_hutang')
+            ->orderByDesc('id');
+    }
 }

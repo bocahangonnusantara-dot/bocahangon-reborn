@@ -40,4 +40,14 @@ class User extends Authenticatable
             'user_id'
         );
     }
+    public function tenantMemberships(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(TenantUser::class, 'user_id');
+    }
+
+    public function tenants(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Tenant::class, 'tenant_users')
+            ->withPivot('status_keanggotaan', 'joined_at')->withTimestamps();
+    }
 }

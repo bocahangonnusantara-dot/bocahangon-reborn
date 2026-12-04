@@ -20,6 +20,7 @@ class PembukuanAset extends Model
         'nama_aset',
         'kelompok_aset',
         'peruntukan',
+        'sumber_perolehan',
         'tanggal_perolehan',
         'tahun_perolehan',
         'nilai_perolehan',

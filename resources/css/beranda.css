@@ -28,3 +28,76 @@
 .welcome-card p:last-child {
     margin-bottom: 0;
 }
+
+/* Dashboard Beranda: seluruh aturan dibatasi pada .en-home */
+.en-home { display:grid; gap:20px; min-width:0; color:#1e293b; }
+.en-home h2,.en-home h3,.en-home p { margin:0; }
+.en-home h3 { font-size:16px; font-weight:700; margin-bottom:12px; color:#172b4d; }
+.en-home-hero { background:linear-gradient(115deg,#1e2945,#405b8b); color:white; padding:28px; border-radius:14px; display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+.en-home-hero h2 { font-size:clamp(20px,2vw,28px); font-weight:700; margin:8px 0; overflow-wrap:anywhere; }
+.en-home-hero p { font-size:14px; line-height:1.7; color:#e2e8f0; }
+.en-home-kicker { font-size:11px; letter-spacing:1.5px; font-weight:700; color:#cbd5e1; }
+.en-home-date { padding:10px 14px; border:1px solid #ffffff45; border-radius:9px; font-size:13px; }
+.en-home-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:12px; }
+.en-home-card { background:white; border:1px solid #e2e8f0; border-radius:12px; padding:18px; min-width:0; box-shadow:0 2px 5px #172b4d08; }
+.en-home-stat { display:flex; flex-direction:column; gap:8px; }
+.en-home-icon { display:grid; place-items:center; width:36px; height:36px; background:#edf2fa; border-radius:9px; font-size:18px; }
+.en-home-stat p { font-size:13px; font-weight:600; }
+.en-home-stat strong { font-size:25px; color:#172b4d; }
+.en-home small,.en-home-muted { color:#64748b; font-size:12px; line-height:1.6; }
+.en-home a { color:#365789; font-size:12px; font-weight:600; text-decoration:none; }
+.en-home a:hover { text-decoration:underline; }
+.en-home a:focus-visible { outline:2px solid #365789; outline-offset:3px; }
+.en-home-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.en-home-empty { display:grid; place-items:center; text-align:center; min-height:115px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:9px; padding:20px; font-size:13px; line-height:1.6; color:#64748b; }
+.en-home-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.en-home-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:10px; }
+.en-home-links a { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:9px; padding:15px 8px; border:1px solid #e2e8f0; border-radius:10px; background:#f8fafc; min-height:85px; }
+.en-home-links a:hover { background:#edf2fa; border-color:#a5b6d0; }
+.en-home-links span { font-size:22px; }
+@media(max-width:1000px){.en-home-pair{grid-template-columns:1fr;}}
+@media(max-width:600px){.en-home-hero{padding:20px;}.en-home-card{padding:14px;}.en-home{gap:14px;}}
+
+/* 14.2 - operational dashboard */
+.en-home .en-home-links { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.en-home .en-home-period { font-size:12px; color:#64748b; margin:0 0 12px; }
+.en-home-orders { display:grid; gap:8px; }
+.en-home .en-home-order { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:12px; border:1px solid #e2e8f0; border-radius:9px; overflow-wrap:anywhere; }
+.en-home-order > div:first-child { min-width:0; }
+.en-home-order p { color:#334155; margin-top:4px; }
+.en-home-order-meta { display:grid; gap:5px; text-align:right; flex-shrink:0; }
+.en-home-order-meta span { background:#edf2fa; border-radius:5px; padding:4px 6px; font-size:11px; }
+@media(max-width:700px){.en-home .en-home-links{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* 14.3 - Ringkasan keuangan Beranda */
+.en-home .en-home-finance { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.en-home .en-home-finance-item { min-width:0; display:grid; gap:8px; padding:14px; border:1px solid #e2e8f0; border-radius:10px; background:#f8fafc; }
+.en-home .en-home-finance-item p { font-size:13px; color:#334155; font-weight:600; }
+.en-home .en-home-finance-item strong { font-size:clamp(15px,1.5vw,22px); color:#172b4d; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.en-home .en-home-finance-item .en-home-negative { color:#b91c1c; }
+.en-home .en-home-finance-item .en-home-positive { color:#16803d; }
+.en-home .en-home-finance-note { margin-top:12px; }
+@media(max-width:700px){.en-home .en-home-finance{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:420px){.en-home .en-home-finance{grid-template-columns:1fr;}}
+
+/* 14.4 */
+.en-home .en-home-bars {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:12px 0 18px;}
+.en-home .en-home-bar {display:grid;gap:5px;text-align:center;min-width:0;font-size:11px;}
+.en-home .en-home-bar small {font-size:10px;}
+.en-home .en-home-bar-track {height:100px;background:#f1f5f9;border-radius:4px;display:flex;align-items:flex-end;overflow:hidden;}
+.en-home .en-home-bar-track span {display:block;width:100%;background:#345780;border-radius:4px 4px 0 0;}
+.en-home .en-home-feed {display:grid;gap:8px;margin:8px 0 14px;}
+.en-home .en-home-feed > div {display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e2e8f0;border-radius:8px;padding:10px;overflow-wrap:anywhere;}
+.en-home .en-home-feed p,.en-home .en-home-feed small {font-size:12px;color:#64748b;margin:4px 0 0;}
+.en-home .en-home-feed a {flex-shrink:0;}
+
+/* 14.5 finalisasi */
+.en-home .en-home-pair-independent {align-items:start;}
+.en-home .en-home-alert {border-left:4px solid #94a3b8;}
+.en-home .en-home-alert-danger {border-left-color:#b91c1c;background:#fff7f7;}
+.en-home .en-home-alert-warning {border-left-color:#b45309;background:#fffbeb;}
+.en-home .en-home-alert-success {border-left-color:#16803d;}
+.en-home .en-home-service section {flex:1;min-width:0;}
+.en-home .en-home-service-track {height:6px;background:#e2e8f0;border-radius:4px;margin-top:7px;overflow:hidden;}
+.en-home .en-home-service-track span {display:block;height:100%;background:#345780;border-radius:4px;}
+@media(max-width:420px){.en-home .en-home-bars{gap:2px;}.en-home .en-home-bar small{font-size:9px;}.en-home .en-home-order{flex-wrap:wrap;}.en-home .en-home-order-meta{text-align:left;}}

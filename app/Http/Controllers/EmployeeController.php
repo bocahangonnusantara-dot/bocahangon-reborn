@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
+use App\Services\Tenancy\EmployeeTenant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;   
@@ -14,15 +15,16 @@ class EmployeeController extends Controller
     
 public function index()
 {
-    $totalKaryawan = Employee::count();
+    $tenant = app(EmployeeTenant::class)->resolve();
+    $totalKaryawan = Employee::where('tenant_id', $tenant)->count();
 
-    $karyawanAktif = Employee::where('status', 'Aktif')
+    $karyawanAktif = Employee::where('tenant_id', $tenant)->where('status', 'Aktif')
         ->count();
 
-    $karyawanTidakAktif = Employee::where('status', 'Tidak Aktif')
+    $karyawanTidakAktif = Employee::where('tenant_id', $tenant)->where('status', 'Tidak Aktif')
         ->count();
 
-    $karyawan = Employee::with('regency')
+    $karyawan = Employee::where('tenant_id', $tenant)->with('regency')
         ->latest()
         ->paginate(10);
 
@@ -37,11 +39,13 @@ public function index()
 
     public function create()
     {
+        app(EmployeeTenant::class)->resolve();
         return view('input-data.karyawan.create');
     }
 
     public function store(Request $request)
     {
+        $tenant = app(EmployeeTenant::class)->resolve();
         $validated = $request->validate([
             'nama' => ['required', 'string', 'max:255'],
             'tempat_lahir' => ['nullable', 'string', 'max:255'],
@@ -51,7 +55,7 @@ public function index()
 
             'nik' => [
                 'nullable', 'digits:16',
-                Rule::unique('employees', 'nik'),
+                Rule::unique('employees', 'nik')->where('tenant_id', $tenant),
             ],
             'npwp' => ['nullable', 'regex:/^[0-9]{15,16}$/'],
 
@@ -87,11 +91,13 @@ public function index()
         foreach (['foto', 'file_cv', 'file_ktp', 'file_npwp'] as $field) {
             if ($request->hasFile($field)) {
                 $validated[$field] = $request->file($field)
-                    ->store('employees/' . $field, 'local');
+                    ->store('employees/tenant-' . $tenant . '/' . $field, 'local');
             }
         }
 
-        Employee::create($validated);
+        $employee = new Employee($validated);
+        $employee->tenant_id = $tenant;
+        $employee->save();
 
         return redirect()
             ->route('input-data.karyawan')
@@ -99,6 +105,7 @@ public function index()
     }
     public function show(Employee $employee)
 {
+    abort_unless((int) $employee->tenant_id === app(EmployeeTenant::class)->resolve(), 403);
     $employee->load([
         'province',
         'regency',
@@ -114,6 +121,7 @@ public function index()
 
 public function edit(Employee $employee)
 {
+    abort_unless((int) $employee->tenant_id === app(EmployeeTenant::class)->resolve(), 403);
     $employee->load([
         'province',
         'regency',
@@ -129,6 +137,8 @@ public function edit(Employee $employee)
 
 public function update(Request $request, Employee $employee)
 {
+    $tenant = app(EmployeeTenant::class)->resolve();
+    abort_unless((int) $employee->tenant_id === $tenant, 403);
     $validated = $request->validate([
         'nama' => ['required', 'string', 'max:255'],
         'tempat_lahir' => ['nullable', 'string', 'max:255'],
@@ -141,7 +151,7 @@ public function update(Request $request, Employee $employee)
         'nik' => [
             'nullable',
             'digits:16',
-            Rule::unique('employees', 'nik')->ignore($employee->id),
+            Rule::unique('employees', 'nik')->where('tenant_id', $tenant)->ignore($employee->id),
         ],
         'npwp' => ['nullable', 'regex:/^[0-9]{15,16}$/'],
 
@@ -183,7 +193,7 @@ public function update(Request $request, Employee $employee)
     foreach (['foto', 'file_cv', 'file_ktp', 'file_npwp'] as $field) {
         if ($request->hasFile($field)) {
             $validated[$field] = $request->file($field)
-                ->store('employees/' . $field, 'local');
+                ->store('employees/tenant-' . $tenant . '/' . $field, 'local');
         }
     }
 
@@ -196,6 +206,7 @@ public function update(Request $request, Employee $employee)
 
 public function print(Employee $employee)
 {
+    abort_unless((int) $employee->tenant_id === app(EmployeeTenant::class)->resolve(), 403);
     $employee->load([
         'province',
         'regency',
@@ -211,6 +222,7 @@ public function print(Employee $employee)
 
 public function photo(Employee $employee)
 {
+    abort_unless((int) $employee->tenant_id === app(EmployeeTenant::class)->resolve(), 403);
     abort_unless(
         $employee->foto &&
         Storage::disk('local')->exists($employee->foto),
@@ -225,6 +237,7 @@ public function photo(Employee $employee)
 }
 public function destroy(Employee $employee)
 {
+    abort_unless((int) $employee->tenant_id === app(EmployeeTenant::class)->resolve(), 403);
     $nama = $employee->nama;
 
     $employee->delete();

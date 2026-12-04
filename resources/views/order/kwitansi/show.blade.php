@@ -517,6 +517,26 @@ $statusKwitansi = match ($kwitansi->status) {
 @endif
 
 
+
+    <details class="kwitansi-detail-section" open>
+        <summary class="kwitansi-detail-section-title"><span>{{ $kwitansi->status === 'dibatalkan' ? 5 : 4 }}. Rincian Alokasi Pembayaran</span><span class="kwitansi-detail-chevron">&#9662;</span></summary>
+        <div class="kwitansi-detail-section-content">
+            @if ($alokasi)
+                <p>Metode: {{ ['prioritas_titipan'=>'Prioritas Dana Titipan','proporsional'=>'Proporsional','khusus'=>'Alokasi Khusus','pelunasan'=>'Pelunasan'][$alokasi->metode] ?? $alokasi->metode }}</p>
+                <div style="overflow-x:auto"><table class="kwitansi-alokasi-table kwitansi-alokasi-detail" style="width:100%;border-collapse:collapse">
+                    <thead><tr><th>Rincian</th><th>Titipan</th><th>Sisa Sebelum (Rp)</th><th>Alokasi (Rp)</th><th>Sisa Sesudah (Rp)</th></tr></thead>
+                    <tbody>@foreach ($rincianAlokasi as $r)
+                        <tr><td>{{ $r->uraian_biaya }}</td><td>{{ $r->titipan_terkonfirmasi ? 'Ya' : 'Tidak' }}</td><td>{{ $rupiah($r->sisa_sebelum) }}</td><td>{{ $rupiah($r->jumlah) }}</td><td>{{ $rupiah($r->sisa_sesudah) }}</td></tr>
+                    @endforeach</tbody>
+                </table></div>
+                <p>Total alokasi: Rp{{ $rupiah($alokasi->total_pembayaran) }}</p>
+                <p>Jurnal otomatis belum diaktifkan.</p>
+            @else
+                <p>Kwitansi historis belum memiliki rincian alokasi.</p>
+            @endif
+        </div>
+    </details>
+
 {{-- =========================================
      05. TOMBOL AKSI DOKUMEN
 ========================================= --}}

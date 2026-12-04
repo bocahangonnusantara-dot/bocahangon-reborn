@@ -1,0 +1,957 @@
+/* =========================================
+   DETAIL DATA HUTANG
+========================================= */
+
+.data-hutang-detail-page {
+
+    --dhd-primary: #294b78;
+    --dhd-primary-dark: #203b60;
+    --dhd-text: #243449;
+    --dhd-muted: #64748b;
+    --dhd-border: #e2e8f0;
+    --dhd-light: #f5f7fa;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--dhd-text);
+
+}
+
+.data-hutang-detail-page *,
+.data-hutang-detail-page *::before,
+.data-hutang-detail-page *::after {
+
+    box-sizing: border-box;
+
+}
+
+
+/* =========================================
+   01. HEADER HALAMAN
+========================================= */
+
+.data-hutang-detail-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+}
+
+.data-hutang-detail-breadcrumb {
+
+    font-size: 12px;
+    color: var(--dhd-muted);
+    margin-bottom: 8px;
+
+}
+
+.data-hutang-detail-header h1 {
+
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--dhd-primary);
+
+    margin: 0 0 5px;
+
+}
+
+.data-hutang-detail-header p {
+
+    margin: 0;
+
+    font-size: 13px;
+    color: var(--dhd-muted);
+
+}
+
+
+/* =========================================
+   02. TOMBOL KEMBALI
+========================================= */
+
+.data-hutang-detail-btn-kembali {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    color: var(--dhd-primary);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background 0.2s;
+
+}
+
+.data-hutang-detail-btn-kembali:hover {
+
+    background: #eef2f7;
+
+}
+
+
+/* =========================================
+   03. NOTIFIKASI
+========================================= */
+
+.data-hutang-detail-success {
+
+    padding: 14px 18px;
+
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+
+    color: #166534;
+    font-size: 13px;
+
+}
+
+
+/* =========================================
+   04. IDENTITAS HUTANG
+========================================= */
+
+.data-hutang-detail-identitas {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px 28px;
+
+    background: linear-gradient(
+        115deg,
+        #294b78,
+        #203b60
+    );
+
+    border-radius: 10px;
+
+    color: #ffffff;
+
+}
+
+.data-hutang-detail-identitas > div:first-child {
+
+    min-width: 0;
+
+}
+
+.data-hutang-detail-identitas > div:first-child > span {
+
+    font-size: 12px;
+    color: #dbe7f5;
+
+}
+
+.data-hutang-detail-identitas h2 {
+
+    margin: 5px 0;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+.data-hutang-detail-identitas p {
+
+    margin: 0;
+
+    font-size: 14px;
+    color: #e2e8f0;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =========================================
+   05. STATUS HUTANG
+========================================= */
+
+.data-hutang-detail-status-group {
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+
+    flex-shrink: 0;
+
+}
+
+.data-hutang-detail-status,
+.data-hutang-detail-overdue {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.data-hutang-detail-status-belum_dibayar {
+
+    background: #fff7ed;
+    color: #9a3412;
+
+}
+
+.data-hutang-detail-status-dibayar_sebagian {
+
+    background: #eff6ff;
+    color: #1d4ed8;
+
+}
+
+.data-hutang-detail-status-lunas {
+
+    background: #dcfce7;
+    color: #166534;
+
+}
+
+.data-hutang-detail-overdue {
+
+    background: #fee2e2;
+    color: #b91c1c;
+
+}
+
+
+/* =========================================
+   06. RINGKASAN NOMINAL
+========================================= */
+
+.data-hutang-detail-ringkasan {
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+
+}
+
+.data-hutang-detail-ringkasan-item {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: #ffffff;
+    border: 1px solid var(--dhd-border);
+    border-radius: 9px;
+
+}
+
+.data-hutang-detail-ringkasan-item span {
+
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dhd-muted);
+
+}
+
+.data-hutang-detail-ringkasan-item strong {
+
+    font-size: clamp(18px, 1.6vw, 25px);
+    font-weight: 700;
+    color: var(--dhd-primary);
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+.data-hutang-detail-ringkasan-sisa {
+
+    background: #f0f5fb;
+    border-color: #b8cbe1;
+
+}
+
+
+/* =========================================
+   07. PROGRES PELUNASAN
+========================================= */
+
+.data-hutang-detail-progres {
+
+    padding: 17px 20px;
+
+    background: #ffffff;
+    border: 1px solid var(--dhd-border);
+    border-radius: 9px;
+
+}
+
+.data-hutang-detail-progres-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+    font-size: 13px;
+
+}
+
+.data-hutang-detail-progres-header strong {
+
+    color: var(--dhd-primary);
+    font-weight: 700;
+
+}
+
+.data-hutang-detail-progress-track {
+
+    width: 100%;
+    height: 9px;
+
+    background: #e2e8f0;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+.data-hutang-detail-progress-fill {
+
+    height: 100%;
+
+    background: var(--dhd-primary);
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+
+}
+
+
+/* =========================================
+   08. GRID INFORMASI
+========================================= */
+
+.data-hutang-detail-grid {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    align-items: stretch;
+
+}
+
+.data-hutang-detail-card {
+
+    min-width: 0;
+
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid var(--dhd-border);
+    border-radius: 10px;
+
+}
+
+.data-hutang-detail-card h3 {
+
+    margin: 0 0 18px;
+
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dhd-primary);
+
+}
+
+
+/* =========================================
+   09. INFORMASI DATA
+========================================= */
+
+.data-hutang-detail-fields {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.data-hutang-detail-field {
+
+    display: grid;
+    grid-template-columns: minmax(125px, 0.8fr) minmax(0, 1.2fr);
+    gap: 15px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #edf1f5;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.data-hutang-detail-field:last-child {
+
+    border-bottom: none;
+
+}
+
+.data-hutang-detail-field > span {
+
+    color: var(--dhd-muted);
+
+}
+
+.data-hutang-detail-field > strong {
+
+    font-weight: 600;
+    color: var(--dhd-text);
+
+    overflow-wrap: anywhere;
+
+}
+
+.data-hutang-detail-multiline {
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+
+}
+
+.data-hutang-detail-subsection {
+
+    margin-top: 18px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--dhd-border);
+
+}
+
+.data-hutang-detail-subsection h3 {
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   10. HEADER SECTION
+========================================= */
+
+.data-hutang-detail-section-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 18px;
+
+}
+
+.data-hutang-detail-section-header h3 {
+
+    margin: 0 0 5px;
+
+}
+
+.data-hutang-detail-section-header p {
+
+    margin: 0;
+
+    font-size: 12px;
+    color: var(--dhd-muted);
+
+}
+
+.data-hutang-detail-count {
+
+    padding: 6px 10px;
+
+    background: #eef3f9;
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dhd-primary);
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================
+   11. TABEL RIWAYAT PEMBAYARAN
+========================================= */
+
+.data-hutang-detail-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--dhd-border);
+    border-radius: 7px;
+
+}
+
+.data-hutang-detail-table {
+
+    width: 100%;
+    min-width: 650px;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+.data-hutang-detail-table thead th {
+
+    padding: 12px 10px;
+
+    background: var(--dhd-primary);
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+
+}
+
+.data-hutang-detail-table tbody td {
+
+    padding: 13px 10px;
+
+    border-bottom: 1px solid var(--dhd-border);
+
+    vertical-align: middle;
+
+    overflow-wrap: anywhere;
+
+}
+
+.data-hutang-detail-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.data-hutang-detail-table tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+.data-hutang-detail-table tfoot th,
+.data-hutang-detail-table tfoot td {
+
+    padding: 13px 10px;
+
+    background: #eef3f9;
+    border-top: 1px solid var(--dhd-border);
+
+    font-weight: 700;
+    color: var(--dhd-primary);
+
+}
+
+.data-hutang-detail-table tfoot th {
+
+    text-align: right;
+
+}
+
+.data-hutang-detail-center {
+
+    text-align: center;
+    white-space: nowrap;
+
+}
+
+.data-hutang-detail-nominal {
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================
+   12. DATA KOSONG
+========================================= */
+
+.data-hutang-detail-empty {
+
+    padding: 32px 15px !important;
+
+    text-align: center;
+    color: var(--dhd-muted);
+
+    font-size: 13px;
+
+}
+
+.data-hutang-detail-empty strong {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dhd-text);
+
+}
+
+.data-hutang-detail-empty span {
+
+    display: block;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================
+   13. TIMELINE RIWAYAT AKTIVITAS
+========================================= */
+
+.data-hutang-detail-timeline {
+
+    padding: 5px 0 0;
+
+}
+
+.data-hutang-detail-timeline-item {
+
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    padding-bottom: 24px;
+
+}
+
+.data-hutang-detail-timeline-item:not(:last-child)::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: 12px;
+    bottom: 0;
+    left: 6px;
+
+    width: 2px;
+
+    background: #dce5ef;
+
+}
+
+.data-hutang-detail-timeline-item:last-child {
+
+    padding-bottom: 0;
+
+}
+
+.data-hutang-detail-timeline-dot {
+
+    position: relative;
+    z-index: 1;
+
+    flex-shrink: 0;
+
+    width: 14px;
+    height: 14px;
+
+    margin-top: 4px;
+
+    background: var(--dhd-primary);
+    border: 3px solid #dbe7f5;
+    border-radius: 50%;
+
+}
+
+.data-hutang-detail-timeline-content {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.data-hutang-detail-timeline-content > strong {
+
+    display: block;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dhd-primary);
+
+}
+
+.data-hutang-detail-timeline-content p {
+
+    margin: 5px 0;
+
+    font-size: 13px;
+
+}
+
+.data-hutang-detail-timeline-content small {
+
+    font-size: 12px;
+    color: var(--dhd-muted);
+
+}
+
+.data-hutang-detail-alasan {
+
+    margin: 8px 0;
+    padding: 10px 12px;
+
+    background: #f5f7fa;
+    border-radius: 6px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.data-hutang-detail-alasan span {
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   14. TOMBOL AKSI
+========================================= */
+
+.data-hutang-detail-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 5px 0 15px;
+
+}
+
+.data-hutang-detail-actions-right {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.data-hutang-detail-btn-edit,
+.data-hutang-detail-btn-bayar {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    border: 1px solid var(--dhd-primary);
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+
+}
+
+.data-hutang-detail-btn-edit {
+
+    background: #ffffff;
+    color: var(--dhd-primary);
+
+}
+
+.data-hutang-detail-btn-edit:hover {
+
+    background: #eef3f9;
+
+}
+
+.data-hutang-detail-btn-bayar {
+
+    background: var(--dhd-primary);
+    color: #ffffff;
+
+}
+
+.data-hutang-detail-btn-bayar:hover {
+
+    background: var(--dhd-primary-dark);
+
+}
+
+.data-hutang-detail-btn-edit:disabled,
+.data-hutang-detail-btn-bayar:disabled {
+
+    opacity: 0.5;
+    cursor: not-allowed;
+
+}
+
+
+/* =========================================
+   15. RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .data-hutang-detail-field {
+
+        grid-template-columns: 1fr;
+        gap: 4px;
+
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .data-hutang-detail-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .data-hutang-detail-field {
+
+        grid-template-columns: minmax(125px, 0.8fr) minmax(0, 1.2fr);
+        gap: 12px;
+
+    }
+
+    .data-hutang-detail-ringkasan {
+
+        gap: 10px;
+
+    }
+
+    .data-hutang-detail-ringkasan-item {
+
+        padding: 15px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .data-hutang-detail-header,
+    .data-hutang-detail-identitas,
+    .data-hutang-detail-actions {
+
+        flex-direction: column;
+        align-items: flex-start;
+
+    }
+
+    .data-hutang-detail-status-group {
+
+        align-items: flex-start;
+
+    }
+
+    .data-hutang-detail-ringkasan {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .data-hutang-detail-card {
+
+        padding: 16px;
+
+    }
+
+    .data-hutang-detail-field {
+
+        grid-template-columns: 1fr;
+        gap: 4px;
+
+    }
+
+    .data-hutang-detail-actions-right {
+
+        width: 100%;
+        flex-wrap: wrap;
+
+    }
+
+    .data-hutang-detail-section-header {
+
+        align-items: flex-start;
+        flex-wrap: wrap;
+
+    }
+
+    .data-hutang-detail-identitas h2 {
+
+        font-size: 21px;
+
+    }
+
+}

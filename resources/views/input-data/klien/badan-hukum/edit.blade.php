@@ -6,7 +6,7 @@
 
 @section('content')
 
-<div class="client-page">
+<div id="klien-badan-hukum-page" class="client-page">
 
     {{-- HEADER --}}
     <div class="client-header client-header-bh">
@@ -213,8 +213,43 @@
     SK Perubahan dan SP Pemberitahuan yang terkait.
 </p>
 
-<div id="deletedAktaInputs"></div>
-<div id="aktaPerubahanContainer"></div>
+@php
+    $aktaRows = $klienBadanHukum->aktaPerubahans->map(fn ($akta) => [
+        'id' => (string) $akta->id,
+        'nomor_akta' => $akta->nomor_akta,
+        'tanggal_akta' => substr((string) $akta->tanggal_akta, 0, 10),
+        'nama_notaris' => $akta->nama_notaris,
+        'province_id' => $akta->province_id,
+        'regency_id' => $akta->regency_id,
+        'sk_nomor' => $akta->sk_nomor,
+        'sk_tanggal' => substr((string) $akta->sk_tanggal, 0, 10),
+        'sp_nomor' => $akta->sp_nomor,
+        'sp_tanggal' => substr((string) $akta->sp_tanggal, 0, 10),
+    ])->all();
+    $aktaLinks = $klienBadanHukum->aktaPerubahans->mapWithKeys(function ($akta) use ($klienBadanHukum) {
+        $links = [];
+        foreach (['akta_file_path' => 'Akta Perubahan', 'sk_file_path' => 'SK Perubahan', 'sp_file_path' => 'SP Perubahan'] as $field => $label) {
+            if ($akta->{$field}) {
+                $links[] = ['label' => $label, 'url' => route('input-data.klien-badan-hukum.document', [$klienBadanHukum->id, 'perubahan', $akta->id, $field])];
+            }
+        }
+        return [(string) $akta->id => $links];
+    })->all();
+    $deletedAkta = old('deleted_akta_ids', []);
+    $deletedAkta = is_array($deletedAkta) ? $deletedAkta : [];
+    if (old('akta_form_present') === '1') {
+        $aktaRows = old('akta_perubahan', []);
+    }
+@endphp
+<input type="hidden" name="akta_form_present" value="1">
+<div id="deletedAktaInputs">
+    @foreach ($deletedAkta as $deletedId)
+        @if (is_scalar($deletedId))
+            <input type="hidden" name="deleted_akta_ids[]" value="{{ $deletedId }}">
+        @endif
+    @endforeach
+</div>
+<div id="aktaPerubahanContainer" data-existing="{{ json_encode(is_array($aktaRows) ? array_values($aktaRows) : [], JSON_INVALID_UTF8_SUBSTITUTE) }}" data-links="{{ json_encode((object) $aktaLinks, JSON_INVALID_UTF8_SUBSTITUTE) }}"></div>
 
 <button
     type="button"
@@ -514,8 +549,29 @@
     yang dapat dihubungi.
 </p>
 
-<div id="deletedContactInputs"></div>
-<div id="contactPersonContainer"></div>
+@php
+    $contactRows = $klienBadanHukum->contactPersons->map(fn ($contact) => [
+        'id' => (string) $contact->id,
+        'nama' => $contact->nama,
+        'jabatan' => $contact->pekerjaan,
+        'no_telp' => $contact->no_hp,
+        'email' => $contact->email,
+    ])->values()->all();
+    $deletedContacts = old('deleted_contact_ids', []);
+    $deletedContacts = is_array($deletedContacts) ? $deletedContacts : [];
+    if (old('contact_form_present') === '1') {
+        $contactRows = old('contact_persons', []);
+    }
+@endphp
+<input type="hidden" name="contact_form_present" value="1">
+<div id="deletedContactInputs">
+    @foreach ($deletedContacts as $deletedId)
+        @if (is_scalar($deletedId) && ctype_digit((string) $deletedId))
+            <input type="hidden" name="deleted_contact_ids[]" value="{{ $deletedId }}">
+        @endif
+    @endforeach
+</div>
+<div id="contactPersonContainer" data-existing="{{ json_encode(is_array($contactRows) ? array_values($contactRows) : [], JSON_INVALID_UTF8_SUBSTITUTE) }}"></div>
 
 <button
     type="button"
@@ -571,6 +627,7 @@
                 <input
                     type="text"
                     data-field="no_telp"
+                    maxlength="20"
                     placeholder="Nomor yang dapat dihubungi"
                 >
             </div>

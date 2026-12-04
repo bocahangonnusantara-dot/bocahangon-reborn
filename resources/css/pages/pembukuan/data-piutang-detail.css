@@ -1,0 +1,957 @@
+/* =========================================
+   DETAIL DATA PIUTANG
+========================================= */
+
+.data-piutang-detail-page {
+
+    --dhd-primary: #294b78;
+    --dhd-primary-dark: #203b60;
+    --dhd-text: #243449;
+    --dhd-muted: #64748b;
+    --dhd-border: #e2e8f0;
+    --dhd-light: #f5f7fa;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--dhd-text);
+
+}
+
+.data-piutang-detail-page *,
+.data-piutang-detail-page *::before,
+.data-piutang-detail-page *::after {
+
+    box-sizing: border-box;
+
+}
+
+
+/* =========================================
+   01. HEADER HALAMAN
+========================================= */
+
+.data-piutang-detail-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+}
+
+.data-piutang-detail-breadcrumb {
+
+    font-size: 12px;
+    color: var(--dhd-muted);
+    margin-bottom: 8px;
+
+}
+
+.data-piutang-detail-header h1 {
+
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--dhd-primary);
+
+    margin: 0 0 5px;
+
+}
+
+.data-piutang-detail-header p {
+
+    margin: 0;
+
+    font-size: 13px;
+    color: var(--dhd-muted);
+
+}
+
+
+/* =========================================
+   02. TOMBOL KEMBALI
+========================================= */
+
+.data-piutang-detail-btn-kembali {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    color: var(--dhd-primary);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background 0.2s;
+
+}
+
+.data-piutang-detail-btn-kembali:hover {
+
+    background: #eef2f7;
+
+}
+
+
+/* =========================================
+   03. NOTIFIKASI
+========================================= */
+
+.data-piutang-detail-success {
+
+    padding: 14px 18px;
+
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+
+    color: #166534;
+    font-size: 13px;
+
+}
+
+
+/* =========================================
+   04. IDENTITAS PIUTANG
+========================================= */
+
+.data-piutang-detail-identitas {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px 28px;
+
+    background: linear-gradient(
+        115deg,
+        #294b78,
+        #203b60
+    );
+
+    border-radius: 10px;
+
+    color: #ffffff;
+
+}
+
+.data-piutang-detail-identitas > div:first-child {
+
+    min-width: 0;
+
+}
+
+.data-piutang-detail-identitas > div:first-child > span {
+
+    font-size: 12px;
+    color: #dbe7f5;
+
+}
+
+.data-piutang-detail-identitas h2 {
+
+    margin: 5px 0;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+.data-piutang-detail-identitas p {
+
+    margin: 0;
+
+    font-size: 14px;
+    color: #e2e8f0;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =========================================
+   05. STATUS PIUTANG
+========================================= */
+
+.data-piutang-detail-status-group {
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+
+    flex-shrink: 0;
+
+}
+
+.data-piutang-detail-status,
+.data-piutang-detail-overdue {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.data-piutang-detail-status-belum_dibayar {
+
+    background: #fff7ed;
+    color: #9a3412;
+
+}
+
+.data-piutang-detail-status-dibayar_sebagian {
+
+    background: #eff6ff;
+    color: #1d4ed8;
+
+}
+
+.data-piutang-detail-status-lunas {
+
+    background: #dcfce7;
+    color: #166534;
+
+}
+
+.data-piutang-detail-overdue {
+
+    background: #fee2e2;
+    color: #b91c1c;
+
+}
+
+
+/* =========================================
+   06. RINGKASAN NOMINAL
+========================================= */
+
+.data-piutang-detail-ringkasan {
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+
+}
+
+.data-piutang-detail-ringkasan-item {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: #ffffff;
+    border: 1px solid var(--dhd-border);
+    border-radius: 9px;
+
+}
+
+.data-piutang-detail-ringkasan-item span {
+
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dhd-muted);
+
+}
+
+.data-piutang-detail-ringkasan-item strong {
+
+    font-size: clamp(18px, 1.6vw, 25px);
+    font-weight: 700;
+    color: var(--dhd-primary);
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+.data-piutang-detail-ringkasan-sisa {
+
+    background: #f0f5fb;
+    border-color: #b8cbe1;
+
+}
+
+
+/* =========================================
+   07. PROGRES PELUNASAN
+========================================= */
+
+.data-piutang-detail-progres {
+
+    padding: 17px 20px;
+
+    background: #ffffff;
+    border: 1px solid var(--dhd-border);
+    border-radius: 9px;
+
+}
+
+.data-piutang-detail-progres-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+    font-size: 13px;
+
+}
+
+.data-piutang-detail-progres-header strong {
+
+    color: var(--dhd-primary);
+    font-weight: 700;
+
+}
+
+.data-piutang-detail-progress-track {
+
+    width: 100%;
+    height: 9px;
+
+    background: #e2e8f0;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+.data-piutang-detail-progress-fill {
+
+    height: 100%;
+
+    background: var(--dhd-primary);
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+
+}
+
+
+/* =========================================
+   08. GRID INFORMASI
+========================================= */
+
+.data-piutang-detail-grid {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    align-items: stretch;
+
+}
+
+.data-piutang-detail-card {
+
+    min-width: 0;
+
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid var(--dhd-border);
+    border-radius: 10px;
+
+}
+
+.data-piutang-detail-card h3 {
+
+    margin: 0 0 18px;
+
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dhd-primary);
+
+}
+
+
+/* =========================================
+   09. INFORMASI DATA
+========================================= */
+
+.data-piutang-detail-fields {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.data-piutang-detail-field {
+
+    display: grid;
+    grid-template-columns: minmax(125px, 0.8fr) minmax(0, 1.2fr);
+    gap: 15px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #edf1f5;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.data-piutang-detail-field:last-child {
+
+    border-bottom: none;
+
+}
+
+.data-piutang-detail-field > span {
+
+    color: var(--dhd-muted);
+
+}
+
+.data-piutang-detail-field > strong {
+
+    font-weight: 600;
+    color: var(--dhd-text);
+
+    overflow-wrap: anywhere;
+
+}
+
+.data-piutang-detail-multiline {
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+
+}
+
+.data-piutang-detail-subsection {
+
+    margin-top: 18px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--dhd-border);
+
+}
+
+.data-piutang-detail-subsection h3 {
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   10. HEADER SECTION
+========================================= */
+
+.data-piutang-detail-section-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 18px;
+
+}
+
+.data-piutang-detail-section-header h3 {
+
+    margin: 0 0 5px;
+
+}
+
+.data-piutang-detail-section-header p {
+
+    margin: 0;
+
+    font-size: 12px;
+    color: var(--dhd-muted);
+
+}
+
+.data-piutang-detail-count {
+
+    padding: 6px 10px;
+
+    background: #eef3f9;
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dhd-primary);
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================
+   11. TABEL RIWAYAT PENERIMAAN
+========================================= */
+
+.data-piutang-detail-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--dhd-border);
+    border-radius: 7px;
+
+}
+
+.data-piutang-detail-table {
+
+    width: 100%;
+    min-width: 650px;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+.data-piutang-detail-table thead th {
+
+    padding: 12px 10px;
+
+    background: var(--dhd-primary);
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+
+}
+
+.data-piutang-detail-table tbody td {
+
+    padding: 13px 10px;
+
+    border-bottom: 1px solid var(--dhd-border);
+
+    vertical-align: middle;
+
+    overflow-wrap: anywhere;
+
+}
+
+.data-piutang-detail-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.data-piutang-detail-table tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+.data-piutang-detail-table tfoot th,
+.data-piutang-detail-table tfoot td {
+
+    padding: 13px 10px;
+
+    background: #eef3f9;
+    border-top: 1px solid var(--dhd-border);
+
+    font-weight: 700;
+    color: var(--dhd-primary);
+
+}
+
+.data-piutang-detail-table tfoot th {
+
+    text-align: right;
+
+}
+
+.data-piutang-detail-center {
+
+    text-align: center;
+    white-space: nowrap;
+
+}
+
+.data-piutang-detail-nominal {
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================
+   12. DATA KOSONG
+========================================= */
+
+.data-piutang-detail-empty {
+
+    padding: 32px 15px !important;
+
+    text-align: center;
+    color: var(--dhd-muted);
+
+    font-size: 13px;
+
+}
+
+.data-piutang-detail-empty strong {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dhd-text);
+
+}
+
+.data-piutang-detail-empty span {
+
+    display: block;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================
+   13. TIMELINE RIWAYAT AKTIVITAS
+========================================= */
+
+.data-piutang-detail-timeline {
+
+    padding: 5px 0 0;
+
+}
+
+.data-piutang-detail-timeline-item {
+
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    padding-bottom: 24px;
+
+}
+
+.data-piutang-detail-timeline-item:not(:last-child)::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: 12px;
+    bottom: 0;
+    left: 6px;
+
+    width: 2px;
+
+    background: #dce5ef;
+
+}
+
+.data-piutang-detail-timeline-item:last-child {
+
+    padding-bottom: 0;
+
+}
+
+.data-piutang-detail-timeline-dot {
+
+    position: relative;
+    z-index: 1;
+
+    flex-shrink: 0;
+
+    width: 14px;
+    height: 14px;
+
+    margin-top: 4px;
+
+    background: var(--dhd-primary);
+    border: 3px solid #dbe7f5;
+    border-radius: 50%;
+
+}
+
+.data-piutang-detail-timeline-content {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.data-piutang-detail-timeline-content > strong {
+
+    display: block;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dhd-primary);
+
+}
+
+.data-piutang-detail-timeline-content p {
+
+    margin: 5px 0;
+
+    font-size: 13px;
+
+}
+
+.data-piutang-detail-timeline-content small {
+
+    font-size: 12px;
+    color: var(--dhd-muted);
+
+}
+
+.data-piutang-detail-alasan {
+
+    margin: 8px 0;
+    padding: 10px 12px;
+
+    background: #f5f7fa;
+    border-radius: 6px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.data-piutang-detail-alasan span {
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   14. TOMBOL AKSI
+========================================= */
+
+.data-piutang-detail-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 5px 0 15px;
+
+}
+
+.data-piutang-detail-actions-right {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.data-piutang-detail-btn-edit,
+.data-piutang-detail-btn-bayar {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    border: 1px solid var(--dhd-primary);
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+
+}
+
+.data-piutang-detail-btn-edit {
+
+    background: #ffffff;
+    color: var(--dhd-primary);
+
+}
+
+.data-piutang-detail-btn-edit:hover {
+
+    background: #eef3f9;
+
+}
+
+.data-piutang-detail-btn-bayar {
+
+    background: var(--dhd-primary);
+    color: #ffffff;
+
+}
+
+.data-piutang-detail-btn-bayar:hover {
+
+    background: var(--dhd-primary-dark);
+
+}
+
+.data-piutang-detail-btn-edit:disabled,
+.data-piutang-detail-btn-bayar:disabled {
+
+    opacity: 0.5;
+    cursor: not-allowed;
+
+}
+
+
+/* =========================================
+   15. RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .data-piutang-detail-field {
+
+        grid-template-columns: 1fr;
+        gap: 4px;
+
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .data-piutang-detail-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .data-piutang-detail-field {
+
+        grid-template-columns: minmax(125px, 0.8fr) minmax(0, 1.2fr);
+        gap: 12px;
+
+    }
+
+    .data-piutang-detail-ringkasan {
+
+        gap: 10px;
+
+    }
+
+    .data-piutang-detail-ringkasan-item {
+
+        padding: 15px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .data-piutang-detail-header,
+    .data-piutang-detail-identitas,
+    .data-piutang-detail-actions {
+
+        flex-direction: column;
+        align-items: flex-start;
+
+    }
+
+    .data-piutang-detail-status-group {
+
+        align-items: flex-start;
+
+    }
+
+    .data-piutang-detail-ringkasan {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .data-piutang-detail-card {
+
+        padding: 16px;
+
+    }
+
+    .data-piutang-detail-field {
+
+        grid-template-columns: 1fr;
+        gap: 4px;
+
+    }
+
+    .data-piutang-detail-actions-right {
+
+        width: 100%;
+        flex-wrap: wrap;
+
+    }
+
+    .data-piutang-detail-section-header {
+
+        align-items: flex-start;
+        flex-wrap: wrap;
+
+    }
+
+    .data-piutang-detail-identitas h2 {
+
+        font-size: 21px;
+
+    }
+
+}

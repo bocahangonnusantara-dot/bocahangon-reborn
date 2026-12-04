@@ -668,6 +668,54 @@ tombolSimpan.disabled = true;
     );
 
 
+
+    // Allocation preview uses integer cents, matching the server calculator.
+    let metodeSebelumLunas = 'prioritas_titipan';
+    function validasiAlokasi() {
+        const panel = document.getElementById('kwitansiAlokasi');
+        const payload = document.getElementById('kwitansiAlokasiPayload');
+        const metode = document.getElementById('kwitansiMetodeAlokasi');
+        const status = document.getElementById('kwitansiAlokasiStatus');
+        if (!panel || !payload || !metode || !status) return false;
+        payload.value = '';
+        const rows = [...panel.querySelectorAll('tr[data-id]')].map(tr => ({tr,id:tr.dataset.id,sisa:nominalKeSen(tr.dataset.sisa),flag:tr.querySelector('.alokasi-klasifikasi').value,input:tr.querySelector('.alokasi-nominal'),nilai:0n}));
+        const total = rows.reduce((a,r)=>a+r.sisa,0n);
+        const fmt = n => `${n/100n}.${(n%100n).toString().padStart(2,'0')}`;
+        // Display only: canonical decimal strings remain in the request payload.
+        const tampil = n => fmt(n).replace(/\.(\d{2})$/, ',$1').replace(/\B(?=(\d{3})+(?!\d))(?=\d*,)/g, '.');
+        const bacaAlokasi = v => {
+            const t = String(v).trim();
+            if (!/^(?:\d{1,16}|\d{1,3}(?:\.\d{3}){1,5})(?:,\d{1,2})?$/.test(t)) throw new Error('Gunakan format Rupiah, misalnya 1.000.000,50.');
+            return nominalKeSen(t.replace(/\./g, '').replace(',', '.'));
+        };
+        const bagi = (list,bayar) => {
+            const t=list.reduce((a,r)=>a+r.sisa,0n);
+            let left=bayar;
+            const ranked=list.map(r=>{r.nilai=t?bayar*r.sisa/t:0n;left-=r.nilai;return {r,rem:t?bayar*r.sisa%t:0n};});
+            ranked.sort((a,b)=>a.rem===b.rem?(BigInt(a.r.id)<BigInt(b.r.id)?-1:1):(a.rem>b.rem?-1:1));
+            for(const x of ranked) if(left>0n && x.r.nilai<x.r.sisa){x.r.nilai++;left--;}
+        };
+        try {
+            const bayar=nominalKeSen(jumlahPembayaranAsli.value);
+            if(bayar===total && total>0n){if(metode.value!=='pelunasan')metodeSebelumLunas=metode.value;metode.value='pelunasan';metode.disabled=true;}
+            else {metode.disabled=false;if(metode.value==='pelunasan')metode.value=metodeSebelumLunas;}
+            const m=metode.value;
+            for(const r of rows) r.input.readOnly=m!=='khusus';
+            if(bayar<=0n || bayar>total) throw new Error('Isi jumlah pembayaran yang valid.');
+            if(rows.some(r=>!r.flag)) throw new Error('Konfirmasi klasifikasi seluruh rincian.');
+            if(m==='pelunasan') rows.forEach(r=>r.nilai=r.sisa);
+            else if(m==='khusus') rows.forEach(r=>{r.nilai=bacaAlokasi(r.input.value);});
+            else if(m==='proporsional') bagi(rows,bayar);
+            else {const t=rows.filter(r=>r.flag==='titipan'), l=rows.filter(r=>r.flag!=='titipan');const cap=t.reduce((a,r)=>a+r.sisa,0n);const p=bayar<cap?bayar:cap;bagi(t,p);bagi(l,bayar-p);}
+            const sum=rows.reduce((a,r)=>a+r.nilai,0n);
+            for(const r of rows){if(m!=='khusus')r.input.value=tampil(r.nilai);r.tr.querySelector('.alokasi-sisa').textContent=r.nilai<=r.sisa?tampil(r.sisa-r.nilai):'Melebihi sisa';}
+            if(sum!==bayar || rows.some(r=>r.nilai<0n||r.nilai>r.sisa)) throw new Error('Total alokasi harus sama dengan pembayaran dan tidak melebihi sisa rincian.');
+            payload.value=JSON.stringify({versi:payload.dataset.versi,metode:m,klasifikasi:Object.fromEntries(rows.map(r=>[r.id,r.flag])),khusus:m==='khusus'?Object.fromEntries(rows.map(r=>[r.id,fmt(r.nilai)])): {}});
+            status.textContent='Alokasi seimbang. Total Rp'+tampil(sum)+'; sisa Rp'+tampil(total-sum)+'.';
+            return true;
+        } catch(e){status.textContent=e.message||'Alokasi belum lengkap.';return false;}
+    }
+
     function validasiKelengkapanForm() {
 
         if (
@@ -787,6 +835,8 @@ if (
 
         }
 
+
+        if (!validasiAlokasi()) daftarKesalahan.push("Alokasi pembayaran belum lengkap atau perlu rekonsiliasi");
 
         // HASIL VALIDASI
 

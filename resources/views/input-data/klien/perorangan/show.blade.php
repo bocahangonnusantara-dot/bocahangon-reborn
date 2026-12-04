@@ -227,7 +227,7 @@
                     Dokumen telah diunggah.
                 </p>
 
-                <a href="{{ Storage::disk('public')->url($client->dokumen_path) }}"
+                <a href="{{ route('input-data.klien-perorangan.document', $client) }}"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="mt-4 inline-flex items-center gap-2

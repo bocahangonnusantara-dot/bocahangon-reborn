@@ -1313,142 +1313,6 @@ private function simpanOrder(
         // 02. VALIDASI IDENTITAS KLIEN
         // ==========================================
 
-        if ($validated['sumber_klien'] === 'terdaftar') {
-
-            $perorangan =
-                $validated['jenis_klien'] === 'perorangan';
-
-            $tabelKlien = $perorangan
-                ? 'client_individuals'
-                : 'klien_badan_hukums';
-
-            $kolomKontak = $perorangan
-                ? 'no_hp'
-                : 'no_telp';
-
-
-            // AMBIL IDENTITAS KLIEN DARI DATABASE
-
-            $klien = DB::table($tabelKlien . ' as k')
-
-                ->leftJoin(
-                    'provinces as p',
-                    'k.province_id',
-                    '=',
-                    'p.id'
-                )
-
-                ->leftJoin(
-                    'regencies as r',
-                    'k.regency_id',
-                    '=',
-                    'r.id'
-                )
-
-                ->leftJoin(
-                    'districts as d',
-                    'k.district_id',
-                    '=',
-                    'd.id'
-                )
-
-                ->leftJoin(
-                    'villages as v',
-                    'k.village_id',
-                    '=',
-                    'v.id'
-                )
-
-                ->where(
-                    'k.id',
-                    $validated['klien_id']
-                )
-
-                ->select([
-                    'k.id',
-                    'k.nama',
-                    'k.email',
-                    'k.' . $kolomKontak . ' as kontak',
-                    'k.jalan',
-                    'k.rt',
-                    'k.rw',
-                    'k.kode_pos',
-                    'p.name as provinsi',
-                    'r.name as kabupaten',
-                    'd.name as kecamatan',
-                    'v.name as kelurahan',
-                ])
-
-                ->first();
-
-
-            // PASTIKAN KLIEN TERSEDIA
-
-            if (!$klien) {
-
-                throw ValidationException::withMessages([
-                    'klien_id' => [
-                        'Klien terdaftar tidak ditemukan.'
-                    ],
-                ]);
-
-            }
-
-
-            // SUSUN ALAMAT LENGKAP
-
-            $rtRw = implode(' / ', array_filter([
-
-                filled($klien->rt)
-                    ? 'RT ' . $klien->rt
-                    : null,
-
-                filled($klien->rw)
-                    ? 'RW ' . $klien->rw
-                    : null,
-
-            ]));
-
-            $alamat = implode(', ', array_filter([
-
-                $klien->jalan,
-
-                $rtRw,
-
-                $klien->kelurahan
-                    ? 'Desa/Kel. ' . $klien->kelurahan
-                    : null,
-
-                $klien->kecamatan
-                    ? 'Kec. ' . $klien->kecamatan
-                    : null,
-
-                $klien->kabupaten,
-
-                $klien->provinsi,
-
-                $klien->kode_pos,
-
-            ]));
-
-
-            // IDENTITAS RESMI DARI DATABASE
-
-            $validated['nama_klien'] = $klien->nama;
-
-            $validated['kontak_klien'] = $klien->kontak;
-
-            $validated['email_klien'] = $klien->email;
-
-            $validated['alamat_klien'] = $alamat;
-
-        } else {
-
-            // CALON KLIEN / INPUT MANUAL
-
-            $validated['klien_id'] = null;
-
-        }
                 // ==========================================
         // 03. VALIDASI RELASI LAYANAN DAN OBJEK
         // ==========================================
@@ -1798,6 +1662,160 @@ private function simpanOrder(
     $totalBiaya,
     $id
 ) {
+
+        if ($validated['sumber_klien'] === 'terdaftar') {
+
+            $perorangan =
+                $validated['jenis_klien'] === 'perorangan';
+
+            $tabelKlien = $perorangan
+                ? 'client_individuals'
+                : 'klien_badan_hukums';
+
+            $kolomKontak = $perorangan
+                ? 'no_hp'
+                : 'no_telp';
+
+
+            // AMBIL IDENTITAS KLIEN DARI DATABASE
+
+            $tenantId = $perorangan
+                ? app(\App\Services\Tenancy\ClientIndividualTenant::class)->resolve()
+                : app(\App\Services\Tenancy\ClientCorporateTenant::class)->resolve();
+
+            // Lock the parent before reading its identity or writing references.
+            $parent = DB::table($tabelKlien)
+                ->where('tenant_id', $tenantId)
+                ->where('id', $validated['klien_id'])
+                ->lockForUpdate()
+                ->first(['id']);
+
+            if (!$parent) {
+                throw ValidationException::withMessages([
+                    'klien_id' => ['Klien terdaftar tidak tersedia pada kantor aktif.'],
+                ]);
+            }
+
+            $klien = DB::table($tabelKlien . ' as k')->where('k.tenant_id', $tenantId)
+
+                ->leftJoin(
+                    'provinces as p',
+                    'k.province_id',
+                    '=',
+                    'p.id'
+                )
+
+                ->leftJoin(
+                    'regencies as r',
+                    'k.regency_id',
+                    '=',
+                    'r.id'
+                )
+
+                ->leftJoin(
+                    'districts as d',
+                    'k.district_id',
+                    '=',
+                    'd.id'
+                )
+
+                ->leftJoin(
+                    'villages as v',
+                    'k.village_id',
+                    '=',
+                    'v.id'
+                )
+
+                ->where(
+                    'k.id',
+                    $validated['klien_id']
+                )
+
+                ->select([
+                    'k.id',
+                    'k.nama',
+                    'k.email',
+                    'k.' . $kolomKontak . ' as kontak',
+                    'k.jalan',
+                    'k.rt',
+                    'k.rw',
+                    'k.kode_pos',
+                    'p.name as provinsi',
+                    'r.name as kabupaten',
+                    'd.name as kecamatan',
+                    'v.name as kelurahan',
+                ])
+
+                ->first();
+
+
+            // PASTIKAN KLIEN TERSEDIA
+
+            if (!$klien) {
+
+                throw ValidationException::withMessages([
+                    'klien_id' => [
+                        'Klien terdaftar tidak ditemukan.'
+                    ],
+                ]);
+
+            }
+
+
+            // SUSUN ALAMAT LENGKAP
+
+            $rtRw = implode(' / ', array_filter([
+
+                filled($klien->rt)
+                    ? 'RT ' . $klien->rt
+                    : null,
+
+                filled($klien->rw)
+                    ? 'RW ' . $klien->rw
+                    : null,
+
+            ]));
+
+            $alamat = implode(', ', array_filter([
+
+                $klien->jalan,
+
+                $rtRw,
+
+                $klien->kelurahan
+                    ? 'Desa/Kel. ' . $klien->kelurahan
+                    : null,
+
+                $klien->kecamatan
+                    ? 'Kec. ' . $klien->kecamatan
+                    : null,
+
+                $klien->kabupaten,
+
+                $klien->provinsi,
+
+                $klien->kode_pos,
+
+            ]));
+
+
+            // IDENTITAS RESMI DARI DATABASE
+
+            $validated['nama_klien'] = $klien->nama;
+
+            $validated['kontak_klien'] = $klien->kontak;
+
+            $validated['email_klien'] = $klien->email;
+
+            $validated['alamat_klien'] = $alamat;
+
+        } else {
+
+            // CALON KLIEN / INPUT MANUAL
+
+            $validated['klien_id'] = null;
+
+        }
 
     // ======================================
     // VALIDASI ESTIMASI ASAL

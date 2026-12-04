@@ -4,20 +4,18 @@
 @section('content')
 @php
     $pendirian = $client->dokumens->firstWhere(
-        'jenis_dokumen', 'Akta Pendirian'
+        'jenis_dokumen', 'akta_pendirian'
     );
 
     $skPendirian = $client->dokumens->firstWhere(
-        'jenis_dokumen', 'SK Pendirian'
+        'jenis_dokumen', 'sk_pendirian'
     );
 
     $tanggal = fn ($value) => $value
         ? \Carbon\Carbon::parse($value)->format('d-m-Y')
         : '-';
 
-    $fileUrl = fn ($path) => $path
-        ? \Illuminate\Support\Facades\Storage::disk('public')->url($path)
-        : null;
+
 @endphp
 
 <div class="client-page bh-profile">
@@ -139,7 +137,7 @@
                         <small>Dokumen tersimpan</small>
                     </div>
 
-                    <a href="{{ $fileUrl($pendirian->file_path) }}"
+                    <a href="{{ route('input-data.klien-badan-hukum.document', [$client->id, 'pendirian', $pendirian->id, 'file_path']) }}"
                        target="_blank"
                        rel="noopener noreferrer">
                         Lihat Dokumen
@@ -183,7 +181,7 @@
                         <small>Dokumen tersimpan</small>
                     </div>
 
-                    <a href="{{ $fileUrl($skPendirian->file_path) }}"
+                    <a href="{{ route('input-data.klien-badan-hukum.document', [$client->id, 'pendirian', $skPendirian->id, 'file_path']) }}"
                        target="_blank"
                        rel="noopener noreferrer">
                         Lihat Dokumen
@@ -235,7 +233,7 @@
                         'sp_file_path' => 'SP Pemberitahuan',
                     ] as $field => $label)
                         @if($akta->{$field})
-                            <a href="{{ $fileUrl($akta->{$field}) }}"
+                            <a href="{{ route('input-data.klien-badan-hukum.document', [$client->id, 'perubahan', $akta->id, $field]) }}"
                                target="_blank"
                                rel="noopener noreferrer">
                                 Lihat {{ $label }}
@@ -319,9 +317,9 @@
 
                 <div class="bh-profile-contact-info">
                     <strong>{{ $contact->nama ?: '-' }}</strong>
-                    <span>{{ $contact->jabatan ?: '-' }}</span>
+                    <span>{{ $contact->pekerjaan ?: '-' }}</span>
                     <small>
-                        {{ $contact->no_telp ?: '-' }}
+                        {{ $contact->no_hp ?: '-' }}
                         · {{ $contact->email ?: '-' }}
                     </small>
                 </div>

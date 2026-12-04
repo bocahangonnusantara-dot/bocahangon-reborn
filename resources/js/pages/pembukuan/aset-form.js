@@ -1,4 +1,7 @@
 import Swal from 'sweetalert2';
+import flatpickr from 'flatpickr';
+import { Indonesian } from 'flatpickr/dist/l10n/id.js';
+import 'flatpickr/dist/flatpickr.min.css';
 /* =========================================
    FORM ASET PEMBUKUAN
 ========================================= */
@@ -171,12 +174,28 @@ tanggal.addEventListener('input', function () {
 });
 
 tanggal.addEventListener('blur', function () {
-
     tanggal.reportValidity();
+});
 
+flatpickr(tanggal, {
+    locale: Indonesian,
+    dateFormat: 'd-m-Y',
+    allowInput: true,
+    disableMobile: true,
+    maxDate: new Date(),
+
+    onChange: function () {
+        perbaruiTanggalPerolehan();
+    },
+
+    onClose: function () {
+        perbaruiTanggalPerolehan();
+    }
 });
 
 perbaruiTanggalPerolehan();
+
+
 
 
     /* =========================================

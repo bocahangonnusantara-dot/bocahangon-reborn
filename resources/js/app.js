@@ -71,7 +71,36 @@ import './pages/pembukuan/hutang-form.js';
 import './pages/pembukuan/hutang-status.js';
 import './pages/pembukuan/piutang-form.js';
 import './pages/pembukuan/piutang-status.js';
+import './pages/pembukuan/data-hutang-form.js';
+import './pages/pembukuan/data-hutang-edit.js';
+import './pages/pembukuan/data-hutang-pembayaran.js';
+import './pages/pembukuan/data-piutang-form.js';
+import './pages/pembukuan/data-piutang-edit.js';
+import './pages/pembukuan/data-piutang-penerimaan.js';
+import './pages/pembukuan/transaksi-form.js';
+import './pages/pembukuan/laporan-jurnal.js';
+import './pages/pembukuan/aset-penyusutan.js';
+import './pages/pembukuan/spt-tahunan.js';
+import './pages/pembukuan/slip-gaji.js';
 
+import './pages/pembukuan/dana-titipan-form.js';
 
-
-
+import PeraturanSwal from 'sweetalert2';
+{
+let pending = false;
+document.addEventListener('submit', async (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.matches('#pr-live-results form[data-pr-delete]')) return;
+    event.preventDefault();
+    if (pending) return;
+    pending = true;
+    try {
+        const result = await PeraturanSwal.fire({title: 'Hapus Peraturan?', text: 'Peraturan akan dihapus dari koleksi referensi eNotarius.', icon: 'warning', showCancelButton: true, confirmButtonText: 'Ya, Hapus', cancelButtonText: 'Batal', confirmButtonColor: '#d33', cancelButtonColor: '#64748b', focusCancel: true});
+        if (result.isConfirmed && form.isConnected) {
+            HTMLFormElement.prototype.submit.call(form);
+            return;
+        }
+        pending = false;
+    } catch (error) { pending = false; console.error(error); }
+});
+}

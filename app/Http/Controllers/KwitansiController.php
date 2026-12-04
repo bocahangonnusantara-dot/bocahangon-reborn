@@ -543,7 +543,10 @@ if ($kwitansi->status === 'dibatalkan') {
             }
         }
 
+        $alokasi = DB::table('kwitansi_alokasi')->where('kwitansi_id',$kwitansiId)->first();
+        $rincianAlokasi = $alokasi ? DB::table('kwitansi_alokasi_rincian')->where('alokasi_id',$alokasi->id)->orderBy('invoice_rincian_id')->get() : collect();
         return view('order.kwitansi.show', compact(
+    'alokasi', 'rincianAlokasi',
     'kwitansi',
     'terbilangPembayaran',
     'parameterKembali',
@@ -856,6 +859,28 @@ abort_if(
        FORM BUAT KWITANSI
     ========================================= */
 
+    private function konteksAlokasi($invoice): array
+    {
+        $audit = app(\App\Services\PembukuanPenyimpananAlokasiKwitansiService::class)->audit((int)$invoice->id);
+        $rows = DB::table('invoice_rincian as r')->join('invoice_kelompok as g','g.id','=','r.invoice_kelompok_id')
+            ->where('g.invoice_id',$invoice->id)->select('r.*')->orderBy('r.id')->get();
+        $paid = DB::table('kwitansi_alokasi_rincian as d')->join('kwitansi_alokasi as a','a.id','=','d.alokasi_id')
+            ->join('kwitansi as k','k.id','=','a.kwitansi_id')->where('a.invoice_id',$invoice->id)
+            ->where('k.status','aktif')->whereNull('k.deleted_at')->groupBy('d.invoice_rincian_id')
+            ->selectRaw('d.invoice_rincian_id, SUM(d.jumlah) as dibayar')->pluck('dibayar','invoice_rincian_id');
+        $rincian = []; $total = '0.00'; $sisa = '0.00'; $error = null;
+        foreach ($rows as $r) {
+            $v = bcsub((string)$r->jumlah,(string)($paid[$r->id] ?? '0'),2);
+            $rincian[] = ['id'=>(string)$r->id,'uraian'=>$r->uraian_biaya,'jenis'=>$r->jenis_rincian,'sisa'=>$v];
+            $total = bcadd($total,(string)$r->jumlah,2); $sisa = bcadd($sisa,$v,2);
+            if (bccomp($v,'0',2)<0) $error = 'Riwayat alokasi melebihi rincian.';
+        }
+        if ($audit['kwitansi_belum_alokasi'] > 0) $error = 'Pembayaran historis perlu rekonsiliasi sebelum membuat Kwitansi baru.';
+        elseif (!$rincian || bccomp($total,(string)$invoice->total_tagihan,2)!==0 || bccomp($sisa,(string)$invoice->sisa_tagihan,2)!==0)
+            $error = 'Rincian Invoice tidak konsisten.';
+        return ['rincian'=>$rincian,'error'=>$error,'versi'=>hash('sha256',json_encode([$invoice->id,$invoice->total_dibayar,$invoice->sisa_tagihan,$rincian],JSON_THROW_ON_ERROR))];
+    }
+
     public function create(
         Request $request,
         int $invoiceId
@@ -943,7 +968,9 @@ abort_if(
         // 06. TAMPILKAN FORM BUAT KWITANSI
         // =========================================
 
+        $alokasi = $this->konteksAlokasi($invoice);
         return view('order.kwitansi.create', compact(
+            'alokasi',
             'invoice',
             'tanggalKwitansi',
             'dibuatOleh',
@@ -964,7 +991,8 @@ abort_if(
         // 01. AMBIL DATA KWITANSI AKTIF
         // =========================================
 
-       $kwitansi = $data['kwitansi'];
+       $data = $this->dataPembayaranKwitansi($kwitansiId);
+        $kwitansi = $data['kwitansi'];
 
 // VALIDASI STATUS KWITANSI
 
@@ -1191,7 +1219,7 @@ abort_if(
 
 $hasil = DB::transaction(function () use (
     $kwitansiId,
-    $alasanPembatalan,
+    $data,
     $user,
     $referensi
 ) {
@@ -1348,6 +1376,15 @@ abort_if(
             // =====================================
             // 11. PERIKSA PERUBAHAN DATA
             // =====================================
+
+            if (($dataSebelum['tanggal_kwitansi'] !== $dataSesudah['tanggal_kwitansi'] || $dataSebelum['metode_pembayaran'] !== $dataSesudah['metode_pembayaran'])
+                && DB::table('pembukuan_transaksi')->where('sumber_modul', 'kwitansi')->where('sumber_id', $kwitansiId)->lockForUpdate()->first(['id'])) {
+                try {
+                    app(\App\Services\PembukuanKoreksiKwitansiService::class)->simpan($kwitansiId, 'koreksi', $dataSesudah['tanggal_kwitansi'], $dataSesudah['metode_pembayaran'], trim($data['alasan']), $user);
+                } catch (\InvalidArgumentException $e) {
+                    throw ValidationException::withMessages(['kwitansi'=>$e->getMessage()]);
+                }
+            }
 
             if ($dataSebelum === $dataSesudah) {
 
@@ -1560,30 +1597,26 @@ public function batalkan(
     // 03. DATABASE TRANSACTION
     // =====================================
 
+    $referensi = DB::table('kwitansi')
+        ->where('id', $kwitansiId)
+        ->whereNull('deleted_at')
+        ->first([
+            'id',
+            'invoice_id',
+        ]);
+
+    abort_if(
+        !$referensi,
+        404,
+        'Kwitansi tidak ditemukan atau sudah diarsipkan.'
+    );
+
     $hasil = DB::transaction(function () use (
         $kwitansiId,
         $alasanPembatalan,
-        $user
+        $user,
+        $referensi
     ) {
-
-        // =================================
-        // 04. AMBIL REFERENSI INVOICE
-        // =================================
-
-        $referensi = DB::table('kwitansi')
-            ->where('id', $kwitansiId)
-            ->whereNull('deleted_at')
-            ->first([
-                'id',
-                'invoice_id',
-            ]);
-
-        abort_if(
-            !$referensi,
-            404,
-            'Kwitansi tidak ditemukan atau sudah diarsipkan.'
-        );
-
 
         // =================================
         // 05. KUNCI DATA INVOICE
@@ -1629,7 +1662,22 @@ public function batalkan(
             409,
             'Kwitansi sudah tidak aktif dan tidak dapat dibatalkan kembali.'
         );
-
+        // B05A: current reads under the Invoice lock, before reversal.
+        if (DB::table('kwitansi_alokasi')->where('kwitansi_id', $kwitansiId)->lockForUpdate()->first(['id'])) {
+            if (DB::table('kwitansi')->where('invoice_id', $invoice->id)->whereNull('deleted_at')->where('status', 'aktif')->where('id', '>', $kwitansiId)->lockForUpdate()->first(['id'])) {
+                throw ValidationException::withMessages(['kwitansi'=>'Batalkan Kwitansi aktif terakhir terlebih dahulu agar snapshot alokasi tetap konsisten.']);
+            }
+            if (DB::table('pembukuan_titipan_mutasi')->where('invoice_id', $invoice->id)->lockForUpdate()->first(['id'])) {
+                throw ValidationException::withMessages(['kwitansi'=>'Invoice memiliki mutasi titipan; perlu rekonsiliasi sebelum pembatalan.']);
+            }
+        }
+        if (DB::table('pembukuan_transaksi')->where('sumber_modul', 'kwitansi')->where('sumber_id', $kwitansiId)->lockForUpdate()->first(['id'])) {
+                try {
+                    app(\App\Services\PembukuanKoreksiKwitansiService::class)->simpan($kwitansiId, 'batal', substr((string)$kwitansi->tanggal_kwitansi,0,10), $kwitansi->metode_pembayaran, $alasanPembatalan, $user);
+                } catch (\InvalidArgumentException $e) {
+                    throw ValidationException::withMessages(['kwitansi'=>$e->getMessage()]);
+                }
+        }
 
         // =================================
         // 08. AMBIL NOMINAL PEMBAYARAN
@@ -2100,6 +2148,7 @@ public function store(
 
     $data = $request->validate([
 
+    'alokasi_payload' => ['required','string','json','max:100000'],
     'request_id' => [
         'required',
         'uuid',
@@ -2170,6 +2219,7 @@ public function store(
 
     ]);
 $data['request_id'] = strtolower($data['request_id']);
+$data['alokasi_hash'] = hash('sha256', $data['alokasi_payload']);
 
     // =========================================
     // 02. KONVERSI NOMINAL KE SATUAN SEN
@@ -2345,6 +2395,9 @@ if ($kwitansiExisting) {
 
     // TOLAK UUID SAMA DENGAN DATA BERBEDA
 
+    $riwayatAlokasi = DB::table('kwitansi_riwayat')->where('kwitansi_id',$kwitansiExisting->id)->where('jenis_aktivitas','alokasi')->first();
+    $snapshotAlokasi = $riwayatAlokasi ? json_decode($riwayatAlokasi->data_sesudah,true) : [];
+    $dataSama = $dataSama && ($snapshotAlokasi['request_hash'] ?? null) === $data['alokasi_hash'];
     if (!$dataSama) {
 
         throw ValidationException::withMessages([
@@ -2566,8 +2619,9 @@ if ($kwitansiExisting->status !== 'aktif') {
         // 12. SIMPAN DATA KWITANSI
         // =====================================
 
-        $kwitansiId = DB::table('kwitansi')
-    ->insertGetId([
+        $konteksSebelum = $this->konteksAlokasi($invoice);
+        if ($konteksSebelum['error']) throw ValidationException::withMessages(['alokasi_payload'=>$konteksSebelum['error']]);
+        $kwitansiBaru = \App\Models\Kwitansi::create([
 
         'invoice_id' => $invoice->id,
 
@@ -2606,12 +2660,36 @@ if ($kwitansiExisting->status !== 'aktif') {
                 'keterangan' =>
                     $data['keterangan'] ?? null,
 
-                'created_at' => now(),
-
-                'updated_at' => now(),
-
             ]);
-
+        $kwitansiId = $kwitansiBaru->id;
+        try {
+            $p = json_decode($data['alokasi_payload'],true,512,JSON_THROW_ON_ERROR);
+            if (!is_array($p) || ($p['versi'] ?? null) !== $konteksSebelum['versi'] || $konteksSebelum['error'])
+                throw new \InvalidArgumentException($konteksSebelum['error'] ?? 'Data Invoice berubah. Muat ulang formulir.');
+            $flags = []; $khusus = [];
+            $pilihan = $p['klasifikasi'] ?? null;
+            if (!is_array($pilihan) || count($pilihan)!==count($konteksSebelum['rincian'])) throw new \InvalidArgumentException('Konfirmasi klasifikasi setiap rincian.');
+            foreach ($konteksSebelum['rincian'] as $r) {
+                $v = $pilihan[$r['id']] ?? null;
+                if (!in_array($v,['titipan','bukan_titipan'],true)) throw new \InvalidArgumentException('Konfirmasi klasifikasi setiap rincian.');
+                $flags[(int)$r['id']] = $v === 'titipan';
+            }
+            $metode = $jumlahPembayaran === $sisaTagihanSebelumnya ? 'pelunasan' : ($p['metode'] ?? '');
+            if (!is_string($metode) || !in_array($metode,['pelunasan','prioritas_titipan','proporsional','khusus'],true)) throw new \InvalidArgumentException('Metode alokasi tidak valid.');
+            if ($metode === 'khusus') {
+                if (!is_array($p['khusus'] ?? null)) throw new \InvalidArgumentException('Alokasi khusus tidak valid.');
+                foreach ($p['khusus'] as $id=>$v) {
+                    if (!isset($flags[$id]) || !is_string($v)) throw new \InvalidArgumentException('Rincian khusus tidak valid.');
+                    $khusus[]=['invoice_rincian_id'=>(int)$id,'jumlah'=>$v];
+                }
+            }
+            $hasilAlokasi = app(\App\Services\PembukuanPenyimpananAlokasiKwitansiService::class)->simpanBaru($kwitansiBaru,$request->user(),$metode,$flags,$khusus);
+            app(\App\Services\PembukuanPenerimaanKwitansiService::class)->simpanBaru($kwitansiBaru, $request->user());
+            $riwayat = DB::table('kwitansi_riwayat')->where('kwitansi_id',$kwitansiId)->where('jenis_aktivitas','alokasi');
+            $riwayat->update(['data_sesudah'=>json_encode($hasilAlokasi+['request_hash'=>$data['alokasi_hash']],JSON_THROW_ON_ERROR)]);
+        } catch (\InvalidArgumentException $e) {
+            throw ValidationException::withMessages(['alokasi_payload'=>$e->getMessage()]);
+        }
 
         // =====================================
         // 13. PERBARUI PEMBAYARAN INVOICE

@@ -51,6 +51,13 @@
     ];
 
     $dataPerolehan = [
+        'Sumber Perolehan' => [
+            'kas_kantor' => 'Penghasilan Kantor - Kas',
+            'bank_kantor' => 'Penghasilan Kantor - Bank',
+            'dana_pribadi' => 'Dana Pribadi yang Sudah Tersedia',
+            'hibah_warisan' => 'Hibah / Warisan',
+            'aset_lama' => 'Aset Lama / Sudah Dicatat Sebelumnya',
+        ][$aset->sumber_perolehan] ?? 'Belum diklasifikasikan',
         'Tanggal Perolehan' =>
             $aset->tanggal_perolehan?->format('d-m-Y'),
         'Tahun Perolehan' =>
@@ -248,6 +255,15 @@ $ikonBagian = [
         </h2>
 
         @if ($pelepasan)
+            @if ($pelepasan->transaksi_id)
+                <div class="pembukuan-aset-pelepasan-catatan">
+                    Jurnal: {{ \App\Models\PembukuanTransaksi::find($pelepasan->transaksi_id)?->nomor_transaksi ?? '—' }} ·
+                    Akumulasi penyusutan: {{ $formatRupiah($pelepasan->akumulasi_penyusutan) }} ·
+                    Nilai buku: {{ $formatRupiah($pelepasan->nilai_buku) }} ·
+                    Laba/Rugi pelepasan: Rp {{ number_format((float)$pelepasan->laba_rugi, 2, ',', '.') }}
+                </div>
+            @endif
+
 
             <div class="pembukuan-aset-detail-grid">
 
@@ -384,6 +400,8 @@ $ikonBagian = [
         </section>
 
     </div>
+
+@include('pembukuan.akun.aset.penyusutan')
 
 </div>
 
