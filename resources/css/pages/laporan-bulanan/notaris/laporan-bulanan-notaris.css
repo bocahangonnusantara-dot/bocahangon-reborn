@@ -1,0 +1,91 @@
+/* =========================================
+   LAPORAN BULANAN NOTARIS
+========================================= */
+
+.laporan-notaris-page {
+    width: 100%;
+}
+
+.laporan-notaris-header {
+    margin-bottom: 28px;
+}
+
+.laporan-notaris-header h1 {
+    color: #1e293b;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.laporan-notaris-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* GRID MENU */
+
+.laporan-notaris-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.laporan-notaris-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 105px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-decoration: none !important;
+    transition: all .2s ease;
+}
+
+.laporan-notaris-card:hover {
+    border-color: #a5b4fc;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, .08);
+}
+
+.laporan-notaris-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background: #eef2ff;
+    color: #4057a8;
+    font-size: 21px;
+}
+
+.laporan-notaris-info h3 {
+    margin: 0 0 6px;
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.laporan-notaris-info p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .laporan-notaris-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .laporan-notaris-grid {
+        grid-template-columns: 1fr;
+    }
+}

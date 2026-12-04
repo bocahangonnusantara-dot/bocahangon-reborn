@@ -1,0 +1,330 @@
+
+/* =====================================================
+   BUKU DAFTAR PERSEROAN TERBATAS
+===================================================== */
+
+.buku-pt-page {
+    width: 100%;
+    padding-bottom: 35px;
+}
+
+.buku-pt-page .page-header {
+    margin-bottom: 22px;
+}
+
+.buku-pt-page .page-header h1 {
+    color: #1e293b;
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.buku-pt-page .page-header p {
+    color: #718096;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* TOOLBAR */
+
+.buku-pt-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.buku-pt-toolbar .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* AREA KERTAS */
+
+.buku-pt-container {
+    width: 100%;
+    padding: 25px;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.045);
+}
+
+.buku-pt-kertas {
+    width: 100%;
+    min-width: 1050px;
+    padding: 18px 12px;
+    background: #fff;
+    color: #111827;
+    font-family: "Times New Roman", serif;
+}
+
+.buku-pt-kertas h2 {
+    margin: 0 0 35px;
+    text-align: center;
+    color: #111;
+    font-family: "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* IDENTITAS */
+
+.buku-pt-identitas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+    color: #111;
+    font-size: 13px;
+}
+
+.buku-pt-identitas span {
+    display: inline-block;
+    min-width: 190px;
+}
+
+/* TABEL */
+
+.buku-pt-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabel-buku-pt {
+    width: 100%;
+    min-width: 1050px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    color: #111;
+    font-family: "Times New Roman", serif;
+    font-size: 12px;
+}
+
+.tabel-buku-pt th,
+.tabel-buku-pt td {
+    border: 1px solid #334155;
+    padding: 9px 5px;
+    vertical-align: middle;
+}
+
+.tabel-buku-pt thead th {
+    height: 65px;
+    background: #f1f5f9;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.tabel-buku-pt thead tr:nth-child(2) th {
+    height: 40px;
+}
+
+.tabel-buku-pt tbody td {
+    height: 48px;
+    background: #fff;
+}
+
+.tabel-buku-pt tbody tr:nth-child(even) td {
+    background: #f8fafc;
+}
+
+.tabel-buku-pt .kolom-urut {
+    width: 55px;
+}
+
+.tabel-buku-pt th:nth-child(2) {
+    width: 85px;
+}
+
+.tabel-buku-pt th:nth-child(3) {
+    width: 85px;
+}
+
+.tabel-buku-pt th:nth-child(4) {
+    width: 145px;
+}
+
+.tabel-buku-pt th:nth-child(5) {
+    width: 175px;
+}
+
+.tabel-buku-pt th:nth-child(6) {
+    width: 105px;
+}
+
+.tabel-buku-pt th:nth-child(7) {
+    width: 150px;
+}
+
+.tabel-buku-pt th:nth-child(8),
+.tabel-buku-pt th:nth-child(9) {
+    width: 90px;
+}
+
+.tabel-buku-pt th:last-child {
+    width: 110px;
+}
+
+.tabel-buku-pt td:first-child {
+    text-align: center;
+}
+
+/* CATATAN */
+
+.buku-pt-catatan {
+    margin-top: 20px;
+    color: #111;
+    font-family: "Times New Roman", serif;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.buku-pt-catatan strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .buku-pt-container {
+        padding: 12px;
+    }
+
+    .buku-pt-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .buku-pt-page .page-header h1 {
+        font-size: 22px;
+    }
+}
+
+/* =====================================================
+   PRINT BUKU DAFTAR PT
+===================================================== */
+
+@media print {
+
+    @page {
+        size: A3 landscape;
+        margin: 10mm;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: visible !important;
+    }
+
+    body * {
+        visibility: visible !important;
+    }
+
+    .no-print,
+    .sidebar,
+    .app-sidebar,
+    .topbar,
+    .app-header,
+    nav {
+        display: none !important;
+    }
+
+    .buku-pt-page {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .buku-pt-container {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .buku-pt-kertas {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    .buku-pt-kertas h2 {
+        margin-bottom: 25px !important;
+        color: #000 !important;
+        font-size: 18pt !important;
+    }
+
+    .buku-pt-identitas {
+        color: #000 !important;
+        font-size: 10pt !important;
+    }
+
+    .buku-pt-table-wrapper {
+        overflow: visible !important;
+    }
+
+    .tabel-buku-pt {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        color: #000 !important;
+        font-size: 9pt !important;
+    }
+
+    .tabel-buku-pt thead {
+        display: table-header-group !important;
+    }
+
+    .tabel-buku-pt tbody {
+        display: table-row-group !important;
+    }
+
+    .tabel-buku-pt tr {
+        page-break-inside: avoid !important;
+    }
+
+    .tabel-buku-pt th,
+    .tabel-buku-pt td {
+        border: 1px solid #000 !important;
+        padding: 8px 5px !important;
+        color: #000 !important;
+        background: #fff !important;
+    }
+
+    .tabel-buku-pt thead th {
+        height: 55px !important;
+        text-align: center !important;
+    }
+
+    .tabel-buku-pt tbody td {
+        height: 42px !important;
+    }
+
+    .buku-pt-catatan {
+        color: #000 !important;
+        font-size: 9pt !important;
+    }
+}

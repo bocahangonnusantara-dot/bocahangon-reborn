@@ -1,0 +1,174 @@
+.surat-surat-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.surat-surat-breadcrumb a {
+    color: #315a92;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.surat-surat-breadcrumb a:hover,
+.surat-surat-breadcrumb a:focus-visible {
+    text-decoration: underline;
+}
+
+.surat-surat-breadcrumb a:focus-visible {
+    outline: 2px solid #315a92;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.surat-surat-breadcrumb-separator {
+    color: #94a3b8;
+}
+
+.main-content-surat-surat .page-header {
+    margin: 0 0 20px;
+    padding: 22px 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.main-content-surat-surat .page-header h1 {
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.main-content-surat-surat .page-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.surat-surat-index {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.surat-surat-index-header {
+    margin: 0 0 24px;
+}
+
+.surat-surat-index-header h2 {
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.surat-surat-index-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.surat-surat-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.surat-surat-category-card {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    min-height: 112px;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-primary);
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.surat-surat-category-card:hover {
+    border-color: #315a92;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.surat-surat-category-card:focus-visible {
+    border-color: #315a92;
+    outline: 2px solid #315a92;
+    outline-offset: 3px;
+}
+
+.surat-surat-category-mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid #d9e3ee;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #315a92;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.surat-surat-category-copy {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+.surat-surat-category-copy strong {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.surat-surat-category-copy > span {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.surat-surat-category-arrow {
+    align-self: start;
+    color: #315a92;
+    font-size: 17px;
+}
+
+@media (max-width: 1000px) {
+    .surat-surat-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .surat-surat-category-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .surat-surat-index-header {
+        margin-bottom: 18px;
+    }
+
+    .surat-surat-category-card {
+        min-height: 96px;
+        padding: 16px;
+    }
+}

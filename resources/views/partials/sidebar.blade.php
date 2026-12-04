@@ -24,22 +24,22 @@
         [
             'label' => 'Proses',
             'icon' => '⚙️',
-            'route' => 'proses',
+            'route' => 'proses.index',
         ],
         [
             'label' => 'Pendaftaran',
             'icon' => '📝',
-            'route' => 'pendaftaran',
+            'route' => 'pendaftaran.index',
         ],
         [
             'label' => 'Monitoring',
             'icon' => '📊',
-            'route' => 'monitoring',
+            'route' => 'monitoring.index',
         ],
         [
             'label' => 'Surat-Surat',
             'icon' => '✉️',
-            'route' => 'surat-surat',
+            'route' => 'surat-surat.index',
         ],
         [
             'label' => 'Pembukuan',
@@ -49,7 +49,7 @@
         [
             'label' => 'Laporan Bulanan',
             'icon' => '📈',
-            'route' => 'laporan-bulanan',
+            'route' => 'laporan-bulanan.index',
         ],
         [
             'label' => 'Peraturan',
@@ -64,7 +64,7 @@
         [
             'label' => 'KBLI',
             'icon' => '🏢',
-            'route' => 'kbli',
+            'route' => 'kbli.index',
         ],
     ];
 @endphp

@@ -1,0 +1,506 @@
+
+/* =====================================================
+   INDEX LAPORAN BULANAN NOTARIS
+===================================================== */
+
+.laporan-notaris-index {
+    width: 100%;
+    padding-bottom: 35px;
+}
+
+.laporan-notaris-index .page-header {
+    margin-bottom: 20px;
+}
+
+.laporan-notaris-index .page-header h1 {
+    color: #1e293b;
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.laporan-notaris-index .page-header p {
+    color: #718096;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* TOOLBAR */
+
+.laporan-notaris-toolbar {
+    margin-bottom: 22px;
+}
+
+.laporan-notaris-toolbar .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* SUMMARY */
+
+.laporan-notaris-summary {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 20px 23px;
+    margin-bottom: 30px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.laporan-notaris-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #eef0ff;
+    color: #5965c8;
+    font-size: 23px;
+}
+
+.laporan-notaris-summary span {
+    display: block;
+    margin-bottom: 4px;
+    color: #718096;
+    font-size: 13px;
+}
+
+.laporan-notaris-summary strong {
+    display: block;
+    color: #1e293b;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+/* SECTION HEADER */
+
+.laporan-notaris-section-header {
+    margin-bottom: 18px;
+}
+
+.laporan-notaris-section-header h3 {
+    color: #1e293b;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.laporan-notaris-section-header p {
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* GRID */
+
+.laporan-notaris-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* CARD */
+
+.laporan-notaris-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-height: 165px;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+}
+
+.laporan-notaris-card:hover {
+    transform: translateY(-3px);
+    border-color: #aab3ed;
+    box-shadow: 0 8px 22px rgba(30, 41, 59, 0.08);
+}
+
+.laporan-notaris-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: #eef0ff;
+    color: #5965c8;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.laporan-notaris-card-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+}
+
+.laporan-notaris-category {
+    display: inline-block;
+    padding: 4px 9px;
+    margin-bottom: 9px;
+    color: #5965b8;
+    background: #f0f2ff;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.laporan-notaris-card h4 {
+    color: #1e293b;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+.laporan-notaris-card p {
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 13px;
+}
+
+.laporan-notaris-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    color: #5965c8;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.laporan-notaris-card:hover .laporan-notaris-card-link {
+    color: #3947a8;
+}
+
+.laporan-notaris-card:hover .laporan-notaris-card-link i {
+    transform: translateX(3px);
+}
+
+.laporan-notaris-card-link i {
+    transition: transform 0.2s ease;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .laporan-notaris-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .laporan-notaris-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .laporan-notaris-card {
+        min-height: 145px;
+    }
+
+    .laporan-notaris-index .page-header h1 {
+        font-size: 22px;
+    }
+}
+
+
+/* =====================================================
+   PENYEMPURNAAN INDEX LAPORAN BULANAN NOTARIS
+===================================================== */
+
+.laporan-notaris-index {
+    width: 100%;
+    padding: 8px 0 40px;
+}
+
+/* HEADER */
+
+.laporan-notaris-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.laporan-notaris-header-content {
+    min-width: 0;
+}
+
+.laporan-notaris-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: #5965c8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.laporan-notaris-header h1 {
+    margin: 0 0 9px;
+    color: #1e293b;
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.laporan-notaris-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.laporan-notaris-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-shrink: 0;
+    padding: 11px 17px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #dbe2ec;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.laporan-notaris-back:hover {
+    color: #5965c8;
+    border-color: #aab3ed;
+    background: #f8f9ff;
+}
+
+/* SUMMARY */
+
+.laporan-notaris-summary {
+    position: relative;
+    overflow: hidden;
+    min-height: 112px;
+    margin-bottom: 32px;
+    padding: 22px 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.laporan-notaris-summary-content {
+    position: relative;
+    z-index: 1;
+}
+
+.laporan-notaris-summary-content small {
+    display: block;
+    margin-top: 5px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.laporan-notaris-summary-decoration {
+    position: absolute;
+    right: 35px;
+    top: 15px;
+    color: #5965c8;
+    opacity: .07;
+    font-size: 85px;
+}
+
+/* SECTION */
+
+.laporan-notaris-section-header {
+    margin-bottom: 19px;
+}
+
+.laporan-notaris-section-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #5965c8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.laporan-notaris-section-header h3 {
+    margin: 0 0 7px;
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.laporan-notaris-section-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+/* GRID */
+
+.laporan-notaris-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+
+.laporan-notaris-card {
+    min-width: 0;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    text-decoration: none !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+    transition: transform .2s ease, box-shadow .2s ease,
+                border-color .2s ease;
+}
+
+.laporan-notaris-card:hover {
+    transform: translateY(-4px);
+    border-color: #aab3ed;
+    box-shadow: 0 12px 25px rgba(30, 41, 59, .09);
+}
+
+.laporan-notaris-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.laporan-notaris-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    color: #5965c8;
+    background: #eef0ff;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.laporan-notaris-category {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    color: #5965b8;
+    background: #f0f2ff;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.laporan-notaris-card-content {
+    flex: 1;
+}
+
+.laporan-notaris-card-content h4 {
+    margin: 0 0 9px;
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.laporan-notaris-card-content p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.laporan-notaris-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 14px;
+    color: #5965c8;
+    border-top: 1px solid #edf0f5;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.laporan-notaris-card-footer i {
+    transition: transform .2s ease;
+}
+
+.laporan-notaris-card:hover .laporan-notaris-card-footer i {
+    transform: translateX(4px);
+}
+
+/* ROUTE BELUM TERSEDIA */
+
+.laporan-notaris-card-disabled {
+    background: #f8fafc;
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.laporan-notaris-card-disabled .laporan-notaris-card-footer {
+    color: #94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .laporan-notaris-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .laporan-notaris-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .laporan-notaris-header h1 {
+        font-size: 23px;
+    }
+
+    .laporan-notaris-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .laporan-notaris-card {
+        min-height: 200px;
+    }
+
+    .laporan-notaris-summary-decoration {
+        right: 15px;
+    }
+}

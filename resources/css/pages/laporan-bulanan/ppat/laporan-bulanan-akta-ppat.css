@@ -1,0 +1,294 @@
+
+/* ==========================================
+   LAPORAN BULANAN AKTA PPAT
+========================================== */
+
+.laporan-ppat-page {
+    width: 100%;
+    padding: 20px;
+    color: #172033;
+    box-sizing: border-box;
+}
+
+/* TOOLBAR */
+
+.laporan-ppat-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.btn-kembali-ppat,
+.btn-cetak-ppat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-kembali-ppat {
+    background: #64748b;
+    color: #fff;
+}
+
+.btn-cetak-ppat {
+    background: #4f46e5;
+    color: #fff;
+}
+
+/* LEMBAR LAPORAN */
+
+.laporan-ppat-sheet {
+    width: 100%;
+    padding: 25px 18px;
+    background: #fff;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+/* JUDUL */
+
+.laporan-ppat-heading {
+    width: 1600px;
+    margin: 0 auto 20px;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    color: #000;
+}
+
+.laporan-ppat-heading h2 {
+    margin: 0 0 7px;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.laporan-ppat-heading h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* TABEL */
+
+.laporan-ppat-table {
+    width: 1600px;
+    min-width: 1600px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-family: "Times New Roman", serif;
+    color: #000;
+}
+
+.laporan-ppat-table th,
+.laporan-ppat-table td {
+    border: 1px solid #000;
+    padding: 5px 4px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    box-sizing: border-box;
+}
+
+.laporan-ppat-table thead th {
+    font-size: 11px;
+    font-weight: normal;
+    line-height: 1.35;
+}
+
+.laporan-ppat-table tbody td {
+    height: 36px;
+    font-size: 11px;
+}
+
+/* PEMBAGIAN LEBAR 18 KOLOM */
+
+.laporan-ppat-table tr.nomor-kolom th:nth-child(1),
+.laporan-ppat-table tr:nth-child(1) th:nth-child(1) {
+    width: 3.5%;
+}
+
+/* Nomor akta */
+.laporan-ppat-table th.col-akta-no {
+    width: 4%;
+}
+
+/* Tanggal akta */
+.laporan-ppat-table th.col-akta-tanggal {
+    width: 5%;
+}
+
+/* Bentuk perbuatan hukum */
+.laporan-ppat-table th.col-bentuk {
+    width: 6%;
+}
+
+/* Pihak yang mengalihkan dan menerima */
+.laporan-ppat-table th.col-pihak {
+    width: 9%;
+}
+
+/* Jenis dan nomor hak */
+.laporan-ppat-table th.col-jenis-hak {
+    width: 6%;
+}
+
+/* Letak tanah */
+.laporan-ppat-table th.col-letak {
+    width: 6%;
+}
+
+/* Luas tanah dan bangunan */
+.laporan-ppat-table th.col-luas {
+    width: 4%;
+}
+
+/* Nilai transaksi */
+.laporan-ppat-table th.col-nilai {
+    width: 7%;
+}
+
+/* SPPT, SSP, SSB */
+.laporan-ppat-table th.col-pajak {
+    width: 5%;
+}
+
+/* Keterangan */
+.laporan-ppat-table th.col-keterangan {
+    width: 6.5%;
+}
+
+/* Baris nomor kolom 1–18 */
+.laporan-ppat-table .nomor-kolom th {
+    height: 25px;
+    padding: 3px;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+    .laporan-ppat-page {
+        padding: 10px;
+    }
+
+    .laporan-ppat-sheet {
+        padding: 15px 10px;
+    }
+}
+
+/* ==========================================
+   CETAK A3 LANDSCAPE
+========================================== */
+
+@media print {
+
+    @page {
+        size: A3 landscape;
+        margin: 8mm;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .no-print,
+    .laporan-ppat-toolbar,
+    .sidebar,
+    .topbar,
+    header,
+    nav,
+    aside {
+        display: none !important;
+    }
+
+    .laporan-ppat-page {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .laporan-ppat-sheet {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .laporan-ppat-heading {
+        width: 100% !important;
+        margin: 0 0 7mm !important;
+    }
+
+    .laporan-ppat-heading h2 {
+        font-size: 15px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .laporan-ppat-heading h3 {
+        font-size: 12px !important;
+    }
+
+    .laporan-ppat-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+    }
+
+    .laporan-ppat-table th,
+    .laporan-ppat-table td {
+        border: 1px solid #000 !important;
+        padding: 3px 2px !important;
+        font-size: 7px !important;
+        line-height: 1.2 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .laporan-ppat-table thead th {
+        font-size: 7px !important;
+    }
+
+    .laporan-ppat-table .nomor-kolom th {
+        height: 18px !important;
+        font-size: 7px !important;
+    }
+
+    .laporan-ppat-table tbody td {
+        height: 9mm !important;
+    }
+
+    .laporan-ppat-table thead {
+        display: table-header-group;
+    }
+
+    .laporan-ppat-table tr {
+        page-break-inside: avoid;
+    }
+}

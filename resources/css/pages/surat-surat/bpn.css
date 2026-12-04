@@ -1,0 +1,218 @@
+/* =========================================
+   DAFTAR LAYANAN SURAT KUASA BPN
+========================================= */
+
+.bpn-service-grid,
+.selection-page {
+    --white: var(--surface, #ffffff);
+    --border: var(--border-color, #e2e8f0);
+    --primary-strong: var(--primary-dark, #10213c);
+    --surface-muted: #f1f5f9;
+    --accent: #315a92;
+    --primary-light: #315a92;
+    --text-muted: var(--text-secondary, #64748b);
+}
+
+.bpn-service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.bpn-service-item {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 72px;
+    padding: 15px 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+
+.bpn-service-item:hover,
+.bpn-service-item:focus-visible {
+    border-color: #b6c2cb;
+    background: #fbfcfd;
+    color: var(--primary-strong);
+}
+
+.bpn-service-item:focus-visible {
+    outline: 3px solid rgba(41, 70, 101, 0.16);
+    outline-offset: 2px;
+}
+
+.bpn-service-item:active {
+    transform: translateY(1px);
+    background: var(--surface-muted);
+}
+
+.bpn-service-item::after {
+    margin-left: auto;
+    padding-left: 12px;
+    color: var(--accent);
+    content: "\2197";
+    font-size: 14px;
+}
+
+.bpn-service-item-rich {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 16px;
+    gap: 12px;
+    min-height: 92px;
+    padding: 15px;
+}
+
+.bpn-service-item-rich.bpn-service-item-no-icon {
+    grid-template-columns: minmax(0, 1fr) 16px;
+}
+
+.bpn-service-item-rich.bpn-service-item-has-metadata {
+    grid-template-columns: 40px minmax(0, 1fr) auto 16px;
+}
+
+.bpn-service-item-rich.bpn-service-item-no-icon.bpn-service-item-has-metadata {
+    grid-template-columns: minmax(0, 1fr) auto 16px;
+}
+
+.bpn-service-item-rich::after {
+    display: none;
+}
+
+.bpn-service-icon {
+    display: grid;
+    width: 38px;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid #e6e9eb;
+    border-radius: 5px;
+    background: var(--surface-muted);
+    color: var(--primary-light);
+    font-size: 14px;
+}
+
+.bpn-service-copy {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.bpn-service-copy strong {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.bpn-service-copy > span {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.bpn-service-metadata {
+    color: var(--text-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.bpn-service-indicator {
+    display: grid;
+    width: 16px;
+    aspect-ratio: 1;
+    place-items: center;
+    color: var(--accent);
+    font-size: 11px;
+}
+
+.selection-page {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+    padding-bottom: 24px;
+}
+
+.selection-page-header {
+    margin-bottom: 24px;
+}
+
+.selection-page-eyebrow {
+    margin: 0 0 5px !important;
+    color: var(--accent) !important;
+    font-size: 10px !important;
+    font-weight: 700;
+}
+
+.selection-page-header h1 {
+    margin-bottom: 6px;
+}
+
+.selection-group {
+    margin-top: 22px;
+}
+
+.selection-group-title {
+    margin: 0;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.selection-group .bpn-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 10px;
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+    .bpn-service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .selection-group .bpn-service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .bpn-service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .selection-group .bpn-service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bpn-service-item-rich {
+        grid-template-columns: 36px minmax(0, 1fr) 14px;
+        gap: 10px;
+        min-height: 86px;
+        padding: 13px;
+    }
+
+    .bpn-service-item-rich.bpn-service-item-no-icon {
+        grid-template-columns: minmax(0, 1fr) 14px;
+    }
+
+    .bpn-service-item-rich.bpn-service-item-has-metadata,
+    .bpn-service-item-rich.bpn-service-item-no-icon.bpn-service-item-has-metadata {
+        grid-template-columns: 36px minmax(0, 1fr) 14px;
+    }
+
+    .bpn-service-icon {
+        width: 36px;
+    }
+
+    .bpn-service-metadata {
+        display: none;
+    }
+}

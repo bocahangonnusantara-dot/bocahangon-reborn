@@ -1,0 +1,186 @@
+
+.copi-page {
+    width: 100%;
+    padding: 20px;
+    color: #222;
+}
+
+.copi-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-kembali,
+.btn-cetak {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-kembali {
+    background: #64748b;
+    color: #fff;
+}
+
+.btn-cetak {
+    background: #2563eb;
+    color: #fff;
+}
+
+.copi-sheet {
+    width: 100%;
+    max-width: 900px;
+    min-height: 900px;
+    margin: 0 auto;
+    padding: 55px 35px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.copi-title {
+    margin: 0 0 24px;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+
+.copi-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-family: "Times New Roman", serif;
+    font-size: 10px;
+}
+
+.copi-table th,
+.copi-table td {
+    border: 1px solid #222;
+    padding: 5px 3px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.copi-table thead th {
+    height: 25px;
+    font-weight: bold;
+}
+
+.copi-table tbody td {
+    height: 38px;
+}
+
+.copi-table .col-urut {
+    width: 8%;
+}
+
+.copi-table .col-nomor {
+    width: 10%;
+}
+
+.copi-table .col-tanggal {
+    width: 11%;
+}
+
+.copi-table .col-ringkas {
+    width: 15%;
+}
+
+.copi-table .col-penghadap {
+    width: 17%;
+}
+
+.copi-table .col-keterangan {
+    width: 18%;
+}
+
+.copi-table .nomor-urut {
+    font-weight: normal;
+}
+
+/* Pengaturan cetak */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 15mm 12mm;
+    }
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .no-print,
+    .copi-toolbar,
+    header,
+    nav,
+    aside,
+    .sidebar,
+    .topbar,
+    .navbar {
+        display: none !important;
+    }
+
+    .copi-page {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .copi-sheet {
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .copi-title {
+        margin-top: 15mm;
+        margin-bottom: 8mm;
+        font-size: 14px;
+    }
+
+    .copi-table {
+        width: 100%;
+        font-size: 8px;
+    }
+
+    .copi-table th,
+    .copi-table td {
+        border: 1px solid #000 !important;
+        padding: 4px 2px;
+    }
+
+    .copi-table tbody td {
+        height: 9mm;
+    }
+
+    .copi-table thead {
+        display: table-header-group;
+    }
+
+    .copi-table tr {
+        page-break-inside: avoid;
+    }
+}

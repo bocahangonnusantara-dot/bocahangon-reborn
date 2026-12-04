@@ -104,3 +104,11 @@ document.addEventListener('submit', async (event) => {
     } catch (error) { pending = false; console.error(error); }
 });
 }
+
+import './pages/kbli.js';
+import './pages/laporan-bulanan.js';
+import '../css/pages/proses/proses.css';
+import '../css/pages/pendaftaran/pendaftaran.css';
+import '../css/pages/monitoring/monitoring.css';
+import '../css/pages/surat-surat/bpn.css';
+import '../css/pages/surat-surat/surat-surat.css';

@@ -1,0 +1,114 @@
+.laporan-bulanan-dashboard,
+.laporan-bulanan-ppat {
+    display: grid;
+    gap: 22px;
+    width: 100%;
+}
+
+.laporan-bulanan-dashboard-header h2,
+.laporan-bulanan-ppat h2 {
+    margin: 0;
+    color: #172b4d;
+    font-size: clamp(20px, 2.5vw, 27px);
+    font-weight: 700;
+}
+
+.laporan-bulanan-dashboard-header p,
+.laporan-bulanan-ppat-intro {
+    margin: 8px 0 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.laporan-bulanan-eyebrow {
+    margin: 0 0 7px !important;
+    color: #64748b !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.laporan-bulanan-dashboard-grid,
+.laporan-bulanan-ppat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.laporan-bulanan-dashboard-card,
+.laporan-bulanan-ppat-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 15px;
+    min-height: 108px;
+    padding: 20px;
+    color: inherit;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #dbe3ed;
+    border-radius: 12px;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.laporan-bulanan-dashboard-card:hover,
+.laporan-bulanan-ppat-card:hover {
+    border-color: #8da9cf;
+    box-shadow: 0 8px 22px rgb(23 43 77 / 8%);
+    transform: translateY(-2px);
+}
+
+.laporan-bulanan-dashboard-card:focus-visible,
+.laporan-bulanan-ppat-card:focus-visible {
+    outline: 3px solid rgb(59 130 246 / 35%);
+    outline-offset: 2px;
+}
+
+.laporan-bulanan-dashboard-icon,
+.laporan-bulanan-ppat-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    color: #315f9e;
+    font-size: 18px;
+    font-weight: 700;
+    background: #edf3fb;
+    border-radius: 12px;
+}
+
+.laporan-bulanan-dashboard-copy {
+    display: grid;
+    gap: 6px;
+}
+
+.laporan-bulanan-dashboard-copy strong,
+.laporan-bulanan-ppat-card strong {
+    color: #172b4d;
+    font-size: 15px;
+}
+
+.laporan-bulanan-dashboard-copy span {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.laporan-bulanan-dashboard-arrow {
+    color: #a56a22;
+    font-size: 19px;
+}
+
+@media (max-width: 640px) {
+    .laporan-bulanan-dashboard-grid,
+    .laporan-bulanan-ppat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .laporan-bulanan-dashboard,
+    .laporan-bulanan-ppat {
+        display: none !important;
+    }
+}
