@@ -26,7 +26,7 @@
 
         @forelse ($layanan as $item)
 
-            <a href="{{ url('/layanan/akta-notaris/badan-hukum/koperasi/' . $jenisKoperasi . '/' . $item->slug) }}"
+            <a href="{{ route('layanan.master-akta-m1', $item->id) }}"
                class="layanan-card">
 
                 <div class="layanan-icon">

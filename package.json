@@ -16,6 +16,7 @@
     },
     "dependencies": {
         "flatpickr": "^4.6.13",
+        "lucide": "^1.87.0",
         "sweetalert2": "^11.26.25"
     }
 }

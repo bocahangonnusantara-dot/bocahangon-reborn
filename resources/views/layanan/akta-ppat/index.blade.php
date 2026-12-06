@@ -30,14 +30,14 @@
 
         @foreach($layananPPAT as $item)
 
-            <div class="layanan-card akta-ppat-card">
+            <a href="{{ route('layanan.master-akta-m1', $item->id) }}" class="layanan-card akta-ppat-card">
 
                 <div class="layanan-icon">
                     📄
                 </div>
 
                 <h3>{{ $item->nama }}</h3>
-            </div>
+            </a>
 
         @endforeach
 

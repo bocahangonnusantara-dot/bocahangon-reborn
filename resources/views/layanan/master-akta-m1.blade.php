@@ -1,0 +1,29 @@
+@extends('layouts.app')
+@section('page-title', $dokumen ? $docs[$dokumen] : $title)
+@section('content')
+<div class="layanan-page{{ $dokumen === 'minuta' && (int)$layananId === 92 && $entry['category'] === 24 && $entry['code'] === 'PT-PMDN-001' ? ' m2-akta-page' : '' }}">
+    <div class="layanan-header">
+        <a href="{{ $dokumen ? route('layanan.master-akta-m1', $layananId) : url($entry['back']) }}">&larr; Kembali</a>
+        <h1>{{ $dokumen ? $docs[$dokumen] : $title }}</h1>
+        <p>Master Dokumen Layanan</p>
+    </div>
+    @if(!$entry['akta'])
+        <p>Layanan administratif. Tidak memerlukan Minuta Akta, Salinan Akta dan Sidik Jari.</p>
+    @elseif($dokumen === 'minuta' && (int)$layananId === 92 && $entry['category'] === 24 && $entry['code'] === 'PT-PMDN-001')
+        @include('layanan.master-minuta-pt-pmdn')
+    @elseif($dokumen)
+        <p>Master Dokumen Belum Dikembangkan.</p>
+        <p>Kerangka navigasi tersedia. Formulir dan template akan dikembangkan pada tahap berikutnya.</p>
+    @else
+        <div class="layanan-grid">
+            @foreach($docs as $key => $label)
+                <a class="layanan-card" href="{{ route('layanan.master-akta-m1', [$layananId, $key]) }}">
+                    <div class="layanan-icon">&#128196;</div>
+                    <h3>{{ $label }}</h3>
+                    <p>Master Dokumen Belum Dikembangkan</p>
+                </a>
+            @endforeach
+        </div>
+    @endif
+</div>
+@endsection

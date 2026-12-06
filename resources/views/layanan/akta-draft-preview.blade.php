@@ -1,0 +1,42 @@
+@extends('layouts.app')
+@section('page-title', 'Preview Data Akta')
+@section('content')
+@php
+$d=$draft->data_formulir;
+$get=fn($key,$default='')=>data_get($d,$key,$default);
+$val=static function($v){if(is_array($v))$v=$v['nama']??'';return is_scalar($v)&&trim((string)$v)!==''?(string)$v:'Belum diisi';};
+$rp=fn($v)=>$val($v)==='Belum diisi'?$val($v):'Rp'.$val($v);
+$people=collect($get('penghadap',[]))->keyBy('id');
+$name=fn($id)=>$val(data_get($people->get($id),'nama'));
+$sections=['Informasi Order','Kepala Akta','Identitas Notaris','Identitas Para Penghadap','Nama dan Kedudukan Perseroan','Maksud dan Tujuan serta Kegiatan Usaha','Permodalan Perseroan','Susunan Pemegang Saham','Susunan Direksi dan Dewan Komisaris','Identitas Saksi','Penutup Akta'];
+$identity=['sapaan'=>'Sapaan','nama'=>'Nama lengkap','gelar'=>'Gelar','warga'=>'Kewarganegaraan','kewarganegaraan'=>'Kewarganegaraan','lahir'=>'Tempat lahir','tempat_lahir'=>'Tempat lahir','tanggal'=>'Tanggal lahir','tanggal_lahir'=>'Tanggal lahir','pekerjaan'=>'Pekerjaan','nik'=>'NIK','paspor'=>'Paspor','provinsi'=>'Provinsi','kabupaten'=>'Kabupaten / Kota','kecamatan'=>'Kecamatan','desa'=>'Desa / Kelurahan','jalan'=>'Alamat','rt'=>'RT','rw'=>'RW','sementara'=>'Sementara berada di wilayah Notaris'];
+$maps=[1=>['judul'=>'Judul','nomor'=>'Nomor (uji)','tanggal'=>'Tanggal','hari'=>'Hari','pukul'=>'Pukul','zona'=>'Zona waktu'],2=>['nama'=>'Nama Notaris','kedudukan'=>'Tempat kedudukan'],4=>['nama'=>'Nama perseroan','provinsi'=>'Provinsi','kedudukan'=>'Kabupaten / Kota','jangka_waktu'=>'Jangka waktu','tahun'=>'Jumlah tahun'],6=>['modal_dasar'=>'Modal dasar','nominal_saham'=>'Nominal per saham','jumlah_saham_dasar'=>'Jumlah saham modal dasar','persen_disetor'=>'Persentase modal disetor','modal_disetor'=>'Modal disetor','jumlah_saham_disetor'=>'Jumlah saham disetor'],10=>['tempat'=>'Tempat penandatanganan','pembacaan'=>'Pembacaan akta','catatan_tanda_tangan'=>'Catatan penandatanganan','renvoi'=>'Renvoi']];
+$keys=[1=>'kepala_akta',2=>'notaris',4=>'perseroan',6=>'permodalan',10=>'penutup_akta'];
+@endphp
+<style>
+#ap3{color:#20334f;width:100%;font-size:14px}#ap3 .hero{background:#20334f;color:white;padding:24px;border-radius:14px}#ap3 h1{font-size:25px;font-weight:700;margin:8px 0}#ap3 .stats,#ap3 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}#ap3 .stats{margin:18px 0}#ap3 .tile,#ap3 details,#ap3 article{background:white;border:1px solid #dce5ef;border-radius:10px;padding:16px;margin-bottom:12px}#ap3 .tile strong{display:block;font-size:19px;overflow-wrap:anywhere}#ap3 summary{cursor:pointer;font-weight:700;padding:8px}#ap3 dt{color:#64748b;font-size:12px}#ap3 dd{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}#ap3 .scroll{overflow:auto}#ap3 table{width:100%;border-collapse:collapse}#ap3 th,#ap3 td{padding:12px;border:1px solid #dce5ef;text-align:left;vertical-align:top;white-space:pre-wrap}#ap3 th{background:#edf2f7}#ap3 button,#ap3 a.action{display:inline-block;padding:10px 16px;border-radius:8px;background:#20334f;color:white;margin:4px;text-decoration:none}#ap3 .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0}#ap3 .note{color:#64748b;margin:12px 0}#ap3 h3{font-weight:700;margin:12px 0}
+</style>
+<div id="ap3"><div class="hero"><small>LAYANAN / AKTA NOTARIS / PT PMDN</small><h1>Preview Data Akta</h1><p>{{ $draft->judul }}</p><p>Draft • Mode Master / Pengujian — bukan akta resmi</p><div style="margin-top:16px"><a class="action" style="background:#fff;color:#20334f;font-weight:700;margin-left:0" href="{{ route('layanan.master-akta-m1',['layananId'=>92,'dokumen'=>'minuta','edit_draft'=>$draft->uuid]) }}">Edit Data</a><a class="action" style="background:#fff;color:#20334f;font-weight:700" href="{{ route('layanan.akta-drafts.index') }}">Daftar Draft</a><small style="display:block;margin-top:6px">Edit data draft dan simpan perubahan.</small></div></div>
+<div class="stats">@foreach(['Nama Perseroan'=>$val($get('perseroan.nama')),'Jumlah Penghadap'=>count($get('penghadap',[])).' orang','Modal Dasar'=>$rp($get('permodalan.modal_dasar')),'Modal Disetor'=>$rp($get('permodalan.modal_disetor'))] as $label=>$value)<div class="tile"><small>{{ $label }}</small><strong>{{ $value }}</strong></div>@endforeach</div>
+<style id="enotarius-accordion-toolbar-polish">
+#ap3 .toolbar, #m2a .m2-toolbar { display:flex !important; align-items:center; justify-content:flex-start !important; flex-wrap:wrap; gap:8px; width:100%; box-sizing:border-box; }
+#ap3 .toolbar > strong, #m2a .m2-toolbar > strong { flex:1 1 auto; margin:0; }
+#ap3 .toolbar > div { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; margin-left:auto; }
+#ap3 .toolbar button, #m2a .m2-toolbar button { margin:0 !important; white-space:nowrap; flex:0 0 auto; }
+#m2a .m2-toolbar > button[data-m2-action="open"] { margin-left:auto !important; }
+@media(max-width:480px) { #ap3 .toolbar > strong, #m2a .m2-toolbar > strong { flex-basis:100%; } }
+</style>
+<div class="toolbar"><strong>Rincian Data Akta</strong><div><button type="button" data-open="1">Buka Semua</button><button type="button" data-open="0">Tutup Semua</button></div></div>
+@foreach($sections as $i=>$title)
+<details @if($i===1) open @endif><summary>{{ sprintf('%02d',$i+1) }}. {{ $title }}</summary>
+@if($i===0)<p>Mode Master / Pengujian — tidak terkait Order.</p>
+@elseif(isset($maps[$i]))<dl>@foreach($maps[$i] as $k=>$label)@php $v=$get($keys[$i].'.'.$k); if($k==='tahun'&&$get('perseroan.jangka_waktu')!=='limited')continue; if($k==='jangka_waktu')$v=['unlimited'=>'Tidak terbatas','limited'=>'Terbatas'][$v]??''; if($k==='pembacaan')$v=['read'=>'Dibacakan oleh Notaris','exception'=>'Tidak dibacakan (perlu verifikasi syarat)'][$v]??''; if(in_array($k,['modal_dasar','nominal_saham','modal_disetor']))$v=$rp($v); if($k==='persen_disetor'&&$v!=='')$v.='%'; @endphp<div><dt>{{ $label }}</dt><dd>{{ $val($v) }}</dd></div>@endforeach</dl>
+@elseif($i===3||$i===9)@foreach($get($i===3?'penghadap':'saksi',[]) as $person)<article><h3>{{ $i===3?'Penghadap':'Saksi' }} {{ $loop->iteration }} — {{ $val($person['nama']??'') }}</h3><dl>@foreach($identity as $k=>$label)@if(array_key_exists($k,$person))<div><dt>{{ $label }}</dt><dd>{{ $val($person[$k]) }}</dd></div>@endif @endforeach @if($i===3&&!empty($person['alamat']))<div><dt>Referensi alamat draft lama</dt><dd>{{ $name($person['alamat']) }}</dd></div>@endif</dl></article>@endforeach
+@elseif($i===5)<div class="scroll"><table><thead><tr><th>Kode KBLI</th><th>Judul KBLI</th><th>Uraian</th></tr></thead><tbody>@forelse($get('kbli',[]) as $r)<tr>@foreach(['kode','judul','uraian'] as $k)<td>{{ $val($r[$k]??'') }}</td>@endforeach</tr>@empty<tr><td colspan="3">Belum diisi</td></tr>@endforelse</tbody></table></div>
+@elseif($i===7)<div class="scroll"><table><thead><tr><th>Nama pemegang saham</th><th>Jumlah saham</th><th>Nilai saham</th><th>Kepemilikan</th></tr></thead><tbody>@forelse($get('pemegang_saham',[]) as $r)<tr><td>{{ $name($r['penghadap_id']??'') }}</td><td>{{ $val($r['jumlah_saham']??'') }}</td><td>{{ $rp($r['nilai']??'') }}</td><td>{{ $val($r['persentase']??'') }}</td></tr>@empty<tr><td colspan="4">Belum diisi</td></tr>@endforelse</tbody></table></div>
+@elseif($i===8)@foreach(['direksi'=>'Direksi','komisaris'=>'Dewan Komisaris'] as $k=>$label)<h3>{{ $label }}</h3><div class="scroll"><table><thead><tr><th>Nama / Identitas</th><th>Jabatan</th></tr></thead><tbody>@forelse($get('pengurus.'.$k,[]) as $r)<tr><td>@if(($r['penghadap_id']??'')==='other')@foreach(['nama','nik','tempat_lahir','tanggal_lahir','pekerjaan','alamat'] as $f)<div>{{ ucfirst(str_replace('_',' ',$f)) }}: {{ $val(data_get($r,'identitas_lain.'.$f)) }}</div>@endforeach @else {{ $name($r['penghadap_id']??'') }} @endif</td><td>{{ $val($r['jabatan']??'') }}</td></tr>@empty<tr><td colspan="2">Belum diisi</td></tr>@endforelse</tbody></table></div>@endforeach
+@endif
+</details>@endforeach
+<p class="note">Data merupakan snapshot draft, belum divalidasi untuk finalisasi akta. Edit Data tersedia untuk memperbarui draft.</p><a class="action" href="{{ route('layanan.master-akta-m1',['layananId'=>92,'dokumen'=>'minuta']) }}">Kembali ke formulir baru</a>
+</div><script>(function(){const root=document.getElementById('ap3');root.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>root.querySelectorAll('details').forEach(d=>d.open=b.dataset.open==='1')));})();</script>
+@endsection

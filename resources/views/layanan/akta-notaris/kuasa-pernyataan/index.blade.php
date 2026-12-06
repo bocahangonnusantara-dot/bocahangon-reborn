@@ -27,7 +27,7 @@
 
     @foreach($daftarLayanan as $layanan)
 
-        <div class="layanan-card kuasa-pernyataan-card">
+        <a href="{{ route('layanan.master-akta-m1', $layanan->id) }}" class="layanan-card kuasa-pernyataan-card">
 
             <div class="layanan-icon">
                 📜
@@ -35,7 +35,7 @@
 
             <h3>{{ $layanan->nama }}</h3>
 
-        </div>
+        </a>
 
     @endforeach
 
