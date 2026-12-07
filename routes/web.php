@@ -132,6 +132,16 @@ Route::middleware('auth')->group(function () {
     // ==========================================
 
     Route::view('/layanan', 'layanan.index')->name('layanan');
+    Route::get('/layanan/master-dokumen/{layananId}/{dokumen?}', [\App\Http\Controllers\MasterAktaM1Controller::class, 'show'])
+        ->whereNumber('layananId')->whereIn('dokumen', ['minuta','salinan','sidik-jari'])->name('layanan.master-akta-m1');
+    Route::post('/layanan/akta-drafts', [\App\Http\Controllers\AktaDraftController::class, 'store'])->middleware('auth')->name('layanan.akta-drafts.store');
+    Route::get('/layanan/akta-drafts', [\App\Http\Controllers\AktaDraftController::class, 'index'])->middleware('auth')->name('layanan.akta-drafts.index');
+    
+    Route::delete('/layanan/akta-drafts/{uuid}', [\App\Http\Controllers\AktaDraftController::class, 'destroy'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.destroy');
+    
+    Route::get('/layanan/akta-drafts/{uuid}', [\App\Http\Controllers\AktaDraftController::class, 'show'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.show');
+    Route::get('/layanan/akta-drafts/{uuid}/edit', [\App\Http\Controllers\AktaDraftController::class, 'edit'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.edit');
+    Route::put('/layanan/akta-drafts/{uuid}', [\App\Http\Controllers\AktaDraftController::class, 'update'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.update');
 
 
     // ==========================================
@@ -2184,3 +2194,10 @@ Route::middleware('auth')->prefix('pembukuan/slip-gaji')->name('pembukuan.slip-g
 });
 
 Route::post('/pembukuan/data/dana-titipan/simpan', [\App\Http\Controllers\PembukuanDanaTitipanController::class, 'store'])->middleware('auth')->name('pembukuan.data.dana-titipan.store');
+
+
+// M3-D-2A: tenant-scoped reference for master akta.
+\Illuminate\Support\Facades\Route::middleware(['auth', 'throttle:60,1'])->group(function () {
+    \Illuminate\Support\Facades\Route::get('layanan/akta-referensi/klien', [\App\Http\Controllers\AktaClientReferenceController::class, 'index'])->name('layanan.akta-referensi.klien.index');
+    \Illuminate\Support\Facades\Route::get('layanan/akta-referensi/klien/{id}', [\App\Http\Controllers\AktaClientReferenceController::class, 'show'])->whereNumber('id')->name('layanan.akta-referensi.klien.show');
+});

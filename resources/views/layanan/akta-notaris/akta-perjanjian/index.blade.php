@@ -26,7 +26,7 @@
 
         @forelse ($aktaPerjanjian as $akta)
 
-            <div class="layanan-card akta-perjanjian-card">
+            <a href="{{ route('layanan.master-akta-m1', $akta->id) }}" class="layanan-card akta-perjanjian-card">
 
                 <div class="layanan-icon">
                     📄
@@ -34,7 +34,7 @@
 
                 <h3>{{ $akta->nama }}</h3>
 
-            </div>
+            </a>
 
         @empty
 

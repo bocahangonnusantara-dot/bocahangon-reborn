@@ -112,3 +112,8 @@ import '../css/pages/pendaftaran/pendaftaran.css';
 import '../css/pages/monitoring/monitoring.css';
 import '../css/pages/surat-surat/bpn.css';
 import '../css/pages/surat-surat/surat-surat.css';
+
+// eNotarius draft notifications (M3-B-3-R1)
+import eNotariusAktaSwal from 'sweetalert2';
+window.eNotariusAktaSwal = eNotariusAktaSwal;
+import './pages/akta-minuta-calendar.js';

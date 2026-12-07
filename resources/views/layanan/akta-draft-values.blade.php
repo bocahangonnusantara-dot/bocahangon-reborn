@@ -1,0 +1,1 @@
+<dl>@foreach($values as $key=>$value)<dt>{{ is_int($key)?$key+1:ucfirst(str_replace('_',' ',$key)) }}</dt><dd>@if(is_array($value))<article>@include('layanan.akta-draft-values',['values'=>$value])</article>@else{{ $value === null || $value === '' ? 'Belum diisi' : (is_bool($value)?($value?'Ya':'Tidak'):$value) }}@endif</dd>@endforeach</dl>
