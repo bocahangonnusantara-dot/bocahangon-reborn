@@ -13,7 +13,10 @@
             ← Kembali ke Beranda
         </a>
 
-        <h1>Master Layanan</h1>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <h1>Master Layanan</h1>
+            <a href="{{ route('layanan.akta-drafts.index') }}" style="display:inline-flex;align-items:center;justify-content:center;background:#234569;color:#fff;padding:12px 18px;border-radius:8px;font-weight:600;text-decoration:none;line-height:1.4">Daftar Draft Akta</a>
+        </div>
 
         <p>
             Pilih kategori layanan Notaris,

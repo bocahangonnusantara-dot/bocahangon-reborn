@@ -9,36 +9,60 @@ use Illuminate\Validation\ValidationException;
 final class AktaDraftController extends Controller {
  private function tenant(): int { return app(EmployeeTenant::class)->resolve(); }
  public function index(Request $request) {
-  $validated=$request->validate(['q'=>'nullable|string|max:200']);
+  $validated=$request->validate(['q'=>'nullable|string|max:200','layanan_id'=>'nullable|integer|min:1']);
   $q=trim($validated['q']??'');
-  $base=AktaDraft::where('tenant_id',$this->tenant())->where('created_by',$request->user()->id)->where('mode','master')->where('layanan_id',92)->where('jenis_dokumen','minuta')->where('status','draft');
+  $base=AktaDraft::where('tenant_id',$this->tenant())->where('created_by',$request->user()->id)->where('mode','master')->where('jenis_dokumen','minuta')->where('status','draft');
   $total=(clone $base)->count();
+  $layananId=(int)($validated['layanan_id']??0);
+  $options=(clone $base)->select('layanan_id')->distinct()->orderBy('layanan_id')->pluck('layanan_id');
+  $catalog=config('master-akta-m1',[]);
+   if($layananId) {
+    abort_unless(($catalog[$layananId]['akta']??false) === true,404);
+    $base->where('layanan_id',$layananId);
+    $total=(clone $base)->count();
+   }
   if($q!=='') {
    $pattern='%'.str_replace(['!','%','_'],['!!','!%','!_'],$q).'%';
    $base->where(function($query) use ($pattern) {
-    $query->whereRaw("JSON_UNQUOTE(JSON_EXTRACT(data_formulir, '$.perseroan.nama')) LIKE ? ESCAPE '!'",[$pattern])
+    $query->whereRaw("judul LIKE ? ESCAPE '!'",[$pattern])
+      ->orWhereRaw("JSON_UNQUOTE(JSON_EXTRACT(data_formulir, '$.identitas_entitas.nama')) LIKE ? ESCAPE '!'",[$pattern])
+      ->orWhereRaw("JSON_UNQUOTE(JSON_EXTRACT(data_formulir, '$.perseroan.nama')) LIKE ? ESCAPE '!'",[$pattern])
       ->orWhereRaw("JSON_UNQUOTE(JSON_EXTRACT(data_formulir, '$.kepala_akta.nomor')) LIKE ? ESCAPE '!'",[$pattern]);
    });
   }
   $drafts=$base->orderByDesc('updated_at')->orderByDesc('id')->paginate(20)->withQueryString();
-  return response()->view('layanan.akta-draft-index',compact('drafts','total','q'))->header('Cache-Control','private, no-store');
+  return response()->view('layanan.akta-draft-index',compact('drafts','total','q','layananId','options','catalog'))->header('Cache-Control','private, no-store');
  }
  public function show(Request $request,string $uuid) {
-  $draft=AktaDraft::where('tenant_id',$this->tenant())->where('created_by',$request->user()->id)->where('mode','master')->where('uuid',$uuid)->firstOrFail();
+  $draft=$this->documentDraftQuery($request,$uuid)->firstOrFail();
   $documents=$this->documentQuery($draft)->orderByDesc('versi_dokumen')->orderByDesc('id')->get();
   $printEvents=DB::table('akta_document_print_events')->where('tenant_id',$draft->tenant_id)->where('akta_draft_id',$draft->id)->whereIn('akta_document_id',$documents->pluck('id'))->orderByDesc('id')->limit(50)->get();
+  if ((int)$draft->layanan_id !== 92) {
+   $engine=app(\App\Services\Akta\UniversalAktaFormEngine::class);
+   $descriptor=$engine->describe((int)$draft->layanan_id);
+   $sections=$engine->restoreDraftData((int)$draft->layanan_id,['layanan_id'=>(int)$draft->layanan_id,'schema_version'=>(int)$draft->schema_version,'data_formulir'=>$draft->data_formulir]);
+   return response()->view('layanan.akta-draft-preview-universal',compact('draft','descriptor','sections','documents','printEvents'))->header('Cache-Control','private, no-store');
+  }
   return response()->view('layanan.akta-draft-preview',compact('draft','documents','printEvents'))->header('Cache-Control','private, no-store');
  }
  private function editable(Request $request, string $uuid) {
   return AktaDraft::where('tenant_id',$this->tenant())->where('created_by',$request->user()->id)->where('mode','master')->where('layanan_id',92)->where('jenis_dokumen','minuta')->where('status','draft')->where('uuid',$uuid);
  }
+ private function documentDraftQuery(Request $request,string $uuid) {
+  $ids=[];
+  foreach(config('master-akta-m1',[]) as $id=>$entry) {
+   if (($entry['akta']??false)===true) $ids[]=(int)$id;
+  }
+  return AktaDraft::where('tenant_id',$this->tenant())->where('created_by',$request->user()->id)->where('mode','master')->where('jenis_dokumen','minuta')->where('status','draft')->where('uuid',$uuid)->whereIn('layanan_id',$ids);
+ }
  private function documentQuery(AktaDraft $draft) {
   return \App\Models\AktaDocument::where('tenant_id',$draft->tenant_id)->where('akta_draft_id',$draft->id)->where('jenis_dokumen','minuta');
  }
  public function downloadWord(Request $request,string $uuid,string $documentUuid) {
-  $draft=$this->editable($request,$uuid)->firstOrFail();
+  $draft=$this->documentDraftQuery($request,$uuid)->firstOrFail();
   $document=$this->documentQuery($draft)->where('uuid',$documentUuid)->firstOrFail();
   if ($request->boolean('print_ready')) {
+   abort_unless($this->wordTemplateAvailable($draft),409,'Template belum didukung untuk siap cetak.');
    abort_unless($document->status==='siap_cetak' && (int)$document->versi_data===(int)$draft->version,409,'Penetapan siap cetak sudah tidak berlaku. Muat ulang halaman.');
    abort_unless($this->documentQuery($draft)->where('status','siap_cetak')->count()===1,409,'Status siap cetak tidak konsisten.');
   }
@@ -51,7 +75,7 @@ final class AktaDraftController extends Controller {
   try { $meta=$storage->inspect($file); }
   catch (\Throwable $e) { report($e); abort(409,'Integritas dokumen tidak valid.'); }
   abort_unless((int)$document->ukuran_file===$meta['ukuran_file'] && hash_equals(strtolower((string)$document->sha256),$meta['sha256']) && $document->mime_type===$meta['mime_type'],409,'Integritas dokumen tidak sesuai.');
-  $name='Minuta-PT-PMDN-v'.(int)$document->versi_data.'-doc'.(int)$document->versi_dokumen.'-'.($document->mode_dokumen==='dengan_nomor'?'dengan_nomor':'tanpa_nomor').'.docx';
+  $name=((int)$draft->layanan_id===92?'Minuta-PT-PMDN-v':'Minuta-Layanan-'.(int)$draft->layanan_id.'-v').(int)$document->versi_data.'-doc'.(int)$document->versi_dokumen.'-'.($document->mode_dokumen==='dengan_nomor'?'dengan_nomor':'tanpa_nomor').'.docx';
   return response()->download($file,$name,['Cache-Control'=>'private, no-store','Content-Type'=>$meta['mime_type'],'X-Content-Type-Options'=>'nosniff']);
  }
  private function clearPrintReady(AktaDraft $draft, int $actor, string $event): void {
@@ -90,7 +114,7 @@ final class AktaDraftController extends Controller {
   return redirect()->route('layanan.akta-drafts.show',$uuid)->with('print_ready_success','Status siap cetak diperbarui.');
  }
  public function uploadRevision(Request $request,string $uuid) {
-  $draft=$this->editable($request,$uuid)->firstOrFail();
+  $draft=$this->documentDraftQuery($request,$uuid)->firstOrFail();
   $v=$request->validate(['version'=>'required|integer|min:1','source_uuid'=>'required|uuid','word_file'=>'required|file|max:20480','catatan_revisi'=>'nullable|string|max:2000']);
   abort_unless((int)$draft->version===(int)$v['version'],409,'Versi draft berubah.');
   $source=$this->documentQuery($draft)->where('uuid',$v['source_uuid'])->firstOrFail();
@@ -105,14 +129,14 @@ final class AktaDraftController extends Controller {
   $path=null; $docUuid=(string)\Illuminate\Support\Str::uuid();
   try {
    DB::transaction(function() use ($request,$uuid,$v,$file,$meta,$storage,$disk,$docUuid,&$path) {
-    $locked=$this->editable($request,$uuid)->lockForUpdate()->firstOrFail();
+    $locked=$this->documentDraftQuery($request,$uuid)->lockForUpdate()->firstOrFail();
     abort_unless((int)$locked->version===(int)$v['version'],409,'Versi draft berubah.');
     $source=$this->documentQuery($locked)->where('uuid',$v['source_uuid'])->firstOrFail();
     abort_unless((int)$source->versi_data===(int)$locked->version && in_array($source->mode_dokumen,['tanpa_nomor','dengan_nomor'],true),409);
     $sourcePath=$storage->path((int)$locked->tenant_id,$locked->uuid,'minuta',(int)$source->versi_dokumen,$source->uuid);
     abort_unless($source->storage_path===$sourcePath && $disk->exists($sourcePath),409,'Dokumen sumber tidak tersedia.');
     $sourceMeta=$storage->inspect($disk->path($sourcePath));
-    abort_unless(hash_equals($source->sha256,$sourceMeta['sha256']) && (int)$source->ukuran_file===$sourceMeta['ukuran_file'],409,'Integritas sumber tidak sesuai.');
+    abort_unless(hash_equals($source->sha256,$sourceMeta['sha256']) && (int)$source->ukuran_file===$sourceMeta['ukuran_file'] && $source->mime_type===$sourceMeta['mime_type'],409,'Integritas sumber tidak sesuai.');
     $version=1+(int)$this->documentQuery($locked)->max('versi_dokumen');
     $candidate=$storage->path((int)$locked->tenant_id,$locked->uuid,'minuta',$version,$docUuid);
     if ($disk->exists($candidate)) throw new \RuntimeException('Path collision');
@@ -129,12 +153,24 @@ final class AktaDraftController extends Controller {
   }
   return redirect()->route('layanan.akta-drafts.show',$uuid)->with('success','Word hasil revisi tersimpan.');
  }
+ private function wordDraft(Request $request,string $uuid) {
+  return AktaDraft::where('tenant_id',$this->tenant())->where('created_by',$request->user()->id)->where('mode','master')->where('jenis_dokumen','minuta')->where('status','draft')->where('uuid',$uuid)->firstOrFail();
+ }
+ private function wordDispatcher(): \App\Services\Akta\AktaWordTemplateDispatcher {
+  return new \App\Services\Akta\AktaWordTemplateDispatcher(config('master-akta-word-registry',[]));
+ }
+ private function wordTemplateAvailable(AktaDraft $draft): bool {
+  $id=(int)$draft->layanan_id;
+  $entry=config('master-akta-word-registry',[])[$id]??[];
+  return $id===92 && (int)$draft->schema_version===1 && ($entry['layanan_id']??null)===$id && ($entry['legacy_generator']??false)===true;
+ }
  public function word(Request $request,string $uuid) {
   $v=$request->validate(['mode'=>'required|in:tanpa_nomor,dengan_nomor','version'=>'required|integer|min:1']);
-  $draft=$this->editable($request,$uuid)->firstOrFail();
+  $draft=$this->wordDraft($request,$uuid);
   abort_if((int)$draft->version !== (int)$v['version'],409,'Versi draft berubah. Muat ulang preview.');
+  abort_unless($this->wordTemplateAvailable($draft),422,'Template redaksi akta belum tersedia atau schema tidak didukung.');
   $snapshot=$draft->data_formulir;
-  $result=app(\App\Services\Akta\MinutaGeneratorService::class)->render($snapshot,$v['mode']);
+  $result=$this->wordDispatcher()->render((int)$draft->layanan_id,(int)$draft->schema_version,$snapshot,$v['mode']);
   if (!$result['ready'] || !empty($result['errors'])) {
    return back()->withErrors(['word'=>'Draft belum siap untuk generate Word. Periksa kembali data minuta.']);
   }
@@ -148,7 +184,7 @@ final class AktaDraftController extends Controller {
    $meta=$storage->inspect($file);
    $name=DB::transaction(function() use ($request,$uuid,$v,$draft,$snapshot,$storage,$disk,$file,$meta,$documentUuid,&$path) {
     $locked=$this->editable($request,$uuid)->lockForUpdate()->firstOrFail();
-    abort_if((int)$locked->version !== (int)$v['version'] || $locked->data_formulir !== $snapshot,409,'Versi draft berubah. Muat ulang preview.');
+    abort_if((int)$locked->version !== (int)$v['version'] || $locked->data_formulir !== $snapshot || (int)$locked->schema_version !== (int)$draft->schema_version,409,'Versi draft berubah. Muat ulang preview.');
     $version=1+(int)DB::table('akta_documents')->where('akta_draft_id',$locked->id)->where('jenis_dokumen','minuta')->max('versi_dokumen');
     $candidate=$storage->path((int)$locked->tenant_id,$locked->uuid,'minuta',$version,$documentUuid);
     if ($disk->exists($candidate)) throw new \RuntimeException('Document path already exists');
@@ -182,25 +218,51 @@ final class AktaDraftController extends Controller {
  }
  public function readiness(Request $request,string $uuid) {
   $v=$request->validate(['mode'=>'required|in:tanpa_nomor,dengan_nomor']);
-  $draft=$this->editable($request,$uuid)->firstOrFail();
-  $result=app(\App\Services\Akta\MinutaReadinessService::class)->check($draft->data_formulir,$v['mode']);
+  $draft=$this->wordDraft($request,$uuid);
+  if (!$this->wordTemplateAvailable($draft)) {
+   return response()->json(['ready'=>false,'mode'=>$v['mode'],'hari'=>null,'errors'=>['template'=>['Template redaksi akta belum tersedia atau schema tidak didukung.']],'warnings'=>[],'version'=>$draft->version])->header('Cache-Control','private, no-store');
+  }
+  $result=$this->wordDispatcher()->readiness((int)$draft->layanan_id,(int)$draft->schema_version,$draft->data_formulir,$v['mode']);
   return response()->json($result+['version'=>$draft->version])->header('Cache-Control','private, no-store');
  }
  public function destroy(Request $request,string $uuid) {
   $v=$request->validate(['version'=>'required|integer|min:1|max:4294967295']);
   DB::transaction(function() use ($request,$uuid,$v) {
-   $draft=$this->editable($request,$uuid)->lockForUpdate()->firstOrFail();
+   $draft=AktaDraft::where('tenant_id',$this->tenant())->where('created_by',$request->user()->id)->where('mode','master')->where('jenis_dokumen','minuta')->where('status','draft')->where('uuid',$uuid)->lockForUpdate()->firstOrFail();
    abort_if((int)$draft->version !== (int)$v['version'],409,'Versi draft berubah. Muat ulang daftar.');
    abort_if(DB::table('akta_documents')->where('akta_draft_id',$draft->id)->exists(),409,'Draft memiliki riwayat dokumen dan tidak dapat dihapus.');
-   $draft->delete();
+   abort_if(DB::table('akta_document_print_events')->where('akta_draft_id',$draft->id)->exists(),409,'Draft memiliki riwayat cetak dan tidak dapat dihapus.');
+   abort_unless($draft->delete(),409,'Draft tidak dapat dihapus.');
   });
   return response()->json(['message'=>'Draft berhasil dihapus.']);
  }
  public function edit(Request $request,string $uuid) {
-  $draft=$this->editable($request,$uuid)->firstOrFail();
-  return response()->json(['uuid'=>$draft->uuid,'version'=>$draft->version,'data_formulir'=>$draft->data_formulir])->header('Cache-Control','private, no-store');
+  $draft=AktaDraft::where('tenant_id',$this->tenant())->where('created_by',$request->user()->id)->where('mode','master')->where('jenis_dokumen','minuta')->where('status','draft')->where('uuid',$uuid)->firstOrFail();
+  if ((int)$draft->layanan_id===92) return response()->json(['uuid'=>$draft->uuid,'version'=>$draft->version,'data_formulir'=>$draft->data_formulir])->header('Cache-Control','private, no-store');
+  return response()->json(['uuid'=>$draft->uuid,'version'=>(int)$draft->version,'layanan_id'=>(int)$draft->layanan_id,'schema_version'=>(int)$draft->schema_version,'data_formulir'=>$draft->data_formulir])->header('Cache-Control','private, no-store');
+ }
+ private function updateUniversal(Request $request,string $uuid) {
+  abort_if(strlen($request->getContent())>2000000,413);
+  abort_unless($request->isJson(),415);
+  $v=$request->validate(['version'=>'required|integer|min:1|max:4294967294','layanan_id'=>'required|integer|min:1','schema_version'=>'required|integer|min:1','data_formulir'=>'required|array']);
+  try { $raw=json_decode($request->getContent(),true,512,JSON_THROW_ON_ERROR); }
+  catch (\JsonException $e) { throw ValidationException::withMessages(['data_formulir'=>'JSON tidak valid.']); }
+  $id=(int)$v['layanan_id']; abort_if($id===92,422);
+  $query=AktaDraft::where('tenant_id',$this->tenant())->where('created_by',$request->user()->id)->where('mode','master')->where('jenis_dokumen','minuta')->where('status','draft')->where('uuid',$uuid)->where('layanan_id',$id);
+  DB::transaction(function() use($query,$request,$v,$raw,$id){
+   $locked=(clone $query)->lockForUpdate()->firstOrFail();
+   abort_unless((int)$locked->version===(int)$v['version'] && (int)$locked->schema_version===(int)$v['schema_version'],409,'Versi draft berubah. Muat ulang sebelum menyimpan.');
+   abort_if($this->documentQuery($locked)->exists(),409,'Draft memiliki dokumen. Perubahan universal belum didukung untuk draft ini.');
+   try {
+    $payload=app(\App\Services\Akta\UniversalDraftReferenceGuard::class)->check($id,['layanan_id'=>$id,'schema_version'=>(int)$v['schema_version'],'data_formulir'=>$raw['data_formulir']]);
+   } catch (\InvalidArgumentException|\OutOfBoundsException $e) { throw ValidationException::withMessages(['data_formulir'=>'Data atau referensi draft tidak valid.']); }
+   $changed=(clone $query)->where('version',$v['version'])->update(['data_formulir'=>json_encode($payload['data_formulir'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),'version'=>DB::raw('version + 1'),'updated_by'=>$request->user()->id,'updated_at'=>now()]);
+   abort_unless($changed===1,409,'Versi draft berubah.');
+  });
+  return response()->json(['preview_url'=>route('layanan.akta-drafts.show',$uuid),'version'=>(int)$v['version']+1])->header('Cache-Control','private, no-store');
  }
  public function update(Request $request,string $uuid) {
+  if ($request->has('layanan_id')) return $this->updateUniversal($request,$uuid);
   $original=$this->editable($request,$uuid)->firstOrFail();
   abort_if(strlen($request->getContent())>2000000,413);
   $v=$request->validate(['version'=>'required|integer|min:1|max:4294967294']);
@@ -339,7 +401,40 @@ final class AktaDraftController extends Controller {
   }
   return $data;
  }
+ private function storeUniversal(Request $request) {
+  abort_if(strlen($request->getContent())>2000000,413);
+  $v=$request->validate(['uuid'=>'required|uuid','layanan_id'=>'required|integer|min:1','schema_version'=>'required|integer|min:1','data_formulir'=>'required|array']);
+  abort_unless($request->isJson(),415);
+  try { $raw=json_decode($request->getContent(),true,512,JSON_THROW_ON_ERROR); }
+  catch (\JsonException $e) { throw ValidationException::withMessages(['data_formulir'=>'JSON tidak valid.']); }
+  if (!is_array($raw) || !isset($raw['data_formulir']) || !is_array($raw['data_formulir'])) {
+   throw ValidationException::withMessages(['data_formulir'=>'Struktur draft tidak valid.']);
+  }
+  $id=(int)$v['layanan_id']; abort_if($id===92,422);
+  $tenant=$this->tenant(); $user=$request->user()->id;
+  try {
+   $payload=app(\App\Services\Akta\UniversalDraftReferenceGuard::class)->check($id,['layanan_id'=>$id,'schema_version'=>(int)$v['schema_version'],'data_formulir'=>$raw['data_formulir']]);
+   $descriptor=app(\App\Services\Akta\UniversalAktaFormEngine::class)->describe($id);
+  
+    } catch (\InvalidArgumentException|\OutOfBoundsException $e) {
+   $stage = basename($e->getFile());
+   $allowed = ['UniversalDraftValidationService.php','UniversalDraftReferenceGuard.php','UniversalAktaFormEngine.php'];
+   $stage = in_array($stage,$allowed,true) ? $stage : 'Referensi';
+   throw ValidationException::withMessages(['data_formulir'=>'Draft ditolak pada '.$stage.'. Periksa struktur atau referensi formulir.']);
+  }
+
+
+  $data=$payload['data_formulir']; $uuid=$v['uuid'];
+  DB::transaction(function() use($tenant,$user,$id,$uuid,$data,$payload,$descriptor){
+   $now=now();
+   DB::table('akta_drafts')->insertOrIgnore(['uuid'=>$uuid,'tenant_id'=>$tenant,'layanan_id'=>$id,'jenis_dokumen'=>'minuta','mode'=>'master','status'=>'draft','judul'=>'Minuta '. $descriptor['nama'],'data_formulir'=>json_encode($data,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),'schema_version'=>$payload['schema_version'],'version'=>1,'created_by'=>$user,'updated_by'=>$user,'created_at'=>$now,'updated_at'=>$now]);
+   $draft=AktaDraft::where('uuid',$uuid)->where('tenant_id',$tenant)->where('created_by',$user)->where('layanan_id',$id)->where('jenis_dokumen','minuta')->where('mode','master')->where('status','draft')->firstOrFail();
+   abort_unless((int)$draft->schema_version===$payload['schema_version'] && $draft->data_formulir==$data,409,'Permintaan sudah tersimpan dengan data berbeda.');
+  });
+  return response()->json(['preview_url'=>route('layanan.akta-drafts.show',$uuid)])->header('Cache-Control','private, no-store');
+ }
  public function store(Request $request) {
+  if ($request->has('layanan_id')) return $this->storeUniversal($request);
   $tenant=$this->tenant(); $user=$request->user()->id;
   $data=$this->validatedData($request,$tenant,true);
   $uuid=$request->input('uuid');

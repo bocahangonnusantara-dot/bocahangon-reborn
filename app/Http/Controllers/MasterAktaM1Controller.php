@@ -10,6 +10,7 @@ class MasterAktaM1Controller extends Controller
         abort_unless($entry, 404);
         $layanan = DB::table('layanan')->where('id', $layananId)->where('kategori_layanan_id', $entry['category'])->where('kode', $entry['code'])->where('slug', $entry['slug'])->where('aktif', 1)->first();
         abort_unless($layanan, 404);
+        if ($entry['akta'] && $dokumen === null) $dokumen = 'minuta';
         $title = $entry['title'];
         $base = preg_replace('/^Akta\s+/iu', '', $title);
         $docs = ['minuta' => 'Minuta Akta '.$base, 'salinan' => 'Salinan Akta '.$base, 'sidik-jari' => 'Sidik Jari '.$title];
@@ -21,9 +22,6 @@ class MasterAktaM1Controller extends Controller
         if ($entry['akta'] && $dokumen === 'minuta' && request()->boolean('holder_corporate')) {
             $v = request()->validate(['q'=>'nullable|string|max:200','page'=>'nullable|integer|min:1|max:10000']);
             return response()->json(app(\App\Services\Akta\CorporateIdentityService::class)->browse($v['q'] ?? '', (int)($v['page'] ?? 1)))->header('Cache-Control','private, no-store');
-        }
-        if ($layananId === 92 && $dokumen === 'minuta' && !request()->boolean('create') && !request()->has('edit_draft')) {
-            return redirect()->route('layanan.akta-drafts.index');
         }
         $witnessEmployees = [];
         $notaryIdentity = [];

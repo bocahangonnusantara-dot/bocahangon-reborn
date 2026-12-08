@@ -1,5 +1,5 @@
 <div id="m7-master-form" class="m7-global-standard" data-m7-draft-contract="{{ json_encode(app(\App\Services\Akta\UniversalAktaFormEngine::class)->draftContract((int)$descriptor['layanan_id']), JSON_THROW_ON_ERROR) }}">
-    <p class="m7-mode"><strong>Mode Master / Pengujian</strong> — {{ $descriptor['jenis_pejabat'] === 'ppat' ? 'PPAT' : 'Notaris' }}. Isian belum disimpan; Simpan dan Generate Word belum aktif.</p>
+    <p class="m7-mode"><strong>Mode Master / Pengujian</strong> — {{ $descriptor['jenis_pejabat'] === 'ppat' ? 'PPAT' : 'Notaris' }}. Simpan draft tersedia; Generate Word belum aktif.</p>
     <div class="m7-stats" aria-label="Ringkasan formulir">
         <div class="m7-stat">Bagian formulir<strong>{{ count($descriptor['sections']) }}</strong></div>
         <div class="m7-stat">Komponen bersama<strong>{{ count(array_filter($descriptor['sections'], fn ($s) => $s['shared'])) }}</strong></div>
@@ -99,6 +99,10 @@
             @endswitch
         </details>
     @endforeach
+    <div style="margin:16px 0;padding:16px;background:white;border:1px solid #dce5ef;border-radius:10px">
+        <button type="button" data-m7-save style="background:#183b56;color:white;padding:10px 18px;border-radius:8px">Simpan &amp; Preview</button>
+        <p data-m7-save-status role="status" aria-live="polite"></p>
+    </div>
 </div>
 <style>
 #m7-master-form.m7-global-standard{max-width:1100px;margin:0 auto;color:#20334f;font-size:14px}
@@ -224,7 +228,7 @@ document.body.append(modal);const form=modal.querySelector('form'), input=form.q
 const field=(r,k)=>r.querySelector('[data-field="'+k+'"]');
 function set(el,v){el.value=String(v??'');el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
 async function get(url){const r=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('Permintaan gagal ('+r.status+')');return (await r.json()).data;}
-function init(){for(const r of persons.children){if(r.querySelector('[data-client-picker]'))continue;const bar=document.createElement('div');bar.dataset.clientPicker='1';bar.style.cssText='display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap';const b=document.createElement('button');b.type='button';b.textContent='Pilih dari Database Klien';b.style.cssText='background:#25344d;color:white;padding:9px 14px;border-radius:8px';const note=document.createElement('span');note.textContent=r.dataset.klienId?'Referensi Klien tersimpan (dapat disesuaikan)':'Input manual';note.setAttribute('role','status');bar.append(b,note);r.querySelector('.m2b-head').after(bar);b.onclick=()=>{target=r;seq++;input.value='';results.replaceChildren();modal.showModal();input.focus();load(1);};}}
+function init(){for(const r of persons.children){if(r.querySelector('[data-client-picker]'))continue;const bar=document.createElement('div');bar.dataset.clientPicker='1';bar.style.cssText='display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap';const b=document.createElement('button');b.type='button';b.textContent='Pilih dari Database Klien';b.style.cssText='background:#25344d;color:white;padding:9px 14px;border-radius:8px';const note=document.createElement('span');note.textContent=r.dataset.klienId?'Referensi Klien tersimpan (dapat disesuaikan)':'Input manual';note.setAttribute('role','status');const manual=document.createElement('button');manual.type='button';manual.textContent='Input Klien Manual';manual.style.cssText='border:1px solid #94a3b8;padding:9px 14px;border-radius:8px';manual.onclick=()=>{if(busy)return;if(r.dataset.klienId&&!window.confirm('Lepaskan referensi database? Isian identitas tetap dipertahankan.'))return;delete r.dataset.klienId;note.textContent='Input manual';field(r,'nama')?.focus();};bar.append(b,manual,note);r.querySelector('.m2b-head').after(bar);b.onclick=()=>{target=r;seq++;input.value='';results.replaceChildren();modal.showModal();input.focus();load(1);};}}
 new MutationObserver(init).observe(persons,{childList:true});init();
 close.onclick=()=>{if(!busy)modal.close();};modal.addEventListener('cancel',e=>{if(busy)e.preventDefault();});modal.addEventListener('close',()=>{seq++;target=null;});
 let page=1,last=1,timer;const prev=modal.querySelector('[data-prev]'),next=modal.querySelector('[data-next]'),pageLabel=modal.querySelector('nav span');
@@ -302,8 +306,8 @@ async function openIdentity(){
 }
 const search=field(grid,'Cari nama klien');const results=el('div'),status=el('p');let page=1,last=1,seq=0;const prev=btn('Sebelumnya',()=>load(page-1)),next=btn('Berikutnya',()=>load(page+1));
 async function load(p){const token=++seq;results.replaceChildren();status.textContent='Memuat...';prev.disabled=next.disabled=true;try{const u=new URL(kind==='corporate'?location.pathname:individualUrl,location.origin);u.searchParams.set(kind==='corporate'?'holder_corporate':'browse','1');u.searchParams.set('q',search.value.trim());u.searchParams.set('page',String(p));const res=await fetch(u,{headers:{Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const out=await res.json();if(token!==seq||!row.isConnected||source.value!=='database')return;if(!Array.isArray(out.data)||!out.meta)throw Error('Respons tidak valid');page=out.meta.page;last=out.meta.last_page;status.textContent=out.meta.total+' klien | Halaman '+page+' / '+last;prev.disabled=page<=1;next.disabled=page>=last;for(const x of out.data){const b=btn([x.nama,x.jenis,x.wilayah].filter(Boolean).join(' | '),()=>{row.dataset.clientId=String(x.id);name.value=x.nama;identity=null;renderIdentity();results.replaceChildren();status.textContent='Klien terpilih';prev.disabled=next.disabled=true;});results.append(b);}}catch(e){if(token===seq)status.textContent='Gagal memuat: '+e.message;}}
-const searchBox=el('div');searchBox.append(search.parentElement,btn('Cari',()=>load(1)),status,results,prev,next);searchBox.hidden=true;source.onchange=()=>{seq++;delete row.dataset.clientId;identity=null;renderIdentity();name.value='';name.readOnly=true;searchBox.hidden=source.value!=='database';results.replaceChildren();status.textContent='';if(source.value==='database')load(1);};
-name.readOnly=true;row.append(detailButton,summary);row.append(grid,searchBox,btn('Hapus pihak',()=>row.remove()));group.append(row);row.restoreRepresentation=x=>{source.value=x.sumber;row.dataset.repId=String(x.id);serial=Math.max(serial,Number(x.id));if(x.klien_id)row.dataset.clientId=String(x.klien_id);name.value=x.nama||"";role.value=x.jabatan||"";basis.value=x.dasar_kewenangan||"";identity=x.identitas?structuredClone(x.identitas):null;searchBox.hidden=source.value!=="database";renderIdentity();};row.readRepresentation=()=>({id:row.dataset.repId,jenis:kind,sumber:source.value,klien_id:row.dataset.clientId||null,nama:name.value.trim(),identitas:identity?{...identity,nama:name.value.trim()}:null,jabatan:role.value.trim(),dasar_kewenangan:basis.value.trim()});}
+const searchBox=el('div');searchBox.append(search.parentElement,btn('Cari',()=>load(1)),status,results,prev,next);searchBox.hidden=true;source.onchange=()=>{seq++;delete row.dataset.clientId;identity=null;renderIdentity();name.value='';name.readOnly=source.value!=='manual';searchBox.hidden=source.value!=='database';results.replaceChildren();status.textContent='';if(source.value==='database')load(1);};
+name.readOnly=false;row.append(detailButton,summary);row.append(grid,searchBox,btn('Hapus pihak',()=>row.remove()));group.append(row);row.restoreRepresentation=x=>{source.value=x.sumber;name.readOnly=source.value!=='manual';row.dataset.repId=String(x.id);serial=Math.max(serial,Number(x.id));if(x.klien_id)row.dataset.clientId=String(x.klien_id);name.value=x.nama||"";role.value=x.jabatan||"";basis.value=x.dasar_kewenangan||"";identity=x.identitas?structuredClone(x.identitas):null;searchBox.hidden=source.value!=="database";renderIdentity();};row.readRepresentation=()=>({id:row.dataset.repId,jenis:kind,sumber:source.value,klien_id:row.dataset.clientId||null,nama:name.value.trim(),identitas:identity?{...identity,nama:name.value.trim()}:null,jabatan:role.value.trim(),dasar_kewenangan:basis.value.trim()});}
 function init(){for(const person of persons.children){if(person.querySelector('.m3e-rep'))continue;const cap=person.querySelector('.m3e-capacity');if(!cap)continue;const panel=el('div');panel.className='m3e-rep';for(const [kind,title] of [['individual','Orang perseorangan yang diwakili'],['corporate','Badan hukum yang diwakili']]){const section=el('section');section.dataset.repKind=kind;section.hidden=true;const group=el('div');section.append(el('strong',title),group,btn('+ Tambah pihak yang diwakili',()=>add(group,kind)));panel.append(section);}cap.append(panel);sync(person);}}
 function sync(person){for(const section of person.querySelectorAll('[data-rep-kind]')){const check=person.querySelector('[data-capacity="'+section.dataset.repKind+'"]');section.hidden=!check.checked;}}
 persons.addEventListener('change',e=>{if(e.target.matches('[data-capacity]'))sync(e.target.closest('article'));});new MutationObserver(init).observe(persons,{childList:true});init();
@@ -723,5 +727,83 @@ async function restore(payload){
  finally{busy=false;}
 }
 Object.defineProperty(root,'m7DraftRestore',{value:Object.freeze({restore,status:()=>({busy,blocked,persistence_enabled:false}),roundtrip:()=>restore(codec.collectPayload())}),writable:false,configurable:false});
+})();
+</script>
+
+<script>
+(function(){
+ const root=document.getElementById('m7-master-form'); if(!root)return;
+ const button=root.querySelector('[data-m7-save]'), status=root.querySelector('[data-m7-save-status]');
+ const editId=new URLSearchParams(location.search).get('edit_draft');
+ if(editId!==null){
+  button.disabled=true;button.textContent='Simpan Perubahan (tahap berikutnya)';
+  root.inert=true;status.textContent='Memulihkan draft...';
+  const notice=document.createElement('div');notice.setAttribute('role','status');notice.style.cssText='padding:14px;margin:12px 0;background:#eef2ff;color:#25344d';
+  root.before(notice);notice.textContent='Memulihkan draft tersimpan...';
+  const back=document.createElement('a');back.href=@json(route('layanan.akta-drafts.index',['layanan_id'=>$layananId]));back.textContent='Kembali ke Daftar Draft';notice.after(back);
+  (async()=>{try{
+   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(editId))throw Error('Referensi draft tidak valid.');
+   const url=@json(route('layanan.akta-drafts.index'))+'/'+encodeURIComponent(editId)+'/edit';
+   const response=await fetch(url,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store'});
+   if(!response.ok)throw Error('Draft tidak tersedia atau akses ditolak.');
+   const d=await response.json();const current=root.m7DraftCodec.collectPayload();
+   if(d.uuid!==editId||d.layanan_id!==current.layanan_id||d.schema_version!==current.schema_version||!Number.isSafeInteger(d.version)||d.version<1)throw Error('Jenis layanan atau versi draft tidak cocok.');
+   const payload={layanan_id:d.layanan_id,schema_version:d.schema_version,data_formulir:d.data_formulir};
+   const result=await root.m7DraftRestore.restore(payload);
+   if(!result.verified)throw Error('Pemulihan belum terverifikasi.');
+   root.dataset.editDraft=editId;root.dataset.editVersion=String(d.version);
+   notice.textContent='Mode Edit - data draft berhasil dipulihkan.';status.textContent='Siap menyimpan perubahan.';root.inert=false;
+   button.textContent='Simpan Perubahan';button.disabled=false;
+   button.addEventListener('click',async()=>{
+    if(button.disabled)return;
+    button.disabled=true;root.inert=true;status.textContent='Menyimpan perubahan...';
+    let reload=false;
+    try{
+     if(root.m7DraftRestore.status().busy||root.m7DraftRestore.status().blocked)throw Error('Formulir belum siap.');
+     const changed=root.m7DraftCodec.collectPayload();
+     if(changed.layanan_id!==d.layanan_id||changed.schema_version!==d.schema_version)throw Error('Kontrak draft berubah.');
+     const response=await fetch(@json(route('layanan.akta-drafts.index'))+'/'+encodeURIComponent(editId),{method:'PUT',credentials:'same-origin',headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':@json(csrf_token())},body:JSON.stringify({...changed,version:d.version})});
+     reload=response.status===409||response.status===404||response.status===403||response.status===419||response.ok;
+     const result=await response.json();
+     if(!response.ok)throw Error(result.message||'Penyimpanan gagal.');
+     if(result.version!==d.version+1||!result.preview_url)throw Error('Respons tidak sesuai. Periksa draft tersimpan.');
+     status.textContent='Perubahan tersimpan.';location.assign(result.preview_url);
+    }catch(e){status.textContent=(e.message||'Penyimpanan gagal.')+(reload?' Muat ulang dari daftar draft.':'');root.inert=false;button.disabled=reload;}
+   });
+  }catch(e){notice.textContent='Pemulihan gagal: '+e.message+'. Kembali ke daftar atau muat ulang halaman.';status.textContent='Pemulihan gagal.';}})();
+  return;
+ }
+ let uuid=null;
+ button.addEventListener('click',async()=>{
+  if(button.disabled)return; button.disabled=true; status.textContent='Menyimpan...';
+  try{
+   if(!root.m7DraftCodec || root.m7DraftRestore?.status().busy || root.m7DraftRestore?.status().blocked)throw Error('Formulir belum siap.');
+   if(!uuid){const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');uuid=h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);}
+   const payload=root.m7DraftCodec.collectPayload();
+   const response=await fetch(@json(route('layanan.akta-drafts.store')),{method:'POST',credentials:'same-origin',headers:{'Accept':'application/json','Content-Type':'application/json','X-CSRF-TOKEN':@json(csrf_token())},body:JSON.stringify({...payload,uuid})});
+   const result=await response.json();
+   if(!response.ok)throw Error(result.message||'Penyimpanan gagal.');
+   if(!result.preview_url)throw Error('Alamat preview tidak tersedia.');
+   status.textContent='Draft tersimpan.'; window.location.assign(result.preview_url);
+  }catch(e){status.textContent=e.message||'Penyimpanan gagal.';button.disabled=false;}
+ });
+})();
+</script>
+<script>
+(function(){
+ const root=document.getElementById('m7-master-form');
+ if(!root || root.dataset.m702Exclusive==='1')return;
+ root.dataset.m702Exclusive='1';
+ const sections=()=>Array.from(root.querySelectorAll('details')).filter(d=>!d.parentElement.closest('details') || !root.contains(d.parentElement.closest('details')));
+ root.addEventListener('click',function(e){
+  const summary=e.target.closest('summary');
+  if(!summary || !root.contains(summary) || e.target.closest('button,a,input,select,textarea,label'))return;
+  const section=summary.parentElement;
+  const list=sections();
+  if(!list.includes(section))return;
+  e.preventDefault();
+  const opening=!section.open;
+  list.forEach(d=>{d.open=opening && d===section;});
+ });
 })();
 </script>

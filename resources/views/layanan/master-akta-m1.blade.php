@@ -3,9 +3,12 @@
 @section('content')
 <div class="layanan-page{{ $dokumen === 'minuta' && ($entry['akta'] || ((int)$layananId === 92 && $entry['category'] === 24 && $entry['code'] === 'PT-PMDN-001')) ? ' m2-akta-page' : '' }}">
     <div class="layanan-header">
-        <a href="{{ $dokumen ? route('layanan.master-akta-m1', $layananId) : url($entry['back']) }}">&larr; Kembali</a>
+        <a href="{{ url($entry['back']) }}">&larr; Kembali</a>
         <h1>{{ $dokumen ? $docs[$dokumen] : $title }}</h1>
-        <p>Master Dokumen Layanan</p>
+        <p>{{ $dokumen === 'minuta' ? 'Formulir Draft Akta' : 'Master Dokumen Layanan' }}</p>
+        @if($dokumen === 'minuta')
+            <p><a class="en-btn en-btn-outline" href="{{ route('layanan.akta-drafts.index',['layanan_id'=>$layananId]) }}">Daftar Draft {{ $title }}</a></p>
+        @endif
     </div>
     @if(!$entry['akta'])
         <p>Layanan administratif. Tidak memerlukan Minuta Akta, Salinan Akta dan Sidik Jari.</p>

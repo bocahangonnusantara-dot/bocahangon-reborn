@@ -224,4 +224,22 @@ document.querySelectorAll('form[data-print-ready]').forEach(form=>{
 </details>@endforeach
 <p class="note">Data merupakan snapshot draft, belum divalidasi untuk finalisasi akta. Edit Data tersedia untuk memperbarui draft.</p><a class="en-btn en-btn-outline" href="{{ route('layanan.akta-drafts.index') }}">Kembali ke Daftar Minuta</a>
 </div><script>(function(){const root=document.getElementById('ap3');root.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>root.querySelectorAll('details').forEach(d=>d.open=b.dataset.open==='1')));})();</script>
+<script>
+(function(){
+ const root=document.getElementById('ap3');
+ if(!root || root.dataset.m702Exclusive==='1')return;
+ root.dataset.m702Exclusive='1';
+ const sections=()=>Array.from(root.querySelectorAll('details')).filter(d=>!d.parentElement.closest('details') || !root.contains(d.parentElement.closest('details')));
+ root.addEventListener('click',function(e){
+  const summary=e.target.closest('summary');
+  if(!summary || !root.contains(summary) || e.target.closest('button,a,input,select,textarea,label'))return;
+  const section=summary.parentElement;
+  const list=sections();
+  if(!list.includes(section))return;
+  e.preventDefault();
+  const opening=!section.open;
+  list.forEach(d=>{d.open=opening && d===section;});
+ });
+})();
+</script>
 @endsection

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('page-title','Minuta Akta Pendirian PT PMDN')
+@section('page-title','Daftar Draft Minuta Akta')
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/enotarius-design-system.css') }}?v=3D3A52BA">
 <style>
@@ -38,12 +38,13 @@
 <div id="ad4" class="en-ds">
 <header class="en-page-header">
     <div class="hero-copy">
-        <a class="back" href="{{ route('layanan.master-akta-m1',92) }}">&larr; Kembali</a>
-        <div class="en-breadcrumb">Layanan / Akta Notaris / PT PMDN</div>
-        <h1>Minuta Akta Pendirian PT PMDN</h1>
+        <a class="back" href="{{ $layananId ? url($catalog[$layananId]['back']) : route('layanan') }}">&larr; Kembali</a>
+        <div class="en-breadcrumb">Layanan / Master Akta</div>
+        <h1>Daftar Draft Minuta Akta{{ $layananId ? ' — '.$catalog[$layananId]['title'] : '' }}</h1>
         <p>Kelola penyusunan dan penyimpanan draft minuta akta.</p>
     </div>
-    <a class="en-btn en-btn-primary" href="{{ route('layanan.master-akta-m1',['layananId'=>92,'dokumen'=>'minuta','create'=>1]) }}">+ Buat Minuta</a>
+    <a class="en-btn en-btn-primary" href="{{ $layananId ? route('layanan.master-akta-m1',['layananId'=>$layananId,'dokumen'=>'minuta','create'=>1]) : route('layanan') }}">{{ $layananId ? '+ Draft Baru' : '+ Pilih Layanan' }}</a>
+    @if($layananId)<a class="en-btn en-btn-outline" href="{{ route('layanan.akta-drafts.index') }}">Semua Draft</a>@endif
 </header>
 <div class="en-message mode"><span><strong>Mode Master / Pengujian</strong> &mdash; bukan akta resmi. Draft milik pengguna pada kantor aktif.</span></div>
 <div class="stats en-grid">
@@ -54,15 +55,15 @@
 <section class="en-card" aria-labelledby="ad4-heading">
     <div class="heading"><h2 id="ad4-heading">Daftar Minuta Akta</h2><span class="muted">{{ $drafts->total() }} hasil</span></div>
     <form class="search" method="GET" action="{{ route('layanan.akta-drafts.index') }}">
-        <div class="search-field"><label class="en-label" for="ad4-q">Pencarian</label><input class="en-control" id="ad4-q" name="q" value="{{ $q }}" maxlength="200" placeholder="Nama Perseroan atau nomor akta"></div>
-        <button class="en-btn en-btn-primary" type="submit">Cari</button><a class="en-btn en-btn-outline" href="{{ route('layanan.akta-drafts.index') }}">Reset</a>
+        <div class="search-field"><label class="en-label" for="ad4-q">Pencarian</label><input class="en-control" id="ad4-q" name="q" value="{{ $q }}" maxlength="200" placeholder="Judul, nama badan usaha atau nomor akta"></div>
+        @if($layananId)<input type="hidden" name="layanan_id" value="{{ $layananId }}">@else<div class="search-field"><label class="en-label" for="ad4-service">Jenis layanan</label><select class="en-control" id="ad4-service" name="layanan_id"><option value="">Semua layanan</option>@foreach($options as $id)<option value="{{ $id }}" @selected($layananId===(int)$id)>{{ $catalog[$id]['title']??('Layanan '.$id) }}</option>@endforeach</select></div>@endif<button class="en-btn en-btn-primary" type="submit">Cari</button><a class="en-btn en-btn-outline" href="{{ route('layanan.akta-drafts.index',$layananId ? ['layanan_id'=>$layananId] : []) }}">Reset</a>
     </form>
     @error('q')<p class="en-message en-message-error" role="alert">{{ $message }}</p>@enderror
-    <div class="en-table-wrap" tabindex="0" role="region" aria-label="Tabel daftar minuta, dapat digulir horizontal"><table class="en-table"><thead><tr><th>No.</th><th>Nomor (uji)</th><th>Tanggal Akta</th><th>Nama Perseroan</th><th>Status</th><th>Dibuat</th><th>Perubahan terakhir</th><th>Versi</th><th>Aksi</th></tr></thead><tbody>
+    <div class="en-table-wrap" tabindex="0" role="region" aria-label="Tabel daftar minuta, dapat digulir horizontal"><table class="en-table"><thead><tr><th>No.</th><th>Nomor (uji)</th><th>Tanggal Akta</th><th>Layanan / Nama Badan Usaha</th><th>Status</th><th>Dibuat</th><th>Perubahan terakhir</th><th>Versi</th><th>Aksi</th></tr></thead><tbody>
 @forelse($drafts as $draft)
-@php $nama=data_get($draft->data_formulir,'perseroan.nama'); $nomor=data_get($draft->data_formulir,'kepala_akta.nomor'); $tanggal=data_get($draft->data_formulir,'kepala_akta.tanggal'); if(is_string($tanggal)&&preg_match('/^\d{4}-\d{2}-\d{2}$/D',$tanggal)) $tanggal=implode('-',array_reverse(explode('-',$tanggal)));  @endphp
-<tr><td>{{ $drafts->firstItem()+$loop->index }}</td><td>{{ is_scalar($nomor)&&trim((string)$nomor)!==''?$nomor:'-' }}</td><td>{{ is_scalar($tanggal)&&trim((string)$tanggal)!==''?$tanggal:'-' }}</td><td><strong>{{ is_scalar($nama)&&trim((string)$nama)!==''?$nama:'Belum diisi' }}</strong></td><td><span class="status">Draft</span></td><td>{{ $draft->created_at?->format('d-m-Y H:i') }}</td><td>{{ $draft->updated_at?->format('d-m-Y H:i') }}</td><td>{{ $draft->version }}</td><td><div class="actions en-actions"><a class="en-btn en-btn-outline" href="{{ route('layanan.akta-drafts.show',$draft->uuid) }}">Preview</a><a class="en-btn en-btn-outline" href="{{ route('layanan.master-akta-m1',['layananId'=>92,'dokumen'=>'minuta','edit_draft'=>$draft->uuid]) }}">Edit Data</a><button type="button" class="en-btn en-btn-danger ad4-delete" data-url="{{ route('layanan.akta-drafts.destroy',$draft->uuid) }}" data-version="{{ $draft->version }}">Hapus</button></div></td></tr>
-@empty<tr><td colspan="9" class="empty">{{ $q!=='' ? 'Tidak ada minuta yang sesuai dengan pencarian.' : 'Belum ada minuta. Klik + Buat Minuta untuk memulai.' }}</td></tr>@endforelse
+@php $nama=data_get($draft->data_formulir,'perseroan.nama') ?: data_get($draft->data_formulir,'identitas_entitas.nama'); $jenis=$catalog[$draft->layanan_id]['title']??$draft->judul; $nomor=data_get($draft->data_formulir,'kepala_akta.nomor'); $tanggal=data_get($draft->data_formulir,'kepala_akta.tanggal'); if(is_string($tanggal)&&preg_match('/^\d{4}-\d{2}-\d{2}$/D',$tanggal)) $tanggal=implode('-',array_reverse(explode('-',$tanggal)));  @endphp
+<tr><td>{{ $drafts->firstItem()+$loop->index }}</td><td>{{ is_scalar($nomor)&&trim((string)$nomor)!==''?$nomor:'-' }}</td><td>{{ is_scalar($tanggal)&&trim((string)$tanggal)!==''?$tanggal:'-' }}</td><td><strong>{{ $jenis }}</strong><br><span class="muted">{{ is_scalar($nama)&&trim((string)$nama)!==''?$nama:'Belum diisi' }}</span></td><td><span class="status">Draft</span></td><td>{{ $draft->created_at?->format('d-m-Y H:i') }}</td><td>{{ $draft->updated_at?->format('d-m-Y H:i') }}</td><td>{{ $draft->version }}</td><td><div class="actions en-actions"><a class="en-btn en-btn-outline" href="{{ route('layanan.akta-drafts.show',$draft->uuid) }}">Preview</a><a class="en-btn en-btn-outline" href="{{ route('layanan.master-akta-m1',['layananId'=>$draft->layanan_id,'dokumen'=>'minuta','edit_draft'=>$draft->uuid]) }}">Edit Data</a><button type="button" class="en-btn en-btn-danger ad4-delete" data-url="{{ route('layanan.akta-drafts.destroy',$draft->uuid) }}" data-version="{{ $draft->version }}">Hapus</button></div></td></tr>
+@empty<tr><td colspan="9" class="empty">{{ ($q!=='' || $layananId) ? 'Tidak ada minuta yang sesuai dengan pencarian.' : 'Belum ada minuta. Klik + Pilih Layanan untuk memulai.' }}</td></tr>@endforelse
 </tbody></table></div><div class="pager">@if($drafts->previousPageUrl())<a class="en-btn en-btn-outline" href="{{ $drafts->previousPageUrl() }}">Sebelumnya</a>@endif<span>Halaman {{ $drafts->currentPage() }} / {{ $drafts->lastPage() }}</span>@if($drafts->nextPageUrl())<a class="en-btn en-btn-outline" href="{{ $drafts->nextPageUrl() }}">Berikutnya</a>@endif</div></section></div>
 <script>
  document.addEventListener('click',async function(e){
@@ -75,7 +76,7 @@
    if(!answer.isConfirmed)return;
    swal.fire({title:'Menghapus...',allowOutsideClick:false,allowEscapeKey:false,didOpen:()=>swal.showLoading()});
    const response=await fetch(btn.dataset.url,{method:'DELETE',credentials:'same-origin',headers:{'Accept':'application/json','Content-Type':'application/json','X-CSRF-TOKEN':@json(csrf_token())},body:JSON.stringify({version:Number(btn.dataset.version)})});
-   if(!response.ok){await swal.fire({icon:'warning',title:'Draft tidak dihapus',text:response.status===409?'Versi draft berubah. Muat ulang daftar.':'Permintaan ditolak. Muat ulang daftar dan periksa akses.'});return;}
+   if(!response.ok){await swal.fire({icon:'warning',title:'Draft tidak dihapus',text:response.status===409?'Draft berubah atau memiliki riwayat dokumen/cetak. Muat ulang daftar.':'Permintaan ditolak. Muat ulang daftar dan periksa akses.'});return;}
    deleted=true; await swal.fire({icon:'success',title:'Berhasil!',text:'Draft berhasil dihapus.'}); location.reload();
   } catch(error){await swal.fire({icon:'error',title:'Status penghapusan belum pasti',text:'Muat ulang daftar sebelum mencoba kembali.'});} finally {if(!deleted)btn.disabled=false;}
  });

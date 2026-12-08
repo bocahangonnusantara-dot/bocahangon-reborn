@@ -17,7 +17,7 @@
  });
 })();
 </script>
-    <p style="margin:12px 0"><a style="display:inline-block;background:#25334f;color:white;padding:10px 16px;border-radius:8px;text-decoration:none" href="{{ route('layanan.akta-drafts.index') }}">Kembali ke Daftar Minuta</a></p>
+
     <p class="m2-mode"><strong>Mode Master / Pengujian</strong> — data dummy disimpan sebagai draft pengujian dan bukan nomor akta resmi.</p>
     <div class="m2-stats"><div class="m2-stat">Bagian formulir<strong>11</strong></div><div class="m2-stat">Bagian tersedia<strong>11</strong></div><div class="m2-stat">Dalam pengembangan<strong>0</strong></div></div>
     <style id="enotarius-accordion-toolbar-polish">
@@ -453,3 +453,21 @@ root.m3eReadRepresentations=()=>Array.from(persons.children).map(p=>({penghadap_
 .m3e-rep-detail .flatpickr-current-month .flatpickr-monthDropdown-months{width:58%!important;min-width:0!important;padding:2px!important;font-size:14px!important;border:0!important}
 .m3e-rep-detail .flatpickr-current-month .m3e-rep-year{width:42%!important;min-width:0!important;padding:2px!important;font-size:14px!important;border:1px solid #cbd5e1!important;background:white!important;color:#25334f!important}
 </style>
+<script>
+(function(){
+ const root=document.getElementById('m2a');
+ if(!root || root.dataset.m702Exclusive==='1')return;
+ root.dataset.m702Exclusive='1';
+ const sections=()=>Array.from(root.querySelectorAll('details')).filter(d=>!d.parentElement.closest('details') || !root.contains(d.parentElement.closest('details')));
+ root.addEventListener('click',function(e){
+  const summary=e.target.closest('summary');
+  if(!summary || !root.contains(summary) || e.target.closest('button,a,input,select,textarea,label'))return;
+  const section=summary.parentElement;
+  const list=sections();
+  if(!list.includes(section))return;
+  e.preventDefault();
+  const opening=!section.open;
+  list.forEach(d=>{d.open=opening && d===section;});
+ });
+})();
+</script>
