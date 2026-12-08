@@ -1,0 +1,4 @@
+    <details><summary><span class="m2-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0 -8 M4 21v-3a8 8 0 0 1 16 0v3"/></svg></span><span class="m2-heading"><span>03. Identitas Notaris</span><small>Nama dan tempat kedudukan Notaris</small></span><span class="m2-status">Tersedia</span></summary>
+        <p class="m2-note" id="m3-notary-note">{{ ($notaryIdentity['lengkap'] ?? false) ? 'Identitas otomatis dari profil kantor aktif.' : 'Profil Notaris belum lengkap. Lengkapi melalui Input Data - Notaris & PPAT.' }}</p>
+        <div class="m2-grid"><label>Nama Notaris<input type="text" maxlength="200" readonly value="{{ $notaryIdentity['nama'] ?? '' }}"></label><label>Tempat Kedudukan<input type="text" maxlength="200" readonly value="{{ $notaryIdentity['kedudukan'] ?? '' }}"></label></div>
+    </details>

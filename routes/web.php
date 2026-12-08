@@ -140,6 +140,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/layanan/akta-drafts/{uuid}', [\App\Http\Controllers\AktaDraftController::class, 'destroy'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.destroy');
     
     Route::get('/layanan/akta-drafts/{uuid}', [\App\Http\Controllers\AktaDraftController::class, 'show'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.show');
+    Route::get('/layanan/akta-drafts/{uuid}/readiness', [\App\Http\Controllers\AktaDraftController::class, 'readiness'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.readiness');
+    Route::post('/layanan/akta-drafts/{uuid}/word', [\App\Http\Controllers\AktaDraftController::class, 'word'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.word');
+    Route::post('/layanan/akta-drafts/{uuid}/documents/revision', [\App\Http\Controllers\AktaDraftController::class, 'uploadRevision'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.documents.revision');
+    Route::post('/layanan/akta-drafts/{uuid}/documents/{documentUuid}/print-ready', [\App\Http\Controllers\AktaDraftController::class, 'printReady'])->middleware('auth')->whereUuid(['uuid','documentUuid'])->name('layanan.akta-drafts.documents.print-ready');
+    Route::get('/layanan/akta-drafts/{uuid}/documents/{documentUuid}/word', [\App\Http\Controllers\AktaDraftController::class, 'downloadWord'])->middleware('auth')->whereUuid(['uuid','documentUuid'])->name('layanan.akta-drafts.documents.word');
     Route::get('/layanan/akta-drafts/{uuid}/edit', [\App\Http\Controllers\AktaDraftController::class, 'edit'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.edit');
     Route::put('/layanan/akta-drafts/{uuid}', [\App\Http\Controllers\AktaDraftController::class, 'update'])->middleware('auth')->whereUuid('uuid')->name('layanan.akta-drafts.update');
 

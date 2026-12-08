@@ -14,11 +14,24 @@ class MasterAktaM1Controller extends Controller
         $base = preg_replace('/^Akta\s+/iu', '', $title);
         $docs = ['minuta' => 'Minuta Akta '.$base, 'salinan' => 'Salinan Akta '.$base, 'sidik-jari' => 'Sidik Jari '.$title];
         abort_if($dokumen !== null && (!$entry['akta'] || !isset($docs[$dokumen])), 404);
+        if ($entry['akta'] && $dokumen === 'minuta' && request()->has('holder_legal_id')) {
+            $v = request()->validate(['holder_legal_id'=>'required|integer|min:1|max:'.PHP_INT_MAX]);
+            return response()->json(app(\App\Services\Akta\CorporateIdentityService::class)->legalSnapshot((int)$v['holder_legal_id']))->header('Cache-Control','private, no-store');
+        }
+        if ($entry['akta'] && $dokumen === 'minuta' && request()->boolean('holder_corporate')) {
+            $v = request()->validate(['q'=>'nullable|string|max:200','page'=>'nullable|integer|min:1|max:10000']);
+            return response()->json(app(\App\Services\Akta\CorporateIdentityService::class)->browse($v['q'] ?? '', (int)($v['page'] ?? 1)))->header('Cache-Control','private, no-store');
+        }
+        if ($layananId === 92 && $dokumen === 'minuta' && !request()->boolean('create') && !request()->has('edit_draft')) {
+            return redirect()->route('layanan.akta-drafts.index');
+        }
         $witnessEmployees = [];
         $notaryIdentity = [];
         if ($layananId === 92 && $dokumen === 'minuta') {
+            $notaryIdentity = app(\App\Services\Akta\NotaryIdentityService::class)->snapshot(app(\App\Services\Tenancy\EmployeeTenant::class)->resolve());
+        }
+        if ($entry['akta'] && $dokumen === 'minuta') {
             $tenant = app(\App\Services\Tenancy\EmployeeTenant::class)->resolve();
-            $notaryIdentity = app(\App\Services\Akta\NotaryIdentityService::class)->snapshot($tenant);
             $witnessEmployees = \App\Models\Employee::query()
                 ->where('tenant_id', $tenant)->where('status', 'Aktif')
                 ->with(['province', 'regency', 'district', 'village'])
@@ -34,6 +47,11 @@ class MasterAktaM1Controller extends Controller
                     'jalan' => $e->jalan, 'rt' => $e->rt, 'rw' => $e->rw,
                 ])->values()->all();
         }
-        return view('layanan.master-akta-m1', compact('entry','title','docs','dokumen','layananId','witnessEmployees','notaryIdentity'));
+        $descriptor = $entry['akta'] ? app(\App\Services\Akta\UniversalAktaFormEngine::class)->describe($layananId) : null;
+        $sharedIdentity = [];
+        if ($layananId !== 92 && $dokumen === 'minuta' && $descriptor) {
+            $sharedIdentity = app(\App\Services\Akta\MasterOfficerIdentityService::class)->snapshot($descriptor['jenis_pejabat']);
+        }
+        return view('layanan.master-akta-m1', compact('sharedIdentity','descriptor','entry','title','docs','dokumen','layananId','witnessEmployees','notaryIdentity'));
     }
 }

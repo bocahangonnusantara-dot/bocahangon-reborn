@@ -29,6 +29,13 @@ return [
     */
 
     'disks' => [
+        'akta_private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/akta'),
+            'visibility' => 'private',
+            'serve' => false,
+            'throw' => true,
+        ],
 
         'local' => [
             'driver' => 'local',
