@@ -18,11 +18,50 @@
  @csrf<input type="hidden" name="request_id" value="{{ old('request_id',$requestId) }}">
  <div class="transaksi-form-panel"><div class="transaksi-form-panel-header"><h2>01. Identitas transaksi</h2></div><div class="transaksi-form-grid">
  <div class="transaksi-form-field"><label>Tanggal transaksi</label><input type="date" name="tanggal_transaksi" required max="{{ now()->toDateString() }}" value="{{ old('tanggal_transaksi',now()->toDateString()) }}"></div>
- <div class="transaksi-form-field"><label>Nama pihak</label><input name="nama_pihak" maxlength="255" value="{{ old('nama_pihak') }}"></div>
+ <div class="transaksi-form-field"><label>{{ $jenis==='pengeluaran' ? 'Nama Pihak / Penerima Pembayaran' : 'Nama pihak' }}</label><input name="nama_pihak" maxlength="255" value="{{ old('nama_pihak') }}"></div>
  <div class="transaksi-form-field"><label>Uraian</label><textarea name="uraian" required maxlength="5000">{{ old('uraian') }}</textarea></div>
  <div class="transaksi-form-field"><label>Nomor referensi</label><input name="nomor_referensi" maxlength="150" value="{{ old('nomor_referensi') }}"></div>
  <div class="transaksi-form-field"><label>Keterangan</label><textarea name="keterangan" maxlength="5000">{{ old('keterangan') }}</textarea></div></div></div>
- <div class="transaksi-form-panel"><div class="transaksi-form-panel-header"><h2>02. Rincian jurnal</h2></div>
+ @if($jenis==='pengeluaran')
+ <div class="transaksi-form-panel" id="lrExpenseLink"><div class="transaksi-form-panel-header"><h2>02. Pengaitan pekerjaan</h2></div>
+ <div class="transaksi-form-grid">
+ <div class="transaksi-form-field"><label for="lrKind">Jenis pengeluaran</label><select id="lrKind"><option value="general">Pengeluaran umum kantor</option><option value="order" @selected(old('order_rincian_id'))>Pengeluaran terkait Order Pekerjaan</option></select></div>
+ <div class="transaksi-form-field" data-lr-field><label for="lrOrder">Nomor Order</label><select id="lrOrder"><option value="">Pilih Order</option>@foreach($pilihanPekerjaan as $order)<option value="{{ $order->id }}" data-client="{{ $order->nama_klien }}">{{ $order->nomor_order }} - {{ $order->nama_klien }}</option>@endforeach</select></div>
+ <div class="transaksi-form-field" data-lr-field><label for="lrClient">Nama Klien (otomatis)</label><input id="lrClient" readonly></div>
+ <div class="transaksi-form-field" data-lr-field><label for="order_rincian_id">Rincian Pekerjaan</label><select id="order_rincian_id" name="order_rincian_id"><option value="">Pilih rincian pekerjaan</option>
+ @foreach($pilihanPekerjaan as $order)
+ @foreach($order->rincian->sortBy('urutan')->values() as $detail)
+ <option value="{{ $detail->id }}" data-order="{{ $order->id }}" @selected((string)old('order_rincian_id') === (string)$detail->id)>{{ $loop->iteration }}. {{ $detail->uraian_layanan }} - Rp{{ number_format((float)$detail->jumlah, 0, ',', '.') }}</option>
+ @endforeach
+ @endforeach
+ </select></div></div></div>
+ <script>
+ (() => {
+ const root = document.getElementById('lrExpenseLink');
+ const kind = root.querySelector('#lrKind'), order = root.querySelector('#lrOrder'), client = root.querySelector('#lrClient'), detail = root.querySelector('#order_rincian_id');
+ const options = Array.from(detail.options).slice(1).map(o => o.cloneNode(true));
+ const initial = detail.value;
+ const initialOption = options.find(o => o.value === initial);
+ if (initialOption) order.value = initialOption.dataset.order;
+ function refresh(keep = '') {
+   const linked = kind.value === 'order';
+   root.querySelectorAll('[data-lr-field]').forEach(el => { el.style.display = linked ? '' : 'none'; });
+   order.disabled = !linked; order.required = linked;
+   if (!linked) order.value = '';
+   client.value = linked ? (order.selectedOptions[0]?.dataset.client || '') : '';
+   detail.replaceChildren(new Option('Pilih rincian pekerjaan', ''));
+   if (linked) options.filter(o => o.dataset.order === order.value).forEach(o => detail.append(o.cloneNode(true)));
+   detail.value = keep;
+   if (detail.selectedIndex < 0) detail.value = '';
+   detail.disabled = !linked; detail.required = linked;
+ }
+ kind.addEventListener('change', () => refresh());
+ order.addEventListener('change', () => refresh());
+ refresh(initial);
+ })();
+ </script>
+ @endif
+ <div class="transaksi-form-panel"><div class="transaksi-form-panel-header"><h2>{{ $jenis==='pengeluaran' ? '03' : '02' }}. Rincian jurnal</h2></div>
  @if(!$manual)
 
 <div class="transaksi-jurnal-wrapper">

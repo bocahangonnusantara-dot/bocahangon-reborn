@@ -53,6 +53,12 @@ class PembukuanTransaksiController extends Controller
     public function create(Request $request)
     {
         $ctx=$this->konteks($request); $akun=$this->akun();
+        $pekerjaan = collect();
+        if ($ctx['jenis'] === 'pengeluaran') {
+            $pekerjaan = \App\Models\OrderPekerjaan::query()
+                ->where('dibuat_oleh',$request->user()->name)->with('rincian')->orderByDesc('id')->get();
+        }
+        $ctx['pilihanPekerjaan'] = $pekerjaan;
         return view('pembukuan.transaksi.create',$ctx+['akunDebit'=>$akun->filter(fn($a)=>$this->cocok($a,$ctx['jenis'],'debit')),'akunKredit'=>$akun->filter(fn($a)=>$this->cocok($a,$ctx['jenis'],'kredit')),'requestId'=>(string)Str::uuid()]);
     }
     public function store(Request $request, PembukuanJurnalService $service)
@@ -60,13 +66,18 @@ class PembukuanTransaksiController extends Controller
         $ctx=$this->konteks($request);
         $data=$request->only(['request_id','tanggal_transaksi','nama_pihak','uraian','nomor_referensi','keterangan']);
         $data['jenis_transaksi']=$ctx['jenis'];
+        $rincianId = null;
+        if ($ctx['jenis'] === 'pengeluaran') {
+            $rincianId = $request->validate(['order_rincian_id'=>'nullable|integer|min:1'])['order_rincian_id'] ?? null;
+            $rincianId = $rincianId === null ? null : (int)$rincianId;
+        }
         if ($ctx['manual']) {
             $r=$request->validate(['jurnal'=>'required|array|min:2|max:100','jurnal.*.akun_id'=>'required|integer|min:1','jurnal.*.debit'=>['required','regex:/^\d{1,16}(?:\.\d{1,2})?$/'],'jurnal.*.kredit'=>['required','regex:/^\d{1,16}(?:\.\d{1,2})?$/']])['jurnal'];
         } else {
             $v=$request->validate(['akun_debit'=>'required|integer|min:1|different:akun_kredit','akun_kredit'=>'required|integer|min:1','nominal'=>['required','regex:/^\d{1,16}(?:\.\d{1,2})?$/']]);
             $r=[['akun_id'=>$v['akun_debit'],'debit'=>$v['nominal'],'kredit'=>'0'],['akun_id'=>$v['akun_kredit'],'debit'=>'0','kredit'=>$v['nominal']]];
         }
-        $trx=DB::transaction(function() use($ctx,$data,$r,$request,$service){
+        $trx=DB::transaction(function() use($ctx,$data,$r,$request,$service,$rincianId){
             // Serialisasi seluruh pencatatan dari controller ini, termasuk saldo awal.
             $mutex=PembukuanAkun::query()->orderBy('id')->lockForUpdate()->first();
             abort_unless($mutex,422,'Master akun belum tersedia.');
@@ -83,7 +94,24 @@ class PembukuanTransaksiController extends Controller
                     if (!$a || !$a->is_active || !$a->is_posting || !$this->cocok($a,$ctx['jenis'],$sisi)) throw ValidationException::withMessages(['jurnal.'.$i.'.akun_id'=>'Akun tidak sesuai jenis transaksi.']);
                 }
             }
-            return $service->catat($data,$r,$request->user());
+            if ($ctx['jenis'] === 'pengeluaran') {
+                if ($lama && ($lama->user_id != $request->user()->id || ($lama->order_rincian_id === null ? null : (int)$lama->order_rincian_id) !== $rincianId)) {
+                    throw ValidationException::withMessages(['order_rincian_id'=>'Referensi pekerjaan transaksi tidak sesuai.']);
+                }
+                if (!$lama && $rincianId !== null) {
+                    $detail = \App\Models\OrderPekerjaanRincian::query()->find($rincianId);
+                    $order = $detail ? \App\Models\OrderPekerjaan::query()->where('dibuat_oleh',$request->user()->name)->lockForUpdate()->find($detail->order_pekerjaan_id) : null;
+                    if (!$order || !\App\Models\OrderPekerjaanRincian::query()->where('order_pekerjaan_id',$order->id)->lockForUpdate()->find($rincianId)) {
+                        throw ValidationException::withMessages(['order_rincian_id'=>'Pekerjaan tidak tersedia.']);
+                    }
+                }
+            }
+            $trx = $service->catat($data,$r,$request->user());
+            if ($ctx['jenis'] === 'pengeluaran' && !$lama && $rincianId !== null) {
+                $trx->order_rincian_id = $rincianId;
+                $trx->saveOrFail();
+            }
+            return $trx;
         },5);
         return redirect()->route($ctx['basis'].'.show',$trx->id)->with('success','Transaksi berhasil dicatat.');
     }

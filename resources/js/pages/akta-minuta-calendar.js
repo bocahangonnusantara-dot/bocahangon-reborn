@@ -129,3 +129,111 @@ function startUniversalHead() {
     }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startUniversalHead,{once:true});else startUniversalHead();
+
+
+// M9-04-R1: reuse existing Flatpickr imports; scoped to Proses only.
+function startM904Calendar() {
+    const root = document.getElementById('m904');
+    if (!root) return;
+    const parse = value => {
+        const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(value);
+        if (!m || +m[3] < 1000) return undefined;
+        const d = new Date(+m[3], +m[2]-1, +m[1]);
+        return d.getFullYear()===+m[3] && d.getMonth()===+m[2]-1 && d.getDate()===+m[1] ? d : undefined;
+    };
+    for (const el of root.querySelectorAll('[data-date]')) {
+        if (el._flatpickr) continue;
+        const button = root.querySelector('[data-calendar="'+el.dataset.date+'"]');
+        const fp = flatpickr(el, {locale:Indonesian,dateFormat:'d-m-Y',allowInput:true,disableMobile:true,clickOpens:false,
+            minDate:new Date(1000,0,1),maxDate:new Date(9999,11,31),
+            parseDate:(value,format)=>format==='d-m-Y'?parse(value):flatpickr.parseDate(value,format),
+            onChange:()=>el.dispatchEvent(new Event('input',{bubbles:true}))});
+        fp.config.ignoredFocusElements.push(button);
+        button.addEventListener('mousedown',e=>e.preventDefault());
+        button.addEventListener('click',()=>{const raw=el.value,d=parse(raw);if(d){fp.setDate(d,false);fp.jumpToDate(d);}else if(!raw)fp.clear(false);fp.open();});
+        // Preserve invalid manual text so the existing inline validator can report it.
+        el.addEventListener('blur',e=>{if(el.value&&!parse(el.value)){e.stopImmediatePropagation();el.dispatchEvent(new Event('input',{bubbles:true}));}},true);
+    }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startM904Calendar,{once:true});else startM904Calendar();
+
+
+// M9-05B: reuse existing Flatpickr imports; scoped to Proses only.
+function startM905BCalendar() {
+    const root = document.getElementById('m905b');
+    if (!root) return;
+    const parse = value => {
+        const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(value);
+        if (!m || +m[3] < 1000) return undefined;
+        const d = new Date(+m[3], +m[2]-1, +m[1]);
+        return d.getFullYear()===+m[3] && d.getMonth()===+m[2]-1 && d.getDate()===+m[1] ? d : undefined;
+    };
+    for (const el of root.querySelectorAll('[data-date]')) {
+        if (el._flatpickr) continue;
+        const button = root.querySelector('[data-calendar="'+el.dataset.date+'"]');
+        const fp = flatpickr(el, {locale:Indonesian,dateFormat:'d-m-Y',allowInput:true,disableMobile:true,clickOpens:false,
+            minDate:new Date(1000,0,1),maxDate:new Date(9999,11,31),
+            parseDate:(value,format)=>format==='d-m-Y'?parse(value):flatpickr.parseDate(value,format),
+            onChange:()=>el.dispatchEvent(new Event('input',{bubbles:true}))});
+        fp.config.ignoredFocusElements.push(button);
+        button.addEventListener('mousedown',e=>e.preventDefault());
+        button.addEventListener('click',()=>{const raw=el.value,d=parse(raw);if(d){fp.setDate(d,false);fp.jumpToDate(d);}else if(!raw)fp.clear(false);fp.open();});
+        // Preserve invalid manual text so the existing inline validator can report it.
+        el.addEventListener('blur',e=>{if(el.value&&!parse(el.value)){e.stopImmediatePropagation();el.dispatchEvent(new Event('input',{bubbles:true}));}},true);
+    }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startM905BCalendar,{once:true});else startM905BCalendar();
+
+
+// M9-05D: reuse existing Flatpickr imports; scoped to Proses only.
+function startM905DCalendar() {
+    const root = document.getElementById('m905d');
+    if (!root) return;
+    const parse = value => {
+        const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(value);
+        if (!m || +m[3] < 1000) return undefined;
+        const d = new Date(+m[3], +m[2]-1, +m[1]);
+        return d.getFullYear()===+m[3] && d.getMonth()===+m[2]-1 && d.getDate()===+m[1] ? d : undefined;
+    };
+    for (const el of root.querySelectorAll('[data-date]')) {
+        if (el._flatpickr) continue;
+        const button = root.querySelector('[data-calendar="'+el.dataset.date+'"]');
+        const fp = flatpickr(el, {locale:Indonesian,dateFormat:'d-m-Y',allowInput:true,disableMobile:true,clickOpens:false,
+            minDate:new Date(1000,0,1),maxDate:new Date(9999,11,31),
+            parseDate:(value,format)=>format==='d-m-Y'?parse(value):flatpickr.parseDate(value,format),
+            onChange:()=>el.dispatchEvent(new Event('input',{bubbles:true}))});
+        fp.config.ignoredFocusElements.push(button);
+        button.addEventListener('mousedown',e=>e.preventDefault());
+        button.addEventListener('click',()=>{const raw=el.value,d=parse(raw);if(d){fp.setDate(d,false);fp.jumpToDate(d);}else if(!raw)fp.clear(false);fp.open();});
+        // Preserve invalid manual text so the existing inline validator can report it.
+        el.addEventListener('blur',e=>{if(el.value&&!parse(el.value)){e.stopImmediatePropagation();el.dispatchEvent(new Event('input',{bubbles:true}));}},true);
+    }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startM905DCalendar,{once:true});else startM905DCalendar();
+
+
+// M10-02: reuse existing Flatpickr imports; scoped to Pendaftaran only.
+function startM1002Calendar() {
+    const root = document.getElementById('m1002');
+    if (!root) return;
+    const parse = value => {
+        const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(value);
+        if (!m || +m[3] < 1000) return undefined;
+        const d = new Date(+m[3], +m[2]-1, +m[1]);
+        return d.getFullYear()===+m[3] && d.getMonth()===+m[2]-1 && d.getDate()===+m[1] ? d : undefined;
+    };
+    for (const el of root.querySelectorAll('[data-date]')) {
+        if (el._flatpickr) continue;
+        const button = root.querySelector('[data-calendar="'+el.dataset.date+'"]');
+        const fp = flatpickr(el, {locale:Indonesian,dateFormat:'d-m-Y',allowInput:true,disableMobile:true,clickOpens:false,
+            minDate:new Date(1000,0,1),maxDate:new Date(9999,11,31),
+            parseDate:(value,format)=>format==='d-m-Y'?parse(value):flatpickr.parseDate(value,format),
+            onChange:()=>el.dispatchEvent(new Event('input',{bubbles:true}))});
+        fp.config.ignoredFocusElements.push(button);
+        button.addEventListener('mousedown',e=>e.preventDefault());
+        button.addEventListener('click',()=>{const raw=el.value,d=parse(raw);if(d){fp.setDate(d,false);fp.jumpToDate(d);}else if(!raw)fp.clear(false);fp.open();});
+        // Preserve invalid manual text so the existing inline validator can report it.
+        el.addEventListener('blur',e=>{if(el.value&&!parse(el.value)){e.stopImmediatePropagation();el.dispatchEvent(new Event('input',{bubbles:true}));}},true);
+    }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startM1002Calendar,{once:true});else startM1002Calendar();

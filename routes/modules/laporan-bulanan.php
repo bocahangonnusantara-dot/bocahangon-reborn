@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('laporan-bulanan')->name('laporan-bulanan.')->group(function () {
     Route::view('/', 'pages.laporan-bulanan.laporan-bulanan')->name('index');
+    Route::get('/pratinjau-output/{book}/{mode}', \App\Http\Controllers\LaporanBulananPreviewOutputController::class)->middleware('auth')->whereIn('book', ['buku-daftar-akta','buku-daftar-cv','buku-daftar-pt','buku-daftar-yayasan','buku-daftar-legalisasi','buku-daftar-warmeking','buku-daftar-protes','copi-collantionne','klapper-buku-daftar-akta-notaris','klapper-legalisasi','akta-notaris','wasiat','buku-daftar-keterangan-waris','buku-daftar-akta-ppat','akta-ppat'])->whereIn('mode', ['pdf','cetak'])->name('preview-output');
 
     Route::prefix('notaris')->name('notaris.')->group(function () {
         Route::view('/', 'pages.laporan-bulanan.notaris.laporan-bulanan-notaris')->name('index');
